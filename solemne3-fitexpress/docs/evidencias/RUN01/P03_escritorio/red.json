@@ -1,0 +1,27 @@
+[
+  {
+    "metodo": "GET",
+    "url": "/api/v1/products/bowl-pollo",
+    "status": 200,
+    "x_request_id": "af339d07-ccee-4d65-80cd-3100cd75e0d8",
+    "idempotency_key": null,
+    "authorization": null,
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "id": "bowl-pollo",
+      "nombre": "Bowl de Pollo",
+      "tag": "Alto en proteína",
+      "precio": 5900,
+      "descripcion": "Pollo a la plancha, quinoa, palta y verduras salteadas.",
+      "calorias": 520,
+      "disponible": true,
+      "ingredientes": [
+        "Pechuga de pollo",
+        "Quinoa",
+        "Palta",
+        "Zanahoria",
+        "Brócoli"
+      ]
+    }
+  }
+]

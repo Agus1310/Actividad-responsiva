@@ -1,0 +1,121 @@
+{
+  "ejecucion": "RUN-RC1-P22-MOV",
+  "prueba": "P22",
+  "flujo": "F01, F03, F05, F06, F07",
+  "criterio": "CA21",
+  "tipo": "Responsivo",
+  "viewport": "movil 390x844",
+  "inicio": "2026-11-27 21:38:10 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:38:16 -03 (UTC-0300)",
+  "duracion_s": 6.8,
+  "esperado": "En un viewport móvil de 390x844 se completan menú, registro, confirmar pedido, pago y Mis pedidos contra el mismo backend.",
+  "observado": [
+    "21:38:10 OK  Menú cargado en móvil",
+    "21:38:11 OK  Errores por campo mostrados: ['Ingresa tu nombre completo.', 'Ingresa un email válido.', 'Ingresa una dirección de entrega.', 'La contraseña debe tener al menos 8 caracteres.']",
+    "21:38:11 OK  Con datos inválidos no se envió POST /auth/registro",
+    "21:38:11 OK  POST /auth/registro respondió 201",
+    "21:38:11 OK  Existe el perfil en clients.db",
+    "21:38:11 OK  La contraseña quedó como hash (64 caracteres) en auth.db",
+    "21:38:11 OK  La barra muestra el nombre del perfil",
+    "21:38:16 OK  Pago aprobado desde móvil",
+    "21:38:16 OK  orders.db: pedido pagado y del usuario creado en móvil"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "850e19a5-790a-4206-a932-4fefff66b025",
+    "57a17910-7e84-49d3-b171-3169128e9e51",
+    "6b6f98b1-75bb-4b1b-a111-6ef0b4b1ede7",
+    "69b87435-607c-4012-830c-31597cac52c4",
+    "c87cd78d-0d92-481d-8e72-bee97dcc2808",
+    "2a582ff9-321a-43ed-82c1-a0ed78b4d462",
+    "1b80759f-d2a8-4fc9-9089-30f7d9a50e32",
+    "b2591f2c-b030-4bc1-992e-fd800abac558",
+    "PED-21843be6",
+    "6a1802cc-2613-4a7c-8b3b-135bdcb5f466",
+    "adb9c3da-4d2a-4968-b7bf-b65f4218719a",
+    "85869bb5-5e2a-4e17-9eda-7fb306cbbb1f",
+    "1def772d-6b77-4292-8535-9a2235c21ea2",
+    "9cb8bc65-b1c7-4074-bcf8-2ae94165e4eb"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN-RC1-P22-MOV-01",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P22_movil/movil_menu.png",
+      "descripcion": "Menú en 390x844"
+    },
+    {
+      "id": "E-RUN-RC1-P22-MOV-02",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P22_movil/movil_nav.png",
+      "descripcion": "Menú hamburguesa abierto"
+    },
+    {
+      "id": "E-RUN-RC1-P22-MOV-03",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P22_movil/registro_invalido.png",
+      "descripcion": "Registro con datos inválidos: errores por campo"
+    },
+    {
+      "id": "E-RUN-RC1-P22-MOV-04",
+      "tipo": "Persistencia",
+      "ruta": "RUN-RC1/P22_movil/clients_db.json",
+      "descripcion": "Perfil creado en clients.db"
+    },
+    {
+      "id": "E-RUN-RC1-P22-MOV-05",
+      "tipo": "Persistencia",
+      "ruta": "RUN-RC1/P22_movil/auth_db.json",
+      "descripcion": "Credencial guardada como hash con sal en auth.db"
+    },
+    {
+      "id": "E-RUN-RC1-P22-MOV-06",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P22_movil/registro_ok.png",
+      "descripcion": "Cuenta creada y sesión iniciada"
+    },
+    {
+      "id": "E-RUN-RC1-P22-MOV-07",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P22_movil/movil_confirmado.png",
+      "descripcion": "Pedido PED-21843be6 confirmado en móvil"
+    },
+    {
+      "id": "E-RUN-RC1-P22-MOV-08",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P22_movil/movil_pago_pasarela.png",
+      "descripcion": "Pasarela de pago simulada (doble de prueba) con el monto del pedido"
+    },
+    {
+      "id": "E-RUN-RC1-P22-MOV-09",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P22_movil/movil_pago_resultado.png",
+      "descripcion": "Resultado mostrado por la pasarela: Pago aprobado"
+    },
+    {
+      "id": "E-RUN-RC1-P22-MOV-10",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P22_movil/movil_pagado.png",
+      "descripcion": "Mis pedidos en móvil con el pedido pagado"
+    },
+    {
+      "id": "E-RUN-RC1-P22-MOV-11",
+      "tipo": "Persistencia",
+      "ruta": "RUN-RC1/P22_movil/orders_db.json",
+      "descripcion": "Pedido hecho desde móvil en orders.db"
+    },
+    {
+      "id": "E-RUN-RC1-P22-MOV-12",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN-RC1/P22_movil/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN-RC1-P22-MOV-13",
+      "tipo": "Logs",
+      "ruta": "RUN-RC1/P22_movil/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

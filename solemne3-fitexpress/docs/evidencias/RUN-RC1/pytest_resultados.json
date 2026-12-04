@@ -1,0 +1,206 @@
+{
+  "test_catalogo_anonimo_devuelve_productos_del_frontend": {
+    "archivo": "pruebas.test_1_catalogo",
+    "resultado": "aprobada"
+  },
+  "test_catalogo_no_expone_campos_internos": {
+    "archivo": "pruebas.test_1_catalogo",
+    "resultado": "aprobada"
+  },
+  "test_filtro_invalido_da_400": {
+    "archivo": "pruebas.test_1_catalogo",
+    "resultado": "aprobada"
+  },
+  "test_detalle_incluye_ingredientes": {
+    "archivo": "pruebas.test_1_catalogo",
+    "resultado": "aprobada"
+  },
+  "test_detalle_inexistente_da_404": {
+    "archivo": "pruebas.test_1_catalogo",
+    "resultado": "aprobada"
+  },
+  "test_ruta_no_publicada_da_404": {
+    "archivo": "pruebas.test_1_catalogo",
+    "resultado": "aprobada"
+  },
+  "test_registro_valida_en_el_servidor": {
+    "archivo": "pruebas.test_2_seguridad",
+    "resultado": "aprobada"
+  },
+  "test_registro_no_devuelve_password_ni_direccion": {
+    "archivo": "pruebas.test_2_seguridad",
+    "resultado": "aprobada"
+  },
+  "test_login_con_clave_incorrecta_da_401": {
+    "archivo": "pruebas.test_2_seguridad",
+    "resultado": "aprobada"
+  },
+  "test_operacion_protegida_sin_sesion_da_401": {
+    "archivo": "pruebas.test_2_seguridad",
+    "resultado": "aprobada"
+  },
+  "test_token_inventado_da_401": {
+    "archivo": "pruebas.test_2_seguridad",
+    "resultado": "aprobada"
+  },
+  "test_cliente_no_puede_administrar_catalogo": {
+    "archivo": "pruebas.test_2_seguridad",
+    "resultado": "aprobada"
+  },
+  "test_cabeceras_de_identidad_falsas_se_ignoran": {
+    "archivo": "pruebas.test_2_seguridad",
+    "resultado": "aprobada"
+  },
+  "test_acceso_directo_al_backend_sin_llave_da_403": {
+    "archivo": "pruebas.test_2_seguridad",
+    "resultado": "aprobada"
+  },
+  "test_acceso_directo_con_llave_falsa_da_403": {
+    "archivo": "pruebas.test_2_seguridad",
+    "resultado": "aprobada"
+  },
+  "test_cliente_ve_su_perfil_completo": {
+    "archivo": "pruebas.test_2_seguridad",
+    "resultado": "aprobada"
+  },
+  "test_listado_de_clientes_del_operador_no_trae_direccion": {
+    "archivo": "pruebas.test_2_seguridad",
+    "resultado": "aprobada"
+  },
+  "test_logout_revoca_el_token": {
+    "archivo": "pruebas.test_2_seguridad",
+    "resultado": "aprobada"
+  },
+  "test_total_lo_calcula_el_servidor": {
+    "archivo": "pruebas.test_3_pedidos",
+    "resultado": "aprobada"
+  },
+  "test_precio_enviado_por_el_navegador_se_rechaza": {
+    "archivo": "pruebas.test_3_pedidos",
+    "resultado": "aprobada"
+  },
+  "test_pedido_sin_idempotency_key_da_422": {
+    "archivo": "pruebas.test_3_pedidos",
+    "resultado": "aprobada"
+  },
+  "test_reintento_con_misma_clave_no_duplica": {
+    "archivo": "pruebas.test_3_pedidos",
+    "resultado": "aprobada"
+  },
+  "test_stock_insuficiente_da_409_y_no_descuenta": {
+    "archivo": "pruebas.test_3_pedidos",
+    "resultado": "aprobada"
+  },
+  "test_producto_inexistente_da_404": {
+    "archivo": "pruebas.test_3_pedidos",
+    "resultado": "aprobada"
+  },
+  "test_operador_no_puede_crear_pedidos": {
+    "archivo": "pruebas.test_3_pedidos",
+    "resultado": "aprobada"
+  },
+  "test_cliente_solo_ve_sus_pedidos": {
+    "archivo": "pruebas.test_3_pedidos",
+    "resultado": "aprobada"
+  },
+  "test_cliente_no_puede_anular_pedido_ajeno": {
+    "archivo": "pruebas.test_3_pedidos",
+    "resultado": "aprobada"
+  },
+  "test_anular_devuelve_el_stock_y_conserva_el_pedido": {
+    "archivo": "pruebas.test_3_pedidos",
+    "resultado": "aprobada"
+  },
+  "test_operador_no_puede_marcar_pagado_a_mano": {
+    "archivo": "pruebas.test_3_pedidos",
+    "resultado": "aprobada"
+  },
+  "test_transicion_invalida_da_409": {
+    "archivo": "pruebas.test_3_pedidos",
+    "resultado": "aprobada"
+  },
+  "test_operador_administra_catalogo": {
+    "archivo": "pruebas.test_3_pedidos",
+    "resultado": "aprobada"
+  },
+  "test_monto_del_pago_viene_de_orders": {
+    "archivo": "pruebas.test_4_pagos",
+    "resultado": "aprobada"
+  },
+  "test_no_se_paga_pedido_ajeno": {
+    "archivo": "pruebas.test_4_pagos",
+    "resultado": "aprobada"
+  },
+  "test_aviso_con_firma_falsa_se_rechaza": {
+    "archivo": "pruebas.test_4_pagos",
+    "resultado": "aprobada"
+  },
+  "test_aviso_con_monto_alterado_se_rechaza": {
+    "archivo": "pruebas.test_4_pagos",
+    "resultado": "aprobada"
+  },
+  "test_aviso_valido_marca_pagado_y_duplicado_no_reprocesa": {
+    "archivo": "pruebas.test_4_pagos",
+    "resultado": "aprobada"
+  },
+  "test_cliente_no_puede_confirmar_su_propio_pago": {
+    "archivo": "pruebas.test_4_pagos",
+    "resultado": "aprobada"
+  },
+  "test_flujo_completo_hasta_entregado": {
+    "archivo": "pruebas.test_4_pagos",
+    "resultado": "aprobada"
+  },
+  "test_graphql_sin_sesion_da_401": {
+    "archivo": "pruebas.test_5_graphql",
+    "resultado": "aprobada"
+  },
+  "test_resumen_combina_tres_subsistemas": {
+    "archivo": "pruebas.test_5_graphql",
+    "resultado": "aprobada"
+  },
+  "test_mis_pedidos_trae_solo_los_propios": {
+    "archivo": "pruebas.test_5_graphql",
+    "resultado": "aprobada"
+  },
+  "test_resumen_de_pedido_ajeno_no_devuelve_datos": {
+    "archivo": "pruebas.test_5_graphql",
+    "resultado": "aprobada"
+  },
+  "test_campo_restringido_para_cliente": {
+    "archivo": "pruebas.test_5_graphql",
+    "resultado": "aprobada"
+  },
+  "test_limite_de_profundidad": {
+    "archivo": "pruebas.test_5_graphql",
+    "resultado": "aprobada"
+  },
+  "test_limite_de_alias": {
+    "archivo": "pruebas.test_5_graphql",
+    "resultado": "aprobada"
+  },
+  "test_limite_de_resultados": {
+    "archivo": "pruebas.test_5_graphql",
+    "resultado": "aprobada"
+  },
+  "test_introspeccion_desactivada": {
+    "archivo": "pruebas.test_5_graphql",
+    "resultado": "aprobada"
+  },
+  "test_catalogo_con_inventory_caido_da_503_controlado": {
+    "archivo": "pruebas.test_6_caidas",
+    "resultado": "omitida"
+  },
+  "test_pedido_con_inventory_caido_no_se_crea": {
+    "archivo": "pruebas.test_6_caidas",
+    "resultado": "omitida"
+  },
+  "test_graphql_con_payments_caido_responde_parcial_identificado": {
+    "archivo": "pruebas.test_6_caidas",
+    "resultado": "omitida"
+  },
+  "test_muchos_intentos_de_login_dan_429": {
+    "archivo": "pruebas.test_7_limite_login",
+    "resultado": "aprobada"
+  }
+}

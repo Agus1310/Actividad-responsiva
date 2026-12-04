@@ -1,0 +1,16 @@
+{
+  "base": "orders/data/orders.db",
+  "consulta": "SELECT id, estado, total FROM pedidos WHERE user_id = ? AND idempotency_key = ?",
+  "parametros": [
+    "USR-17acf8da",
+    "cb99e9dd-8cca-4eef-8620-da2b282d097d"
+  ],
+  "resultado": [
+    {
+      "id": "PED-4516ed0d",
+      "estado": "pendiente_pago",
+      "total": 2500
+    }
+  ],
+  "momento": "2026-11-27 21:41:49 -03 (UTC-0300)"
+}

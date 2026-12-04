@@ -1,0 +1,62 @@
+{
+  "ejecucion": "RUN01-P08-ESC",
+  "prueba": "P08",
+  "flujo": "F05",
+  "criterio": "CA07",
+  "tipo": "Límite (reintento)",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:41:48 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:41:49 -03 (UTC-0300)",
+  "duracion_s": 1.1,
+  "esperado": "Si se pierde la respuesta de confirmar y el cliente reintenta, se envía la misma Idempotency-Key, la pantalla muestra un solo pedido y en orders.db hay un único pedido para esa clave.",
+  "observado": [
+    "21:41:49 OK  La pantalla ofrece reintentar: 'No se pudo confirmar el pedido. No hay conexión con el servidor. Intenta de nuevo en un momento. Puedes volver a intentar: no se duplicará tu pedido.'",
+    "21:41:49 OK  El reintento usó la misma Idempotency-Key",
+    "21:41:49 OK  El reintento devolvió el mismo pedido PED-4516ed0d",
+    "21:41:49 OK  orders.db tiene 1 pedido para esa clave"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "92128d87-b8ae-4136-9a66-5677c5be564e",
+    "0b5cd7fa-eda7-472a-848b-7f1243790a3c",
+    "2ec22eae-47bc-4a09-af77-66b899e4ffa4",
+    "648ea5af-8374-49db-a4be-90191f4cb06b",
+    "1855bc94-ab05-42c3-af27-ad5785063296",
+    "PED-4516ed0d",
+    "23e0a6a1-4cfa-419e-a897-22ca1ae8bcd9",
+    "321e0cb5-7a69-43da-8625-0d3e3fd31cc9"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN01-P08-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN01/P08_escritorio/respuesta_perdida.png",
+      "descripcion": "Confirmar con la respuesta perdida"
+    },
+    {
+      "id": "E-RUN01-P08-ESC-02",
+      "tipo": "Persistencia",
+      "ruta": "RUN01/P08_escritorio/orders_db.json",
+      "descripcion": "Pedidos de B con esa Idempotency-Key"
+    },
+    {
+      "id": "E-RUN01-P08-ESC-03",
+      "tipo": "Captura",
+      "ruta": "RUN01/P08_escritorio/reintento_ok.png",
+      "descripcion": "Reintento confirmado: PED-4516ed0d"
+    },
+    {
+      "id": "E-RUN01-P08-ESC-04",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN01/P08_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN01-P08-ESC-05",
+      "tipo": "Logs",
+      "ruta": "RUN01/P08_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

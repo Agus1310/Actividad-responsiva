@@ -1,0 +1,2 @@
+[backend.log] 2026-11-28 00:41:39,963 INFO gateway request_id=23a06881-8aee-46c7-8405-4baf843fbc50 ip=127.0.0.1 GET /api/v1/products status=200 user=- 48ms
+[inventory.log] 2026-11-28 00:41:39,959 INFO inventory request_id=23a06881-8aee-46c7-8405-4baf843fbc50 GET /products status=200 32ms

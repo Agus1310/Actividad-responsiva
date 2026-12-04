@@ -1,0 +1,17 @@
+[backend.log] 2026-11-28 00:41:44,779 INFO auth request_id=3e146313-eab7-4bc8-9d49-ca2c6ec023b0 POST /logout status=200 5ms
+[backend.log] 2026-11-28 00:41:46,036 INFO auth request_id=d694b308-7800-40aa-bbe9-c7a0ae25ec1e POST /login status=200 39ms
+[backend.log] 2026-11-28 00:41:46,039 INFO gateway request_id=d694b308-7800-40aa-bbe9-c7a0ae25ec1e ip=127.0.0.1 POST /api/v1/auth/login status=200 user=- 57ms
+[backend.log] 2026-11-28 00:41:46,064 INFO auth request_id=1c384ecd-cd87-4d58-8490-a2d5e52d0614 POST /introspect status=200 2ms
+[backend.log] 2026-11-28 00:41:46,081 INFO clients request_id=1c384ecd-cd87-4d58-8490-a2d5e52d0614 GET /clients/me status=200 1ms
+[backend.log] 2026-11-28 00:41:46,083 INFO gateway request_id=1c384ecd-cd87-4d58-8490-a2d5e52d0614 ip=127.0.0.1 GET /api/v1/clients/me status=200 user=USR-17acf8da 33ms
+[backend.log] 2026-11-28 00:41:46,113 INFO auth request_id=26e9ae29-afaf-4bae-a437-b9de8496b8ee POST /introspect status=200 2ms
+[backend.log] 2026-11-28 00:41:46,157 INFO orders request_id=26e9ae29-afaf-4bae-a437-b9de8496b8ee GET /internal/orders status=200 1ms
+[backend.log] 2026-11-28 00:41:46,182 INFO graphql request_id=26e9ae29-afaf-4bae-a437-b9de8496b8ee POST /graphql status=200 55ms
+[backend.log] 2026-11-28 00:41:46,185 INFO gateway request_id=26e9ae29-afaf-4bae-a437-b9de8496b8ee ip=127.0.0.1 POST /api/v1/graphql status=200 user=USR-17acf8da 89ms
+[backend.log] 2026-11-28 00:41:48,066 INFO auth request_id=1906214e-7314-44b6-853a-a97eaa35e8a4 POST /introspect status=200 1ms
+[backend.log] 2026-11-28 00:41:48,105 INFO clients request_id=1906214e-7314-44b6-853a-a97eaa35e8a4 GET /internal/clients/USR-17acf8da status=200 0ms
+[backend.log] 2026-11-28 00:41:48,144 INFO orders request_id=1906214e-7314-44b6-853a-a97eaa35e8a4 POST /orders status=409 55ms
+[backend.log] 2026-11-28 00:41:48,146 INFO gateway request_id=1906214e-7314-44b6-853a-a97eaa35e8a4 ip=127.0.0.1 POST /api/v1/orders status=409 user=USR-17acf8da 98ms
+[inventory.log] 2026-11-28 00:41:48,124 INFO inventory request_id=1906214e-7314-44b6-853a-a97eaa35e8a4 GET /internal/products status=200 1ms
+[inventory.log] 2026-11-28 00:41:48,142 INFO inventory request_id=1906214e-7314-44b6-853a-a97eaa35e8a4 POST /internal/reservas status=409 1ms
+[payments.log] 2026-11-28 00:41:46,180 INFO payments request_id=26e9ae29-afaf-4bae-a437-b9de8496b8ee GET /internal/payments status=200 1ms
