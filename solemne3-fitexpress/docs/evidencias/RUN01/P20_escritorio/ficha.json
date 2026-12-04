@@ -1,0 +1,48 @@
+{
+  "ejecucion": "RUN01-P20-ESC",
+  "prueba": "P20",
+  "flujo": "F10",
+  "criterio": "CA19",
+  "tipo": "Éxito",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:42:17 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:42:19 -03 (UTC-0300)",
+  "duracion_s": 1.3,
+  "esperado": "Ventas del día en el panel coincide con las unidades y montos de los pedidos pagados en orders.db.",
+  "observado": [
+    "21:42:19 OK  Las 2 filas de la pantalla coinciden con orders.db"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "0cf3900e-c473-4f13-a914-9c24e0ff89ee",
+    "1a8dd81e-656c-471c-b773-cb0ded2a526d",
+    "49813f96-3d97-49b7-be2e-c1beb237a548"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN01-P20-ESC-01",
+      "tipo": "Persistencia",
+      "ruta": "RUN01/P20_escritorio/ventas.json",
+      "descripcion": "Ventas del día en pantalla y consulta directa a orders.db"
+    },
+    {
+      "id": "E-RUN01-P20-ESC-02",
+      "tipo": "Captura",
+      "ruta": "RUN01/P20_escritorio/ventas.png",
+      "descripcion": "Ventas del día en el panel"
+    },
+    {
+      "id": "E-RUN01-P20-ESC-03",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN01/P20_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN01-P20-ESC-04",
+      "tipo": "Logs",
+      "ruta": "RUN01/P20_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}
