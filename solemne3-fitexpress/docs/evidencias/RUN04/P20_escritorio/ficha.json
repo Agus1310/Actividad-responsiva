@@ -1,0 +1,53 @@
+{
+  "ejecucion": "RUN04-P20-ESC",
+  "prueba": "P20",
+  "flujo": "F10",
+  "criterio": "CA19",
+  "tipo": "Éxito",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 22:03:52 -03 (UTC-0300)",
+  "fin": "2026-11-27 22:03:53 -03 (UTC-0300)",
+  "duracion_s": 1.3,
+  "esperado": "Ventas del día en el panel muestra solo los pedidos pagados de hoy según la hora de Chile (America/Santiago) y coincide con las unidades y montos calculados desde orders.db. Un pedido de hoy a las 23:30 cuenta en el día y uno de ayer a las 23:30 no.",
+  "observado": [
+    "22:03:52 OK  Hay 2 pedidos pagados para la prueba",
+    "22:03:52 Precondición controlada: PED-3a3b3f4f queda creado hoy a las 23:30 de Chile (2026-11-28T02:30:00+00:00 en UTC) y PED-b7b06989 ayer a las 23:30 de Chile",
+    "22:03:53 OK  Las 2 filas de la pantalla coinciden con el cálculo desde orders.db para el 2026-11-27 (hora de Chile)",
+    "22:03:53 OK  El pedido de las 23:30 de hoy cuenta en el día y el de ayer a las 23:30 no"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "PED-3a3b3f4f",
+    "PED-b7b06989",
+    "a047a96b-114e-4246-a0f6-d8344e0f24bd",
+    "42a576a0-1f48-4b5b-bd90-2f98dbcb1788",
+    "e6dd0160-c1a9-4efe-b0e3-482b762094e0"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN04-P20-ESC-01",
+      "tipo": "Persistencia",
+      "ruta": "RUN04/P20_escritorio/ventas.json",
+      "descripcion": "Ventas del día en pantalla y cálculo independiente desde orders.db con la fecha de Chile"
+    },
+    {
+      "id": "E-RUN04-P20-ESC-02",
+      "tipo": "Captura",
+      "ruta": "RUN04/P20_escritorio/ventas.png",
+      "descripcion": "Ventas del día en el panel"
+    },
+    {
+      "id": "E-RUN04-P20-ESC-03",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN04/P20_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN04-P20-ESC-04",
+      "tipo": "Logs",
+      "ruta": "RUN04/P20_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}
