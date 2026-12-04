@@ -1,0 +1,225 @@
+[
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/logout",
+    "status": 200,
+    "x_request_id": "20666734-babb-40d6-b733-21079bcbcebc",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "message": "Sesion cerrada"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "status": 200,
+    "x_request_id": "6d6df506-d8ca-4950-b192-0cc4f034a13b",
+    "idempotency_key": null,
+    "authorization": null,
+    "cuerpo_enviado": {
+      "email": "cliente.a@demo.cl",
+      "password": "***"
+    },
+    "cuerpo_respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800,
+      "rol": "cliente"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/clients/me",
+    "status": 200,
+    "x_request_id": "b1a5262c-0960-4f0d-9359-0f44042e7ee1",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "id": "USR-065a35c3",
+      "nombre": "Cliente Demo A",
+      "email": "cliente.a@demo.cl",
+      "direccion": "Av. Demo 100, Santiago",
+      "telefono": null
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "88aa3694-e3e3-4235-bd61-ead70c241b62",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-1dd8573e",
+            "estado": "pendiente_pago",
+            "total": 15000,
+            "creadoEn": "2026-11-28T00:37:17.484882+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 2,
+                "subtotal": 11800,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "198d9aff-2751-4bed-a868-7f0f73790bf3",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-1dd8573e",
+            "estado": "pendiente_pago",
+            "total": 15000,
+            "creadoEn": "2026-11-28T00:37:17.484882+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 2,
+                "subtotal": 11800,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/payments",
+    "status": 201,
+    "x_request_id": "1e2b7140-8bbb-40d0-947a-4e73f37e36cf",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "order_id": "PED-1dd8573e"
+    },
+    "cuerpo_respuesta": {
+      "id": "PAG-0bf44bda",
+      "order_id": "PED-1dd8573e",
+      "monto": 15000,
+      "estado": "iniciado",
+      "provider_ref": "PRV-f5a08a84e129",
+      "url_pago": "http://127.0.0.1:9100/pagar?ref=PRV-f5a08a84e129"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "69fd3d62-f56f-4789-b64a-7fde535b40a9",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-1dd8573e",
+            "estado": "pendiente_pago",
+            "total": 15000,
+            "creadoEn": "2026-11-28T00:37:17.484882+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 2,
+                "subtotal": 11800,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "iniciado",
+              "monto": 15000
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "7e89b280-8a55-4248-b8c8-3b559ff1a471",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-1dd8573e",
+            "estado": "pagado",
+            "total": 15000,
+            "creadoEn": "2026-11-28T00:37:17.484882+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 2,
+                "subtotal": 11800,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "aprobado",
+              "monto": 15000
+            }
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "base": "clients/data/clients.db",
+  "consulta": "SELECT user_id, nombre, email, direccion FROM perfiles WHERE email = ?",
+  "parametros": [
+    "nuevo.run-rc1.escritorio.e0b7@correo-prueba.cl"
+  ],
+  "resultado": [
+    {
+      "user_id": "USR-1f9433c5",
+      "nombre": "Valentina Soto",
+      "email": "nuevo.run-rc1.escritorio.e0b7@correo-prueba.cl",
+      "direccion": "Av. Matta 845, Santiago"
+    }
+  ],
+  "momento": "2026-11-27 21:36:45 -03 (UTC-0300)"
+}

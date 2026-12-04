@@ -1,0 +1,64 @@
+{
+  "ejecucion": "RUN-RC1-P09-ESC",
+  "prueba": "P09",
+  "flujo": "F05",
+  "criterio": "CA08",
+  "tipo": "Fallo y recuperación",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:37:50 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:37:52 -03 (UTC-0300)",
+  "duracion_s": 2.4,
+  "esperado": "Con inventory detenido, confirmar muestra un mensaje entendible con código de soporte y no se crea pedido. Con inventory de vuelta, el mismo carrito se confirma.",
+  "observado": [
+    "21:37:51 Fallo controlado: se detiene el proceso de inventory",
+    "21:37:51 OK  Respuesta 503; pantalla: 'No se pudo confirmar el pedido. Un servicio interno no esta disponible (código 191562b6) Puedes volver a intentar: no se duplicará tu pedido.'",
+    "21:37:51 OK  No se creó pedido mientras inventory estaba detenido",
+    "21:37:52 Recuperación: inventory vuelve a iniciarse",
+    "21:37:52 OK  Con inventory de vuelta el mismo carrito se confirmó (un pedido nuevo)"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "6ffaff32-a7a0-4fa5-9da4-2eb1ff7343f1",
+    "37203bcb-a859-427e-8800-b0a5b072c4fc",
+    "19dc0cc0-b7d7-4089-a6b2-1ddff5d99de2",
+    "a0c51878-1c15-4a3f-a5c6-273f3c7ed382",
+    "191562b6-74ad-4193-a8cc-8c3321a74efd",
+    "d356c92b-7094-4929-99ec-5e52edd9de48",
+    "4cb71b10-da11-4e09-bc60-ca08ef46a108",
+    "PED-f5dd6aae",
+    "4715528b-3101-4b0f-bcd5-e3117151a0df"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN-RC1-P09-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P09_escritorio/inventory_caido.png",
+      "descripcion": "Confirmar con inventory detenido"
+    },
+    {
+      "id": "E-RUN-RC1-P09-ESC-02",
+      "tipo": "Persistencia",
+      "ruta": "RUN-RC1/P09_escritorio/persistencia.json",
+      "descripcion": "Conteo de pedidos de A en orders.db"
+    },
+    {
+      "id": "E-RUN-RC1-P09-ESC-03",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P09_escritorio/recuperado.png",
+      "descripcion": "Pedido PED-f5dd6aae confirmado después de la recuperación"
+    },
+    {
+      "id": "E-RUN-RC1-P09-ESC-04",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN-RC1/P09_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN-RC1-P09-ESC-05",
+      "tipo": "Logs",
+      "ruta": "RUN-RC1/P09_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

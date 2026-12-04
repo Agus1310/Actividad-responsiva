@@ -1,0 +1,20 @@
+{
+  "base": "payments/data/payments.db",
+  "consulta": "SELECT id, estado, monto FROM pagos WHERE order_id = ? ORDER BY creado_en",
+  "parametros": [
+    "PED-09d941fd"
+  ],
+  "resultado": [
+    {
+      "id": "PAG-9ecbceb8",
+      "estado": "rechazado",
+      "monto": 3200
+    },
+    {
+      "id": "PAG-86d5502f",
+      "estado": "aprobado",
+      "monto": 3200
+    }
+  ],
+  "momento": "2026-11-27 21:37:36 -03 (UTC-0300)"
+}
