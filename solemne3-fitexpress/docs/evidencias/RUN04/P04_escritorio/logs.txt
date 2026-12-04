@@ -1,0 +1,10 @@
+[backend.log] 2026-11-28 01:03:15,906 INFO gateway request_id=36a0a277-e4e2-4c3c-802a-85f5895230dd ip=127.0.0.1 GET /api/v1/products status=200 user=- 40ms
+[backend.log] 2026-11-28 01:03:16,432 INFO auth request_id=8a297a57-887b-47a6-895f-b133345189b0 POST /internal/usuarios status=201 47ms
+[backend.log] 2026-11-28 01:03:16,439 INFO clients request_id=8a297a57-887b-47a6-895f-b133345189b0 POST /clients/registro status=201 70ms
+[backend.log] 2026-11-28 01:03:16,442 INFO gateway request_id=8a297a57-887b-47a6-895f-b133345189b0 ip=127.0.0.1 POST /api/v1/auth/registro status=201 user=- 87ms
+[backend.log] 2026-11-28 01:03:16,501 INFO auth request_id=2a732dfd-2703-47a7-919a-d4572901731b POST /login status=200 37ms
+[backend.log] 2026-11-28 01:03:16,504 INFO gateway request_id=2a732dfd-2703-47a7-919a-d4572901731b ip=127.0.0.1 POST /api/v1/auth/login status=200 user=- 52ms
+[backend.log] 2026-11-28 01:03:16,536 INFO auth request_id=e350a0cc-8986-4d25-9a2e-dc8c9ed1398d POST /introspect status=200 2ms
+[backend.log] 2026-11-28 01:03:16,557 INFO clients request_id=e350a0cc-8986-4d25-9a2e-dc8c9ed1398d GET /clients/me status=200 1ms
+[backend.log] 2026-11-28 01:03:16,560 INFO gateway request_id=e350a0cc-8986-4d25-9a2e-dc8c9ed1398d ip=127.0.0.1 GET /api/v1/clients/me status=200 user=USR-78859dfe 43ms
+[inventory.log] 2026-11-28 01:03:15,904 INFO inventory request_id=36a0a277-e4e2-4c3c-802a-85f5895230dd GET /products status=200 1ms

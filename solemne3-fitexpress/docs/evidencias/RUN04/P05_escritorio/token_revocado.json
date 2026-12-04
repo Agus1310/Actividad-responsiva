@@ -1,0 +1,8 @@
+{
+  "solicitud": "GET /api/v1/clients/me con el token usado antes de salir (token oculto)",
+  "status": 401,
+  "x_request_id": "af6e97af-06b1-4ffb-8642-84a55636336c",
+  "cuerpo": {
+    "detail": "Sesion invalida o expirada"
+  }
+}

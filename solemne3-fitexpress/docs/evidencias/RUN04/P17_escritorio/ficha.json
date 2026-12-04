@@ -1,0 +1,65 @@
+{
+  "ejecucion": "RUN04-P17-ESC",
+  "prueba": "P17",
+  "flujo": "F07",
+  "criterio": "CA16",
+  "tipo": "Éxito",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 22:03:42 -03 (UTC-0300)",
+  "fin": "2026-11-27 22:03:45 -03 (UTC-0300)",
+  "duracion_s": 3.3,
+  "esperado": "Anular un pedido pendiente lo deja 'Anulado' (sigue existiendo en orders.db) y devuelve el stock reservado.",
+  "observado": [
+    "22:03:44 OK  Al confirmar se reservaron 2 unidades",
+    "22:03:45 OK  La tarjeta muestra 'Anulado'",
+    "22:03:45 OK  orders.db cancelado (no borrado), stock devuelto y reserva liberada"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "dabb93c0-1233-444d-aa31-b0b97f529cd1",
+    "84b474fd-203c-4125-912c-640941c6bf17",
+    "e8796ef7-cc14-4137-929f-f4099ee97cfa",
+    "41bdbb43-1c9a-41a2-88c5-c11bc956b34d",
+    "90c40680-87ac-4b15-a33a-52cdd69443ba",
+    "fea12a66-396b-4622-99a3-f9e2648eb93e",
+    "PED-acb40dc3",
+    "40ee41b5-745c-4dd2-b49f-9da156db1caf",
+    "1b7e93d8-9e17-4063-bb31-8117fa51b7ae",
+    "bf4cc686-9c50-4087-83da-764413890df9",
+    "ba11c7d7-14cb-4e40-bf39-3012dc8bf437",
+    "759a014c-b53e-40a9-8dc4-b81856a43a01"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN04-P17-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN04/P17_escritorio/anulado.png",
+      "descripcion": "Pedido PED-acb40dc3 anulado"
+    },
+    {
+      "id": "E-RUN04-P17-ESC-02",
+      "tipo": "Persistencia",
+      "ruta": "RUN04/P17_escritorio/orders_db.json",
+      "descripcion": "El pedido anulado sigue en orders.db"
+    },
+    {
+      "id": "E-RUN04-P17-ESC-03",
+      "tipo": "Persistencia",
+      "ruta": "RUN04/P17_escritorio/inventory_db.json",
+      "descripcion": "Stock y reserva después de anular"
+    },
+    {
+      "id": "E-RUN04-P17-ESC-04",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN04/P17_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN04-P17-ESC-05",
+      "tipo": "Logs",
+      "ruta": "RUN04/P17_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

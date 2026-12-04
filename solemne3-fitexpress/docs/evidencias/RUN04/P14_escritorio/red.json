@@ -1,0 +1,112 @@
+[
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/logout",
+    "status": 200,
+    "x_request_id": "d5c9b0d6-eff9-4f1e-8535-022f49557d6d",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "message": "Sesion cerrada"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "status": 200,
+    "x_request_id": "88557dba-50af-4900-adb2-b19d75ff601a",
+    "idempotency_key": null,
+    "authorization": null,
+    "cuerpo_enviado": {
+      "email": "cliente.b@demo.cl",
+      "password": "***"
+    },
+    "cuerpo_respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800,
+      "rol": "cliente"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/clients/me",
+    "status": 200,
+    "x_request_id": "1a60e308-a620-4dfe-91de-e6194ad6c3db",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "id": "USR-79d79b32",
+      "nombre": "Cliente Demo B",
+      "email": "cliente.b@demo.cl",
+      "direccion": "Av. Demo 200, Santiago",
+      "telefono": null
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "16748e2b-9cc3-48fd-9340-9eac7f50051e",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-0b976af5",
+            "estado": "pendiente_pago",
+            "total": 2500,
+            "creadoEn": "2026-11-28T01:03:24.275496+00:00",
+            "items": [
+              {
+                "nombre": "Snack Energético",
+                "cantidad": 1,
+                "subtotal": 2500,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "44d6f6f9-2fa4-4fde-9b0e-4e2e250eec2e",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-0b976af5",
+            "estado": "pendiente_pago",
+            "total": 2500,
+            "creadoEn": "2026-11-28T01:03:24.275496+00:00",
+            "items": [
+              {
+                "nombre": "Snack Energético",
+                "cantidad": 1,
+                "subtotal": 2500,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          }
+        ]
+      }
+    }
+  }
+]

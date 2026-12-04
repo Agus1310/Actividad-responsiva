@@ -1,0 +1,18 @@
+[backend.log] 2026-11-28 01:03:38,545 INFO auth request_id=9bb0f35a-a941-431d-89da-16f31f439257 POST /logout status=200 5ms
+[backend.log] 2026-11-28 01:03:38,746 INFO auth request_id=20ab4524-fdda-406f-a1dc-6e2adb07cf3a POST /login status=200 37ms
+[backend.log] 2026-11-28 01:03:38,748 INFO gateway request_id=20ab4524-fdda-406f-a1dc-6e2adb07cf3a ip=127.0.0.1 POST /api/v1/auth/login status=200 user=- 53ms
+[backend.log] 2026-11-28 01:03:38,775 INFO auth request_id=cceef3c8-0591-4342-800d-576af56e2f9b POST /introspect status=200 2ms
+[backend.log] 2026-11-28 01:03:38,789 INFO clients request_id=cceef3c8-0591-4342-800d-576af56e2f9b GET /clients/me status=200 1ms
+[backend.log] 2026-11-28 01:03:38,791 INFO gateway request_id=cceef3c8-0591-4342-800d-576af56e2f9b ip=127.0.0.1 GET /api/v1/clients/me status=200 user=USR-5318cedc 33ms
+[backend.log] 2026-11-28 01:03:38,816 INFO auth request_id=dc7060dd-f53b-4803-b70f-77c5b4322f80 POST /introspect status=200 2ms
+[backend.log] 2026-11-28 01:03:38,846 INFO orders request_id=dc7060dd-f53b-4803-b70f-77c5b4322f80 GET /internal/orders status=200 1ms
+[backend.log] 2026-11-28 01:03:38,880 INFO graphql request_id=dc7060dd-f53b-4803-b70f-77c5b4322f80 POST /graphql status=200 50ms
+[backend.log] 2026-11-28 01:03:38,883 INFO gateway request_id=dc7060dd-f53b-4803-b70f-77c5b4322f80 ip=127.0.0.1 POST /api/v1/graphql status=200 user=USR-5318cedc 81ms
+[backend.log] 2026-11-28 01:03:38,941 INFO auth request_id=14a0f741-f9c2-4222-b3c0-499b4c90dfd1 POST /introspect status=200 1ms
+[backend.log] 2026-11-28 01:03:38,973 INFO orders request_id=14a0f741-f9c2-4222-b3c0-499b4c90dfd1 GET /internal/orders status=200 1ms
+[backend.log] 2026-11-28 01:03:39,027 INFO graphql request_id=14a0f741-f9c2-4222-b3c0-499b4c90dfd1 POST /graphql status=200 73ms
+[backend.log] 2026-11-28 01:03:39,029 INFO gateway request_id=14a0f741-f9c2-4222-b3c0-499b4c90dfd1 ip=127.0.0.1 POST /api/v1/graphql status=200 user=USR-5318cedc 103ms
+[inventory.log] 2026-11-28 01:03:38,861 INFO inventory request_id=dc7060dd-f53b-4803-b70f-77c5b4322f80 GET /internal/products status=200 1ms
+[inventory.log] 2026-11-28 01:03:39,007 INFO inventory request_id=14a0f741-f9c2-4222-b3c0-499b4c90dfd1 GET /internal/products status=200 1ms
+[payments.log] 2026-11-28 01:03:38,877 INFO payments request_id=dc7060dd-f53b-4803-b70f-77c5b4322f80 GET /internal/payments status=200 2ms
+[payments.log] 2026-11-28 01:03:39,025 INFO payments request_id=14a0f741-f9c2-4222-b3c0-499b4c90dfd1 GET /internal/payments status=200 1ms
