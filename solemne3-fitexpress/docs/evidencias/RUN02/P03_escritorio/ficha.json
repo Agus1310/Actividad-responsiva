@@ -1,0 +1,47 @@
+{
+  "ejecucion": "RUN02-P03-ESC",
+  "prueba": "P03",
+  "flujo": "F02",
+  "criterio": "CA02",
+  "tipo": "Éxito",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:43:10 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:43:11 -03 (UTC-0300)",
+  "duracion_s": 0.5,
+  "esperado": "Ver detalle muestra los ingredientes y calorías que devuelve GET /api/v1/products/{id}.",
+  "observado": [
+    "21:43:11 OK  Ingredientes en pantalla iguales a la API (5)",
+    "21:43:11 OK  Calorías mostradas iguales a la API"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "04f984e7-7848-45c7-876e-9256869300ad"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN02-P03-ESC-01",
+      "tipo": "Respuesta API",
+      "ruta": "RUN02/P03_escritorio/api_detalle.json",
+      "descripcion": "GET /api/v1/products/bowl-pollo"
+    },
+    {
+      "id": "E-RUN02-P03-ESC-02",
+      "tipo": "Captura",
+      "ruta": "RUN02/P03_escritorio/detalle.png",
+      "descripcion": "Pantalla Detalle de Bowl de Pollo"
+    },
+    {
+      "id": "E-RUN02-P03-ESC-03",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN02/P03_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN02-P03-ESC-04",
+      "tipo": "Logs",
+      "ruta": "RUN02/P03_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "ejecucion": "RUN02-P05-ESC",
+  "prueba": "P05",
+  "flujo": "F04",
+  "criterio": "CA04",
+  "tipo": "Rechazo y límite",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:43:12 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:43:13 -03 (UTC-0300)",
+  "duracion_s": 1.5,
+  "esperado": "Con clave incorrecta se ve 'Credenciales incorrectas' y no hay sesión. Al salir, el token queda revocado (su siguiente uso da 401) y no quedan datos personales del usuario en la página. Con la sesión vencida, la pantalla vuelve al formulario de entrada; si la sesión deja de ser válida mientras se entra, se ve un mensaje entendible (no un error técnico).",
+  "observado": [
+    "21:43:12 OK  Mensaje mostrado: 'Credenciales incorrectas (código c79a48e5)'",
+    "21:43:12 OK  No quedó sesión iniciada",
+    "21:43:13 OK  Después de salir no quedan datos del perfil en la página (control de INC-03)",
+    "21:43:13 OK  Token usado después de salir responde 401",
+    "21:43:13 Fallo simulado en el navegador: GET /clients/me responde 401 justo después de entrar",
+    "21:43:13 OK  Mensaje entendible y sin sesión a medias: 'Tu sesión expiró, vuelve a entrar.' (control de INC-01)",
+    "21:43:13 Precondición controlada: se vencieron en auth.db las sesiones activas de la cuenta A",
+    "21:43:13 OK  Volvió al formulario de entrada",
+    "21:43:13 OK  El gateway respondió 401 a la acción con sesión vencida"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "144a4360-26d9-4a32-8432-01b60f8a73cf",
+    "c79a48e5-8339-4e9a-a89c-66f37c73959d",
+    "d7a02585-012e-433e-b63c-45add3f1a631",
+    "867cda67-5da8-4fd5-8b60-e84bee236978",
+    "1def6de1-5798-4dfa-b15a-43ea5390a9e5",
+    "5d6adaae-2dcd-4850-834f-1adfae64f8e0",
+    "c360f905-a4c3-40a3-bd53-9367db8f1369",
+    "7644d901-0e62-40dd-9c01-a97e89da2878",
+    "edc0bc62-5700-4f7a-b688-ebc96bfa6f1f",
+    "e1f90eb8-d4c1-4ea0-b782-8d10d0f07b00",
+    "87187b34-96a0-4816-b230-a8c7594bc314",
+    "c2d9d8ed-b942-4b44-aed5-d34da082ac38"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN02-P05-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN02/P05_escritorio/clave_incorrecta.png",
+      "descripcion": "Entrada con clave incorrecta"
+    },
+    {
+      "id": "E-RUN02-P05-ESC-02",
+      "tipo": "Inspección de página",
+      "ruta": "RUN02/P05_escritorio/datos_tras_salir.json",
+      "descripcion": "Valores del formulario Mi cuenta en la página después de salir"
+    },
+    {
+      "id": "E-RUN02-P05-ESC-03",
+      "tipo": "Respuesta API",
+      "ruta": "RUN02/P05_escritorio/token_revocado.json",
+      "descripcion": "Uso del token después de cerrar sesión"
+    },
+    {
+      "id": "E-RUN02-P05-ESC-04",
+      "tipo": "Captura",
+      "ruta": "RUN02/P05_escritorio/sesion_cae_al_entrar.png",
+      "descripcion": "La sesión deja de ser válida mientras se entra"
+    },
+    {
+      "id": "E-RUN02-P05-ESC-05",
+      "tipo": "Captura",
+      "ruta": "RUN02/P05_escritorio/sesion_vencida.png",
+      "descripcion": "Acción con sesión vencida: vuelve a pedir entrar"
+    },
+    {
+      "id": "E-RUN02-P05-ESC-06",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN02/P05_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN02-P05-ESC-07",
+      "tipo": "Logs",
+      "ruta": "RUN02/P05_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

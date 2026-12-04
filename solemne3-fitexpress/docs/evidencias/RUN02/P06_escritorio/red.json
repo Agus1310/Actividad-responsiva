@@ -1,0 +1,282 @@
+[
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "status": 200,
+    "x_request_id": "ee61a137-9f09-460f-955b-6464411db1ac",
+    "idempotency_key": null,
+    "authorization": null,
+    "cuerpo_enviado": {
+      "email": "cliente.a@demo.cl",
+      "password": "***"
+    },
+    "cuerpo_respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800,
+      "rol": "cliente"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/clients/me",
+    "status": 200,
+    "x_request_id": "9c45e89a-5975-47b4-b315-bdfc43588ab8",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "id": "USR-db31605e",
+      "nombre": "Cliente Demo A",
+      "email": "cliente.a@demo.cl",
+      "direccion": "Av. Demo 100, Santiago",
+      "telefono": null
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "3e2342c0-ccd9-41f4-8d90-3b505bc8ab84",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": []
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/orders",
+    "status": 201,
+    "x_request_id": "16fea372-e842-4863-96e2-132982e2305d",
+    "idempotency_key": "620d8967-ebef-47cf-84ab-e915208b3ff1",
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "items": [
+        {
+          "product_id": "bowl-pollo",
+          "cantidad": 2
+        },
+        {
+          "product_id": "batido-proteico",
+          "cantidad": 1
+        }
+      ]
+    },
+    "cuerpo_respuesta": {
+      "id": "PED-c25fe363",
+      "estado": "pendiente_pago",
+      "total": 15000,
+      "direccion_entrega": "Av. Demo 100, Santiago",
+      "creado_en": "2026-11-28T00:43:14.588574+00:00",
+      "items": [
+        {
+          "product_id": "bowl-pollo",
+          "nombre": "Bowl de Pollo",
+          "precio_unitario": 5900,
+          "cantidad": 2,
+          "subtotal": 11800
+        },
+        {
+          "product_id": "batido-proteico",
+          "nombre": "Batido Proteico",
+          "precio_unitario": 3200,
+          "cantidad": 1,
+          "subtotal": 3200
+        }
+      ]
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/products",
+    "status": 200,
+    "x_request_id": "05e813e5-7b45-43d4-9663-4ca8396968f7",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": [
+      {
+        "id": "batido-proteico",
+        "nombre": "Batido Proteico",
+        "tag": "Post-entreno",
+        "precio": 3200,
+        "descripcion": "Plátano, proteína en polvo, leche de almendras y avena.",
+        "calorias": 340,
+        "disponible": true
+      },
+      {
+        "id": "bowl-vegano",
+        "nombre": "Bowl Vegano",
+        "tag": "Vegano",
+        "precio": 5500,
+        "descripcion": "Garbanzos especiados, tofu grillado y espinaca fresca.",
+        "calorias": 470,
+        "disponible": true
+      },
+      {
+        "id": "bowl-vegetariano",
+        "nombre": "Bowl Vegetariano",
+        "tag": "Vegetariano",
+        "precio": 5300,
+        "descripcion": "Huevo pochado, batata asada, kale y semillas de zapallo.",
+        "calorias": 480,
+        "disponible": true
+      },
+      {
+        "id": "bowl-pollo",
+        "nombre": "Bowl de Pollo",
+        "tag": "Alto en proteína",
+        "precio": 5900,
+        "descripcion": "Pollo a la plancha, quinoa, palta y verduras salteadas.",
+        "calorias": 520,
+        "disponible": true
+      },
+      {
+        "id": "ensalada-fit",
+        "nombre": "Ensalada César Fit",
+        "tag": "Bajo en calorías",
+        "precio": 4800,
+        "descripcion": "Versión liviana de la clásica, con aderezo yogur y pollo grillado.",
+        "calorias": 380,
+        "disponible": true
+      },
+      {
+        "id": "snack-energetico",
+        "nombre": "Snack Energético",
+        "tag": "Para llevar",
+        "precio": 2500,
+        "descripcion": "Mix de frutos secos, avena y miel, ideal antes de entrenar.",
+        "calorias": 310,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "da556966-95fb-4cb7-8504-f25b616fdff6",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-c25fe363",
+            "estado": "pendiente_pago",
+            "total": 15000,
+            "creadoEn": "2026-11-28T00:43:14.588574+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 2,
+                "subtotal": 11800,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/logout",
+    "status": 200,
+    "x_request_id": "20b73ea7-2f22-49f6-99b2-326106ad6ed6",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "message": "Sesion cerrada"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "status": 200,
+    "x_request_id": "3a383297-01ed-491d-b859-e9c183d477a9",
+    "idempotency_key": null,
+    "authorization": null,
+    "cuerpo_enviado": {
+      "email": "cliente.a@demo.cl",
+      "password": "***"
+    },
+    "cuerpo_respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800,
+      "rol": "cliente"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/clients/me",
+    "status": 200,
+    "x_request_id": "7af4ebe2-f3c9-4b06-a299-ea69d7fd0bd3",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "id": "USR-db31605e",
+      "nombre": "Cliente Demo A",
+      "email": "cliente.a@demo.cl",
+      "direccion": "Av. Demo 100, Santiago",
+      "telefono": null
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "3c13b64b-deed-47b4-a3d5-7eec858c9062",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-c25fe363",
+            "estado": "pendiente_pago",
+            "total": 15000,
+            "creadoEn": "2026-11-28T00:43:14.588574+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 2,
+                "subtotal": 11800,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          }
+        ]
+      }
+    }
+  }
+]

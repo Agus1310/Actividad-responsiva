@@ -1,0 +1,17 @@
+{
+  "base": "payments/data/payments.db",
+  "consulta": "SELECT id, order_id, monto, estado, provider_ref FROM pagos WHERE order_id = ?",
+  "parametros": [
+    "PED-c25fe363"
+  ],
+  "resultado": [
+    {
+      "id": "PAG-1d1bcf13",
+      "order_id": "PED-c25fe363",
+      "monto": 15000,
+      "estado": "aprobado",
+      "provider_ref": "PRV-623b684480dd"
+    }
+  ],
+  "momento": "2026-11-27 21:43:25 -03 (UTC-0300)"
+}

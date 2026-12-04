@@ -1,0 +1,57 @@
+{
+  "ejecucion": "RUN02-P13-ESC",
+  "prueba": "P13",
+  "flujo": "F07",
+  "criterio": "CA12",
+  "tipo": "Éxito",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:43:34 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:43:36 -03 (UTC-0300)",
+  "duracion_s": 1.9,
+  "esperado": "Mis pedidos muestra el mismo estado, ítems, total y estado de pago que las consultas autorizadas a orders y payments; la consulta GraphQL combina orders, inventory y payments.",
+  "observado": [
+    "21:43:36 OK  La pantalla muestra los 2 pedidos de la respuesta GraphQL",
+    "21:43:36 OK  PED-7eafb6f9: estado y total GraphQL = REST orders",
+    "21:43:36 OK  PED-7eafb6f9: pago GraphQL = payments.db",
+    "21:43:36 OK  PED-7eafb6f9: total visible en la tarjeta",
+    "21:43:36 OK  PED-c25fe363: estado y total GraphQL = REST orders",
+    "21:43:36 OK  PED-c25fe363: pago GraphQL = payments.db",
+    "21:43:36 OK  PED-c25fe363: total visible en la tarjeta",
+    "21:43:36 OK  La misma solicitud pasó por ['graphql', 'inventory', 'orders', 'payments']"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "ece56446-6d31-48cf-a592-f9bac34717b6",
+    "5289f244-3ca9-449b-9611-95f7fcf6c913",
+    "2f91c842-2a60-4880-ba68-a75a5a7ef6da",
+    "7b5a3604-8875-4fd1-a48a-049cf12e221f",
+    "5743a2e9-b7d3-4405-a739-356dd4b52bbf"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN02-P13-ESC-01",
+      "tipo": "Respuesta API",
+      "ruta": "RUN02/P13_escritorio/comparacion.json",
+      "descripcion": "GraphQL misPedidos y GET /orders del mismo usuario"
+    },
+    {
+      "id": "E-RUN02-P13-ESC-02",
+      "tipo": "Captura",
+      "ruta": "RUN02/P13_escritorio/mis_pedidos.png",
+      "descripcion": "Mis pedidos de la cuenta A"
+    },
+    {
+      "id": "E-RUN02-P13-ESC-03",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN02/P13_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN02-P13-ESC-04",
+      "tipo": "Logs",
+      "ruta": "RUN02/P13_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

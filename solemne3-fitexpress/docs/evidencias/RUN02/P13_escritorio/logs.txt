@@ -1,0 +1,18 @@
+[backend.log] 2026-11-28 00:43:34,537 INFO auth request_id=ece56446-6d31-48cf-a592-f9bac34717b6 POST /logout status=200 8ms
+[backend.log] 2026-11-28 00:43:34,745 INFO auth request_id=5289f244-3ca9-449b-9611-95f7fcf6c913 POST /login status=200 44ms
+[backend.log] 2026-11-28 00:43:34,747 INFO gateway request_id=5289f244-3ca9-449b-9611-95f7fcf6c913 ip=127.0.0.1 POST /api/v1/auth/login status=200 user=- 69ms
+[backend.log] 2026-11-28 00:43:34,771 INFO auth request_id=2f91c842-2a60-4880-ba68-a75a5a7ef6da POST /introspect status=200 1ms
+[backend.log] 2026-11-28 00:43:34,786 INFO clients request_id=2f91c842-2a60-4880-ba68-a75a5a7ef6da GET /clients/me status=200 1ms
+[backend.log] 2026-11-28 00:43:34,788 INFO gateway request_id=2f91c842-2a60-4880-ba68-a75a5a7ef6da ip=127.0.0.1 GET /api/v1/clients/me status=200 user=USR-db31605e 31ms
+[backend.log] 2026-11-28 00:43:34,814 INFO auth request_id=7b5a3604-8875-4fd1-a48a-049cf12e221f POST /introspect status=200 1ms
+[backend.log] 2026-11-28 00:43:34,844 INFO orders request_id=7b5a3604-8875-4fd1-a48a-049cf12e221f GET /internal/orders status=200 2ms
+[backend.log] 2026-11-28 00:43:34,904 INFO graphql request_id=7b5a3604-8875-4fd1-a48a-049cf12e221f POST /graphql status=200 76ms
+[backend.log] 2026-11-28 00:43:34,911 INFO gateway request_id=7b5a3604-8875-4fd1-a48a-049cf12e221f ip=127.0.0.1 POST /api/v1/graphql status=200 user=USR-db31605e 113ms
+[backend.log] 2026-11-28 00:43:34,923 INFO auth request_id=5743a2e9-b7d3-4405-a739-356dd4b52bbf POST /introspect status=200 10ms
+[backend.log] 2026-11-28 00:43:34,955 INFO orders request_id=5743a2e9-b7d3-4405-a739-356dd4b52bbf GET /internal/orders status=200 1ms
+[backend.log] 2026-11-28 00:43:35,002 INFO graphql request_id=5743a2e9-b7d3-4405-a739-356dd4b52bbf POST /graphql status=200 63ms
+[backend.log] 2026-11-28 00:43:35,005 INFO gateway request_id=5743a2e9-b7d3-4405-a739-356dd4b52bbf ip=127.0.0.1 POST /api/v1/graphql status=200 user=USR-db31605e 107ms
+[inventory.log] 2026-11-28 00:43:34,859 INFO inventory request_id=7b5a3604-8875-4fd1-a48a-049cf12e221f GET /internal/products status=200 1ms
+[inventory.log] 2026-11-28 00:43:34,980 INFO inventory request_id=5743a2e9-b7d3-4405-a739-356dd4b52bbf GET /internal/products status=200 1ms
+[payments.log] 2026-11-28 00:43:34,891 INFO payments request_id=7b5a3604-8875-4fd1-a48a-049cf12e221f GET /internal/payments status=200 4ms
+[payments.log] 2026-11-28 00:43:34,999 INFO payments request_id=5743a2e9-b7d3-4405-a739-356dd4b52bbf GET /internal/payments status=200 1ms

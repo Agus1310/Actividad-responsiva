@@ -1,0 +1,85 @@
+{
+  "ejecucion": "RUN02-P10-ESC",
+  "prueba": "P10",
+  "flujo": "F06",
+  "criterio": "CA09",
+  "tipo": "Éxito",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:43:20 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:43:25 -03 (UTC-0300)",
+  "duracion_s": 5.1,
+  "esperado": "Pagar abre la pasarela; al aprobar, Mis pedidos muestra 'Pagado' y 'Pago aprobado', payments.db tiene el pago aprobado y orders.db el pedido en estado pagado.",
+  "observado": [
+    "21:43:22 OK  La pasarela muestra 'Pago aprobado'",
+    "21:43:25 OK  Mis pedidos pasó a 'Pagado' sin recargar (consulta periódica)",
+    "21:43:25 OK  La tarjeta muestra 'Pago aprobado'",
+    "21:43:25 OK  payments.db: pago aprobado y un evento del proveedor",
+    "21:43:25 OK  orders.db: estado pagado, cambio hecho por payments"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "9f003f03-310e-48da-8d3c-d34263f5bf73",
+    "fb6645e3-cd85-4c6a-a26b-4057da05e79c",
+    "e5957e22-0660-4803-9c0f-bba119e20fa8",
+    "660d157b-3a76-40ab-89dd-49163666f58e",
+    "bd165998-04f6-4cd7-bc51-d531a8ce90ee",
+    "f04cac4a-817b-431e-9899-1b0147f7e932",
+    "51c5ef7b-8f3e-4a97-ac01-d4689d645101",
+    "970046b5-8177-4b2e-bd52-c814cc2514d0",
+    "28b3f91f-e26d-4fa8-842f-62646b0ff318",
+    "PED-c25fe363",
+    "PAG-1d1bcf13",
+    "PRV-623b684480dd"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN02-P10-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN02/P10_escritorio/pago_pasarela.png",
+      "descripcion": "Pasarela de pago simulada (doble de prueba) con el monto del pedido"
+    },
+    {
+      "id": "E-RUN02-P10-ESC-02",
+      "tipo": "Captura",
+      "ruta": "RUN02/P10_escritorio/pago_resultado.png",
+      "descripcion": "Resultado mostrado por la pasarela: Pago aprobado"
+    },
+    {
+      "id": "E-RUN02-P10-ESC-03",
+      "tipo": "Captura",
+      "ruta": "RUN02/P10_escritorio/pedido_pagado.png",
+      "descripcion": "Pedido PED-c25fe363 pagado en Mis pedidos"
+    },
+    {
+      "id": "E-RUN02-P10-ESC-04",
+      "tipo": "Persistencia",
+      "ruta": "RUN02/P10_escritorio/payments_db.json",
+      "descripcion": "Pagos del pedido en payments.db"
+    },
+    {
+      "id": "E-RUN02-P10-ESC-05",
+      "tipo": "Persistencia",
+      "ruta": "RUN02/P10_escritorio/orders_db.json",
+      "descripcion": "Pedido e historial en orders.db"
+    },
+    {
+      "id": "E-RUN02-P10-ESC-06",
+      "tipo": "Persistencia",
+      "ruta": "RUN02/P10_escritorio/eventos_proveedor.json",
+      "descripcion": "Aviso del proveedor registrado una vez"
+    },
+    {
+      "id": "E-RUN02-P10-ESC-07",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN02/P10_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN02-P10-ESC-08",
+      "tipo": "Logs",
+      "ruta": "RUN02/P10_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

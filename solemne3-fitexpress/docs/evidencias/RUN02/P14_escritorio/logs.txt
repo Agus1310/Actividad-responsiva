@@ -1,0 +1,25 @@
+[backend.log] 2026-11-28 00:43:36,419 INFO auth request_id=4120a58f-6247-40ea-8575-efcdab230c96 POST /logout status=200 6ms
+[backend.log] 2026-11-28 00:43:36,681 INFO auth request_id=9125c5fb-cbd5-4c34-83d1-909cfddaeb1c POST /login status=200 85ms
+[backend.log] 2026-11-28 00:43:36,684 INFO gateway request_id=9125c5fb-cbd5-4c34-83d1-909cfddaeb1c ip=127.0.0.1 POST /api/v1/auth/login status=200 user=- 104ms
+[backend.log] 2026-11-28 00:43:36,778 INFO auth request_id=67dee5b0-550d-4e09-a461-199de870c5d2 POST /introspect status=200 2ms
+[backend.log] 2026-11-28 00:43:36,800 INFO clients request_id=67dee5b0-550d-4e09-a461-199de870c5d2 GET /clients/me status=200 1ms
+[backend.log] 2026-11-28 00:43:36,803 INFO gateway request_id=67dee5b0-550d-4e09-a461-199de870c5d2 ip=127.0.0.1 GET /api/v1/clients/me status=200 user=USR-f1533357 100ms
+[backend.log] 2026-11-28 00:43:36,829 INFO auth request_id=3f33a25c-2333-4dd9-846f-f2552f29e3da POST /introspect status=200 2ms
+[backend.log] 2026-11-28 00:43:36,865 INFO orders request_id=3f33a25c-2333-4dd9-846f-f2552f29e3da GET /internal/orders status=200 1ms
+[backend.log] 2026-11-28 00:43:36,899 INFO graphql request_id=3f33a25c-2333-4dd9-846f-f2552f29e3da POST /graphql status=200 53ms
+[backend.log] 2026-11-28 00:43:36,901 INFO gateway request_id=3f33a25c-2333-4dd9-846f-f2552f29e3da ip=127.0.0.1 POST /api/v1/graphql status=200 user=USR-f1533357 89ms
+[backend.log] 2026-11-28 00:43:36,957 INFO auth request_id=a9ff293f-225a-42d5-a5a3-b336f26a6062 POST /introspect status=200 1ms
+[backend.log] 2026-11-28 00:43:36,987 INFO orders request_id=a9ff293f-225a-42d5-a5a3-b336f26a6062 GET /internal/orders status=200 1ms
+[backend.log] 2026-11-28 00:43:37,025 INFO graphql request_id=a9ff293f-225a-42d5-a5a3-b336f26a6062 POST /graphql status=200 54ms
+[backend.log] 2026-11-28 00:43:37,028 INFO gateway request_id=a9ff293f-225a-42d5-a5a3-b336f26a6062 ip=127.0.0.1 POST /api/v1/graphql status=200 user=USR-f1533357 85ms
+[backend.log] 2026-11-28 00:43:38,331 INFO auth request_id=096c90db-ad9a-424f-8407-5f5a968aeeb3 POST /introspect status=200 1ms
+[backend.log] 2026-11-28 00:43:38,356 INFO orders request_id=096c90db-ad9a-424f-8407-5f5a968aeeb3 GET /orders/PED-c25fe363 status=404 6ms
+[backend.log] 2026-11-28 00:43:38,358 INFO gateway request_id=096c90db-ad9a-424f-8407-5f5a968aeeb3 ip=127.0.0.1 GET /api/v1/orders/PED-c25fe363 status=404 user=USR-f1533357 42ms
+[backend.log] 2026-11-28 00:43:38,388 INFO auth request_id=c7392547-5301-4c6f-9ce1-5ff506bbaf79 POST /introspect status=200 1ms
+[backend.log] 2026-11-28 00:43:38,423 INFO orders request_id=c7392547-5301-4c6f-9ce1-5ff506bbaf79 GET /internal/orders/PED-c25fe363 status=200 5ms
+[backend.log] 2026-11-28 00:43:38,427 INFO graphql request_id=c7392547-5301-4c6f-9ce1-5ff506bbaf79 POST /graphql status=200 23ms
+[backend.log] 2026-11-28 00:43:38,429 INFO gateway request_id=c7392547-5301-4c6f-9ce1-5ff506bbaf79 ip=127.0.0.1 POST /api/v1/graphql status=200 user=USR-f1533357 55ms
+[inventory.log] 2026-11-28 00:43:36,882 INFO inventory request_id=3f33a25c-2333-4dd9-846f-f2552f29e3da GET /internal/products status=200 1ms
+[inventory.log] 2026-11-28 00:43:37,008 INFO inventory request_id=a9ff293f-225a-42d5-a5a3-b336f26a6062 GET /internal/products status=200 1ms
+[payments.log] 2026-11-28 00:43:36,896 INFO payments request_id=3f33a25c-2333-4dd9-846f-f2552f29e3da GET /internal/payments status=200 0ms
+[payments.log] 2026-11-28 00:43:37,023 INFO payments request_id=a9ff293f-225a-42d5-a5a3-b336f26a6062 GET /internal/payments status=200 1ms
