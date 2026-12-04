@@ -1,0 +1,175 @@
+{
+  "fecha": "2026-11-27 22:04:35 -0300",
+  "hoy_en_chile": "2026-11-27",
+  "hipotesis": "H6: la versión 3.0.0 agrupa las ventas por la fecha UTC (substr de creado_en) y el panel muestra el último día con ventas, no el día actual de Chile",
+  "consulta_3_0_0": "SELECT substr(p.creado_en, 1, 10) AS dia, d.product_id, d.nombre,\n                  SUM(d.cantidad) AS unidades, SUM(d.subtotal) AS ventas\n           FROM pedidos p JOIN detalle_pedido d ON d.pedido_id = p.id\n           WHERE p.estado NOT IN ('pendiente_pago', 'cancelado')\n           GROUP BY dia, d.product_id ORDER BY dia DESC, ventas DESC",
+  "H6a_datos_reales_de_RUN04": {
+    "dia_que_mostraba_el_panel_3_0_0": "2026-11-28",
+    "panel_3_0_0": [
+      [
+        "Batido Proteico",
+        5,
+        16000
+      ],
+      [
+        "Bowl de Pollo",
+        3,
+        17700
+      ],
+      [
+        "Snack Energético",
+        1,
+        2500
+      ]
+    ],
+    "panel_esperado_hoy_chile": [
+      [
+        "Batido Proteico",
+        5,
+        16000
+      ],
+      [
+        "Bowl de Pollo",
+        3,
+        17700
+      ],
+      [
+        "Snack Energético",
+        1,
+        2500
+      ]
+    ],
+    "pedidos": [
+      {
+        "id": "PED-3a3b3f4f",
+        "creado_en": "2026-11-28T02:30:00+00:00",
+        "dia_utc": "2026-11-28",
+        "dia_chile": "2026-11-27"
+      },
+      {
+        "id": "PED-3a3b3f4f",
+        "creado_en": "2026-11-28T02:30:00+00:00",
+        "dia_utc": "2026-11-28",
+        "dia_chile": "2026-11-27"
+      },
+      {
+        "id": "PED-b7b06989",
+        "creado_en": "2026-11-27T02:30:00+00:00",
+        "dia_utc": "2026-11-27",
+        "dia_chile": "2026-11-26"
+      },
+      {
+        "id": "PED-9bd9a6fe",
+        "creado_en": "2026-11-28T01:04:15.023279+00:00",
+        "dia_utc": "2026-11-28",
+        "dia_chile": "2026-11-27"
+      },
+      {
+        "id": "PED-9bd9a6fe",
+        "creado_en": "2026-11-28T01:04:15.023279+00:00",
+        "dia_utc": "2026-11-28",
+        "dia_chile": "2026-11-27"
+      },
+      {
+        "id": "PED-15a16345",
+        "creado_en": "2026-11-28T01:04:29.790506+00:00",
+        "dia_utc": "2026-11-28",
+        "dia_chile": "2026-11-27"
+      },
+      {
+        "id": "PED-38f6aed4",
+        "creado_en": "2026-11-28T01:04:30.455145+00:00",
+        "dia_utc": "2026-11-28",
+        "dia_chile": "2026-11-27"
+      }
+    ],
+    "coinciden": true
+  },
+  "H6b_copia_con_un_pedido_a_las_12_00_y_otro_a_las_22_30_de_hoy": {
+    "dia_que_mostraba_el_panel_3_0_0": "2026-11-28",
+    "panel_3_0_0": [
+      [
+        "Batido Proteico",
+        3,
+        9600
+      ],
+      [
+        "Bowl de Pollo",
+        3,
+        17700
+      ],
+      [
+        "Snack Energético",
+        1,
+        2500
+      ]
+    ],
+    "panel_esperado_hoy_chile": [
+      [
+        "Batido Proteico",
+        5,
+        16000
+      ],
+      [
+        "Bowl de Pollo",
+        3,
+        17700
+      ],
+      [
+        "Snack Energético",
+        1,
+        2500
+      ]
+    ],
+    "pedidos": [
+      {
+        "id": "PED-3a3b3f4f",
+        "creado_en": "2026-11-28T02:30:00+00:00",
+        "dia_utc": "2026-11-28",
+        "dia_chile": "2026-11-27"
+      },
+      {
+        "id": "PED-3a3b3f4f",
+        "creado_en": "2026-11-28T02:30:00+00:00",
+        "dia_utc": "2026-11-28",
+        "dia_chile": "2026-11-27"
+      },
+      {
+        "id": "PED-b7b06989",
+        "creado_en": "2026-11-27T02:30:00+00:00",
+        "dia_utc": "2026-11-27",
+        "dia_chile": "2026-11-26"
+      },
+      {
+        "id": "PED-9bd9a6fe",
+        "creado_en": "2026-11-28T01:04:15.023279+00:00",
+        "dia_utc": "2026-11-28",
+        "dia_chile": "2026-11-27"
+      },
+      {
+        "id": "PED-9bd9a6fe",
+        "creado_en": "2026-11-28T01:04:15.023279+00:00",
+        "dia_utc": "2026-11-28",
+        "dia_chile": "2026-11-27"
+      },
+      {
+        "id": "PED-15a16345",
+        "creado_en": "2026-11-27T15:00:00+00:00",
+        "dia_utc": "2026-11-27",
+        "dia_chile": "2026-11-27"
+      },
+      {
+        "id": "PED-38f6aed4",
+        "creado_en": "2026-11-28T01:30:00+00:00",
+        "dia_utc": "2026-11-28",
+        "dia_chile": "2026-11-27"
+      }
+    ],
+    "coinciden": false,
+    "cambio_aplicado_en_la_copia": {
+      "PED-15a16345": "2026-11-27T12:00:00-03:00",
+      "PED-38f6aed4": "2026-11-27T22:30:00-03:00"
+    }
+  },
+  "conclusion": "H6 confirmada. Con los datos de RUN04 (todos los pedidos de hoy hechos después de las 21:00) la lógica antigua coincide por casualidad y por eso RUN01 y RUN02 no detectaron el error."
+}

@@ -1,0 +1,33 @@
+@startuml 07_secuencia_pago_v3
+title Unidad 3 - Pago desde la interfaz (nuevo en 3.0.0)
+autonumber
+actor Cliente as c
+participant Frontend as fe
+participant "API Gateway" as gw
+participant payments as p
+participant orders as o
+participant "Proveedor\n(doble de prueba)" as pr
+
+c -> fe : Pagar
+fe -> fe : abre ventana de pago
+fe -> gw : POST /api/v1/payments {order_id}
+gw -> p : X-Request-Id, identidad, llave
+p -> o : GET /internal/orders/{id}
+o --> p : dueño, estado, total
+p -> pr : POST /transacciones (X-Api-Key)\n{provider_ref, monto}
+pr --> p : 201
+p --> gw : 201 {url_pago}
+gw --> fe : 201 + X-Request-Id
+fe -> pr : ventana abre url_pago
+c -> pr : Pagar / Rechazar
+pr -> gw : POST /payments/webhook\nX-Proveedor-Firma (HMAC)
+gw -> p : cuerpo exacto
+p -> p : firma, monto, event_id
+p -> o : POST /internal/orders/{id}/pagado
+o --> p : pagado
+loop cada 3 s mientras haya un pago en proceso
+  fe -> gw : POST /graphql misPedidos
+  gw --> fe : estado del pedido y del pago
+end
+fe --> c : "Pagado" / "Pago rechazado"
+@enduml

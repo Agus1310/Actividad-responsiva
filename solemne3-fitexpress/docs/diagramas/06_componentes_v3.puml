@@ -1,0 +1,58 @@
+@startuml 06_componentes_v3
+title Unidad 3 - Componentes y recorrido de las solicitudes (versión 3.0.1)
+skinparam componentStyle rectangle
+skinparam rectangle {
+  BackgroundColor<<real>> #E8F1EA
+  BackgroundColor<<doble>> #FFF1D6
+}
+
+actor "Cliente / Operador\n(navegador)" as u
+node "Frontend :5500\n(HTML/CSS/JS)" as fe
+rectangle "API Gateway :8000\nrutas publicadas, token, rol,\nX-Request-Id, límites, timeout 8 s" <<real>> as gw
+rectangle "Auth Service :8100" <<real>> as auth
+rectangle "GraphQL Gateway :9005" <<real>> as gql
+rectangle "inventory :9001" <<real>> as inv
+rectangle "orders :9002" <<real>> as ord
+rectangle "clients :9003" <<real>> as cli
+rectangle "payments :9004" <<real>> as pay
+rectangle "Proveedor de pagos :9100\n(DOBLE DE PRUEBA)" <<doble>> as prov
+rectangle "Vault / OpenBao :8200\n(KV v2, modo dev)" <<real>> as vault
+database "SQLite por servicio\n(auth, inventory, orders,\nclients, payments)" as db
+
+u --> fe
+fe --> gw : fetch /api/v1/*\nBearer + Idempotency-Key
+u ..> prov : ventana de pago
+gw --> auth : introspect
+gw --> inv
+gw --> ord
+gw --> cli
+gw --> pay
+gw --> gql : POST /graphql
+gql --> ord
+gql --> inv
+gql --> pay
+ord --> inv : precios + reserva
+ord --> cli : dirección
+pay --> ord : monto / pagado
+pay --> prov : registra transacción\n(X-Api-Key)
+prov --> gw : aviso firmado HMAC\n/payments/webhook
+cli --> auth : crea credencial
+auth --> db
+inv --> db
+ord --> db
+cli --> db
+pay --> db
+gw ..> vault
+pay ..> vault
+prov ..> vault
+ord ..> vault
+gql ..> vault
+
+legend right
+  Verde: componente real ejecutado en la validación
+  Amarillo: doble de prueba (no prueba interoperabilidad con un proveedor real)
+  El X-Request-Id que crea el gateway viaja a cada servicio y queda en sus logs;
+  el navegador lo puede leer (expose_headers) y lo muestra como "código" en los errores.
+  Analítica y gRPC: no aplican (ADR 01, Unidad 2).
+endlegend
+@enduml
