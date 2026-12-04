@@ -1,0 +1,9 @@
+{
+  "stock_antes": 29,
+  "stock_final": 29,
+  "reserva": [
+    {
+      "estado": "liberada"
+    }
+  ]
+}

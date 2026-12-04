@@ -1,0 +1,327 @@
+[
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/logout",
+    "status": 200,
+    "x_request_id": "f4bc9aed-a9d9-4428-8881-1f7c7935da50",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "message": "Sesion cerrada"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "status": 200,
+    "x_request_id": "e3b699ba-f116-404e-95ee-e5af891bd787",
+    "idempotency_key": null,
+    "authorization": null,
+    "cuerpo_enviado": {
+      "email": "cliente.a@demo.cl",
+      "password": "***"
+    },
+    "cuerpo_respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800,
+      "rol": "cliente"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/clients/me",
+    "status": 200,
+    "x_request_id": "12b247a9-335f-46d1-8cac-55cc1de1b68d",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "id": "USR-ecd02365",
+      "nombre": "Cliente Demo A",
+      "email": "cliente.a@demo.cl",
+      "direccion": "Los Leones 456, Providencia",
+      "telefono": "+56 9 1111 2222"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "e3e23167-1dd7-4149-8f3e-311215b29b02",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-fd2de049",
+            "estado": "en_preparacion",
+            "total": 15000,
+            "creadoEn": "2026-11-28T02:30:00+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 2,
+                "subtotal": 11800,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "aprobado",
+              "monto": 15000
+            }
+          },
+          {
+            "id": "PED-81e5a310",
+            "estado": "cancelado",
+            "total": 5000,
+            "creadoEn": "2026-11-28T01:02:13.764469+00:00",
+            "items": [
+              {
+                "nombre": "Snack Energético",
+                "cantidad": 2,
+                "subtotal": 5000,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          },
+          {
+            "id": "PED-a02b1a8d",
+            "estado": "pagado",
+            "total": 3200,
+            "creadoEn": "2026-11-27T02:30:00+00:00",
+            "items": [
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "aprobado",
+              "monto": 3200
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/orders",
+    "status": 503,
+    "x_request_id": "421e0492-532b-4d27-a858-dde0ae95c895",
+    "idempotency_key": "d899fce8-126c-4006-bc02-0580119bc0be",
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "items": [
+        {
+          "product_id": "bowl-vegano",
+          "cantidad": 1
+        }
+      ]
+    },
+    "cuerpo_respuesta": {
+      "detail": "Un servicio interno no esta disponible"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/orders",
+    "status": 201,
+    "x_request_id": "c222be83-d9dd-42be-a074-fd31fc50f21f",
+    "idempotency_key": "d899fce8-126c-4006-bc02-0580119bc0be",
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "items": [
+        {
+          "product_id": "bowl-vegano",
+          "cantidad": 1
+        }
+      ]
+    },
+    "cuerpo_respuesta": {
+      "id": "PED-f1dfe362",
+      "estado": "pendiente_pago",
+      "total": 5500,
+      "direccion_entrega": "Los Leones 456, Providencia",
+      "creado_en": "2026-11-28T01:02:25.643368+00:00",
+      "items": [
+        {
+          "product_id": "bowl-vegano",
+          "nombre": "Bowl Vegano",
+          "precio_unitario": 5500,
+          "cantidad": 1,
+          "subtotal": 5500
+        }
+      ]
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/products",
+    "status": 200,
+    "x_request_id": "4fd75fe9-a1e3-43b2-9daf-6422e1e45ff2",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": [
+      {
+        "id": "batido-proteico",
+        "nombre": "Batido Proteico",
+        "tag": "Post-entreno",
+        "precio": 3200,
+        "descripcion": "Plátano, proteína en polvo, leche de almendras y avena.",
+        "calorias": 340,
+        "disponible": true
+      },
+      {
+        "id": "bowl-vegano",
+        "nombre": "Bowl Vegano",
+        "tag": "Vegano",
+        "precio": 5500,
+        "descripcion": "Garbanzos especiados, tofu grillado y espinaca fresca.",
+        "calorias": 470,
+        "disponible": true
+      },
+      {
+        "id": "bowl-vegetariano",
+        "nombre": "Bowl Vegetariano",
+        "tag": "Vegetariano",
+        "precio": 5300,
+        "descripcion": "Huevo pochado, batata asada, kale y semillas de zapallo.",
+        "calorias": 480,
+        "disponible": true
+      },
+      {
+        "id": "bowl-pollo",
+        "nombre": "Bowl de Pollo",
+        "tag": "Alto en proteína",
+        "precio": 5900,
+        "descripcion": "Pollo a la plancha, quinoa, palta y verduras salteadas.",
+        "calorias": 520,
+        "disponible": true
+      },
+      {
+        "id": "ensalada-fit",
+        "nombre": "Ensalada César Fit",
+        "tag": "Bajo en calorías",
+        "precio": 4800,
+        "descripcion": "Versión liviana de la clásica, con aderezo yogur y pollo grillado.",
+        "calorias": 380,
+        "disponible": true
+      },
+      {
+        "id": "snack-energetico",
+        "nombre": "Snack Energético",
+        "tag": "Para llevar",
+        "precio": 2500,
+        "descripcion": "Mix de frutos secos, avena y miel, ideal antes de entrenar.",
+        "calorias": 310,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "a09547e5-0240-4754-971e-275d12ddce72",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-fd2de049",
+            "estado": "en_preparacion",
+            "total": 15000,
+            "creadoEn": "2026-11-28T02:30:00+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 2,
+                "subtotal": 11800,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "aprobado",
+              "monto": 15000
+            }
+          },
+          {
+            "id": "PED-f1dfe362",
+            "estado": "pendiente_pago",
+            "total": 5500,
+            "creadoEn": "2026-11-28T01:02:25.643368+00:00",
+            "items": [
+              {
+                "nombre": "Bowl Vegano",
+                "cantidad": 1,
+                "subtotal": 5500,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          },
+          {
+            "id": "PED-81e5a310",
+            "estado": "cancelado",
+            "total": 5000,
+            "creadoEn": "2026-11-28T01:02:13.764469+00:00",
+            "items": [
+              {
+                "nombre": "Snack Energético",
+                "cantidad": 2,
+                "subtotal": 5000,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          },
+          {
+            "id": "PED-a02b1a8d",
+            "estado": "pagado",
+            "total": 3200,
+            "creadoEn": "2026-11-27T02:30:00+00:00",
+            "items": [
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "aprobado",
+              "monto": 3200
+            }
+          }
+        ]
+      }
+    }
+  }
+]

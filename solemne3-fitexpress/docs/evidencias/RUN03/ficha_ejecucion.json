@@ -1,0 +1,45 @@
+{
+  "ejecucion": "RUN03",
+  "version": "3.0.1",
+  "huella_codigo": "676804103613",
+  "commit": "60c7437",
+  "plan": "PLAN v1.2 (27-11-2026)",
+  "inicio": "2026-11-27 22:01:39 -03 (UTC-0300)",
+  "zona_horaria": "America/Santiago",
+  "ejecutor": "root (ejecución automatizada con pruebas/ejecutar_validacion.py)",
+  "sistema": "Linux 6.18.44-fc-v880 (x86_64)",
+  "python": "3.13.18",
+  "gestor_secretos": "2.5.2 (dev, KV v2) en http://127.0.0.1:8200",
+  "viewports": {
+    "escritorio": {
+      "width": 1366,
+      "height": 768
+    },
+    "movil": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "dependencias": {
+    "inventory, orders, clients, payments, auth, gateway, graphql": "Reales (procesos locales)",
+    "Gestor de secretos": "Real (Vault/OpenBao en modo desarrollo)",
+    "Proveedor de pagos": "Doble de prueba (proveedor_pagos, puerto 9100)",
+    "Analítica y gRPC": "No aplican (ADR 01 de la Unidad 2)"
+  },
+  "configuracion_ejecucion": {
+    "limites_e2e": {
+      "LIMITE_POR_MINUTO": "3000",
+      "LIMITE_LOGIN_POR_MINUTO": "300"
+    },
+    "limites_suite_api": "valores por defecto del .env (300 y 20 por minuto)",
+    "timeout_gateway_s": 8,
+    "demora_inventory_P02_ms": 9000
+  },
+  "estado_inicial": "python iniciar.py --restaurar: bases borradas y recreadas (menú de 6 productos, operador y clientes demo A y B)",
+  "navegador": "Chromium 153.0.8010.12 (Playwright, sin interfaz)",
+  "fin": "2026-11-27 22:03:06 -03 (UTC-0300)",
+  "duracion_min": 1.4,
+  "conteo": {
+    "Aprobada": 22
+  }
+}

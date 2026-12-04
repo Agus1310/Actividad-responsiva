@@ -1,0 +1,13 @@
+{
+  "base": "inventory/data/inventory.db",
+  "consulta": "SELECT id, precio, activo FROM productos WHERE id = 'wrap-atun'",
+  "parametros": [],
+  "resultado": [
+    {
+      "id": "wrap-atun",
+      "precio": 4700,
+      "activo": 0
+    }
+  ],
+  "momento": "2026-11-27 22:02:19 -03 (UTC-0300)"
+}

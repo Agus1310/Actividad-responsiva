@@ -1,0 +1,121 @@
+{
+  "ejecucion": "RUN03-P22-MOV",
+  "prueba": "P22",
+  "flujo": "F01, F03, F05, F06, F07",
+  "criterio": "CA21",
+  "tipo": "Responsivo",
+  "viewport": "movil 390x844",
+  "inicio": "2026-11-27 22:02:43 -03 (UTC-0300)",
+  "fin": "2026-11-27 22:02:50 -03 (UTC-0300)",
+  "duracion_s": 6.9,
+  "esperado": "En un viewport móvil de 390x844 se completan menú, registro, confirmar pedido, pago y Mis pedidos contra el mismo backend.",
+  "observado": [
+    "22:02:43 OK  Menú cargado en móvil",
+    "22:02:44 OK  Errores por campo mostrados: ['Ingresa tu nombre completo.', 'Ingresa un email válido.', 'Ingresa una dirección de entrega.', 'La contraseña debe tener al menos 8 caracteres.']",
+    "22:02:44 OK  Con datos inválidos no se envió POST /auth/registro",
+    "22:02:44 OK  POST /auth/registro respondió 201",
+    "22:02:44 OK  Existe el perfil en clients.db",
+    "22:02:44 OK  La contraseña quedó como hash (64 caracteres) en auth.db",
+    "22:02:44 OK  La barra muestra el nombre del perfil",
+    "22:02:49 OK  Pago aprobado desde móvil",
+    "22:02:50 OK  orders.db: pedido pagado y del usuario creado en móvil"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "68f3e5da-9cc9-44e5-a5e3-aae1100451ee",
+    "97e1d382-b247-482f-a209-5137c5207cf0",
+    "dae8e531-73b6-41bd-a53d-17eef507ccd8",
+    "85d81100-c7d4-47b9-b2c5-acab6c84e3cb",
+    "0e257a17-c206-42f6-a974-15485a050c66",
+    "c3eb2ef6-7dc3-4e62-a3ae-1de7f6d06c3f",
+    "fb5d785b-62a8-4992-86a1-16eb9a519ce3",
+    "998db7e2-f99f-41e4-be08-4d1d62983f36",
+    "PED-8548b22e",
+    "92d2a409-6499-46ff-96f3-9c8842441458",
+    "13e5480a-36d9-44d3-a266-587f8c8da037",
+    "a62f5390-b6ab-49b3-8f9c-902c60ef625c",
+    "8e3dac66-9b55-403b-acac-757f15268173",
+    "364cbb66-0489-48b7-84b3-b6944d64d398"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN03-P22-MOV-01",
+      "tipo": "Captura",
+      "ruta": "RUN03/P22_movil/movil_menu.png",
+      "descripcion": "Menú en 390x844"
+    },
+    {
+      "id": "E-RUN03-P22-MOV-02",
+      "tipo": "Captura",
+      "ruta": "RUN03/P22_movil/movil_nav.png",
+      "descripcion": "Menú hamburguesa abierto"
+    },
+    {
+      "id": "E-RUN03-P22-MOV-03",
+      "tipo": "Captura",
+      "ruta": "RUN03/P22_movil/registro_invalido.png",
+      "descripcion": "Registro con datos inválidos: errores por campo"
+    },
+    {
+      "id": "E-RUN03-P22-MOV-04",
+      "tipo": "Persistencia",
+      "ruta": "RUN03/P22_movil/clients_db.json",
+      "descripcion": "Perfil creado en clients.db"
+    },
+    {
+      "id": "E-RUN03-P22-MOV-05",
+      "tipo": "Persistencia",
+      "ruta": "RUN03/P22_movil/auth_db.json",
+      "descripcion": "Credencial guardada como hash con sal en auth.db"
+    },
+    {
+      "id": "E-RUN03-P22-MOV-06",
+      "tipo": "Captura",
+      "ruta": "RUN03/P22_movil/registro_ok.png",
+      "descripcion": "Cuenta creada y sesión iniciada"
+    },
+    {
+      "id": "E-RUN03-P22-MOV-07",
+      "tipo": "Captura",
+      "ruta": "RUN03/P22_movil/movil_confirmado.png",
+      "descripcion": "Pedido PED-8548b22e confirmado en móvil"
+    },
+    {
+      "id": "E-RUN03-P22-MOV-08",
+      "tipo": "Captura",
+      "ruta": "RUN03/P22_movil/movil_pago_pasarela.png",
+      "descripcion": "Pasarela de pago simulada (doble de prueba) con el monto del pedido"
+    },
+    {
+      "id": "E-RUN03-P22-MOV-09",
+      "tipo": "Captura",
+      "ruta": "RUN03/P22_movil/movil_pago_resultado.png",
+      "descripcion": "Resultado mostrado por la pasarela: Pago aprobado"
+    },
+    {
+      "id": "E-RUN03-P22-MOV-10",
+      "tipo": "Captura",
+      "ruta": "RUN03/P22_movil/movil_pagado.png",
+      "descripcion": "Mis pedidos en móvil con el pedido pagado"
+    },
+    {
+      "id": "E-RUN03-P22-MOV-11",
+      "tipo": "Persistencia",
+      "ruta": "RUN03/P22_movil/orders_db.json",
+      "descripcion": "Pedido hecho desde móvil en orders.db"
+    },
+    {
+      "id": "E-RUN03-P22-MOV-12",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN03/P22_movil/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN03-P22-MOV-13",
+      "tipo": "Logs",
+      "ruta": "RUN03/P22_movil/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}
