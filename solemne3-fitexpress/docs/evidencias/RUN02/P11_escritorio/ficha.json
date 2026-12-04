@@ -1,0 +1,95 @@
+{
+  "ejecucion": "RUN02-P11-ESC",
+  "prueba": "P11",
+  "flujo": "F06",
+  "criterio": "CA10",
+  "tipo": "Rechazo y recuperación",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:43:25 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:43:34 -03 (UTC-0300)",
+  "duracion_s": 9.2,
+  "esperado": "Si la pasarela rechaza, el pedido sigue 'Pendiente de pago', el pago queda rechazado en payments.db y el cliente puede pagar de nuevo y aprobar.",
+  "observado": [
+    "21:43:27 OK  La pasarela muestra 'Pago rechazado'",
+    "21:43:30 OK  El pedido sigue Pendiente de pago",
+    "21:43:30 OK  payments.db: un pago rechazado",
+    "21:43:30 OK  orders.db: pendiente_pago",
+    "21:43:34 OK  Segundo intento aprobado: pedido Pagado",
+    "21:43:34 OK  payments.db: rechazado y luego aprobado"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "e9e50225-7f91-42da-a236-5db990d30fd4",
+    "ff281361-7eb8-4ee5-addc-e5dd91ce94c0",
+    "82c695f8-df92-4109-92c7-402a68a3d8d0",
+    "de95229c-e079-474c-b249-d96e296f7b89",
+    "1a530cc9-4983-4bf5-9fc4-87185ae29dcb",
+    "fc4a919d-993f-4474-81fc-460a640a76cc",
+    "PED-7eafb6f9",
+    "29d02676-5b51-44e4-8067-6652a717c76d",
+    "09f0dddc-80c3-4c31-8d5b-2acaf08234d3",
+    "fd28f33f-5211-45b8-baeb-c3ea18966dbd",
+    "1b7ec468-1b5a-4ffb-848f-a2473975ea73",
+    "9b1cc27b-ede7-4d6e-9d7e-4c817e11c1d9",
+    "bc2b419c-97b1-4eaa-aee1-5204cc4186a1",
+    "d0a929f6-5de9-4c28-8d15-20301f9d8d2b",
+    "557f98e3-9f3c-4fc2-b5ca-ac2756cb8c99"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN02-P11-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN02/P11_escritorio/pago1_pasarela.png",
+      "descripcion": "Pasarela de pago simulada (doble de prueba) con el monto del pedido"
+    },
+    {
+      "id": "E-RUN02-P11-ESC-02",
+      "tipo": "Captura",
+      "ruta": "RUN02/P11_escritorio/pago1_resultado.png",
+      "descripcion": "Resultado mostrado por la pasarela: Pago rechazado"
+    },
+    {
+      "id": "E-RUN02-P11-ESC-03",
+      "tipo": "Captura",
+      "ruta": "RUN02/P11_escritorio/pago_rechazado.png",
+      "descripcion": "Tarjeta después del rechazo"
+    },
+    {
+      "id": "E-RUN02-P11-ESC-04",
+      "tipo": "Captura",
+      "ruta": "RUN02/P11_escritorio/pago2_pasarela.png",
+      "descripcion": "Pasarela de pago simulada (doble de prueba) con el monto del pedido"
+    },
+    {
+      "id": "E-RUN02-P11-ESC-05",
+      "tipo": "Captura",
+      "ruta": "RUN02/P11_escritorio/pago2_resultado.png",
+      "descripcion": "Resultado mostrado por la pasarela: Pago aprobado"
+    },
+    {
+      "id": "E-RUN02-P11-ESC-06",
+      "tipo": "Persistencia",
+      "ruta": "RUN02/P11_escritorio/payments_db.json",
+      "descripcion": "Dos pagos: rechazado y aprobado"
+    },
+    {
+      "id": "E-RUN02-P11-ESC-07",
+      "tipo": "Captura",
+      "ruta": "RUN02/P11_escritorio/reintento_pagado.png",
+      "descripcion": "Pedido pagado en el segundo intento"
+    },
+    {
+      "id": "E-RUN02-P11-ESC-08",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN02/P11_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN02-P11-ESC-09",
+      "tipo": "Logs",
+      "ruta": "RUN02/P11_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

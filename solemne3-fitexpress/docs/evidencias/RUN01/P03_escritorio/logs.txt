@@ -1,0 +1,2 @@
+[backend.log] 2026-11-28 00:41:40,360 INFO gateway request_id=af339d07-ccee-4d65-80cd-3100cd75e0d8 ip=127.0.0.1 GET /api/v1/products/bowl-pollo status=200 user=- 25ms
+[inventory.log] 2026-11-28 00:41:40,358 INFO inventory request_id=af339d07-ccee-4d65-80cd-3100cd75e0d8 GET /products/bowl-pollo status=200 1ms

@@ -1,0 +1,56 @@
+{
+  "hoy_chile": "2026-11-27",
+  "pantalla": [
+    [
+      "Bowl de Pollo",
+      "2",
+      "$11.800"
+    ],
+    [
+      "Batido Proteico",
+      "1",
+      "$3.200"
+    ]
+  ],
+  "orders_db": [
+    {
+      "id": "PED-3a3b3f4f",
+      "creado_en": "2026-11-28T02:30:00+00:00",
+      "estado": "en_preparacion",
+      "nombre": "Bowl de Pollo",
+      "cantidad": 2,
+      "subtotal": 11800,
+      "dia_chile": "2026-11-27"
+    },
+    {
+      "id": "PED-3a3b3f4f",
+      "creado_en": "2026-11-28T02:30:00+00:00",
+      "estado": "en_preparacion",
+      "nombre": "Batido Proteico",
+      "cantidad": 1,
+      "subtotal": 3200,
+      "dia_chile": "2026-11-27"
+    },
+    {
+      "id": "PED-b7b06989",
+      "creado_en": "2026-11-27T02:30:00+00:00",
+      "estado": "pagado",
+      "nombre": "Batido Proteico",
+      "cantidad": 1,
+      "subtotal": 3200,
+      "dia_chile": "2026-11-26"
+    }
+  ],
+  "esperado_calculado": [
+    [
+      "Bowl de Pollo",
+      "2",
+      "$11.800"
+    ],
+    [
+      "Batido Proteico",
+      "1",
+      "$3.200"
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "base": "orders/data/orders.db",
+  "consulta": "SELECT id, user_id, estado, total, direccion_entrega FROM pedidos WHERE id = ?",
+  "parametros": [
+    "PED-722f6668"
+  ],
+  "resultado": [
+    {
+      "id": "PED-722f6668",
+      "user_id": "USR-2b4ec8c2",
+      "estado": "pendiente_pago",
+      "total": 15000,
+      "direccion_entrega": "Av. Demo 100, Santiago"
+    }
+  ],
+  "momento": "2026-11-27 21:41:44 -03 (UTC-0300)"
+}

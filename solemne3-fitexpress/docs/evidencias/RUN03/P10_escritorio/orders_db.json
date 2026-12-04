@@ -1,0 +1,24 @@
+{
+  "base": "orders/data/orders.db",
+  "consulta": "SELECT p.id, p.estado, p.total, h.estado AS historial, h.actor FROM pedidos p JOIN historial_estados h ON h.pedido_id = p.id WHERE p.id = ?",
+  "parametros": [
+    "PED-fd2de049"
+  ],
+  "resultado": [
+    {
+      "id": "PED-fd2de049",
+      "estado": "pagado",
+      "total": 15000,
+      "historial": "pendiente_pago",
+      "actor": "USR-ecd02365"
+    },
+    {
+      "id": "PED-fd2de049",
+      "estado": "pagado",
+      "total": 15000,
+      "historial": "pagado",
+      "actor": "payments:PAG-a6c02209"
+    }
+  ],
+  "momento": "2026-11-27 22:01:59 -03 (UTC-0300)"
+}

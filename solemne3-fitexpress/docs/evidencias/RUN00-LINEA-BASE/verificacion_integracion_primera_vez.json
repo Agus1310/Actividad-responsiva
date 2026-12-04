@@ -1,0 +1,47 @@
+{
+  "fecha": "2026-11-27 21:24:35 -03 (UTC-0300)",
+  "resultados": [
+    {
+      "id": "LB01",
+      "verificacion": "El menu se carga desde la API",
+      "esperado": "GET /api/v1/products desde la pagina",
+      "observado": "1 solicitudes a /products, 6 tarjetas",
+      "cumple": true
+    },
+    {
+      "id": "LB02",
+      "verificacion": "El navegador puede leer X-Request-Id para correlacionar",
+      "esperado": "valor del encabezado",
+      "observado": "None",
+      "cumple": false
+    },
+    {
+      "id": "LB03",
+      "verificacion": "Existe pantalla Mi cuenta (ver/editar perfil)",
+      "esperado": "seccion #mi-cuenta",
+      "observado": "0",
+      "cumple": false
+    },
+    {
+      "id": "LB04",
+      "verificacion": "El panel permite crear/editar/retirar productos",
+      "esperado": "formulario de producto",
+      "observado": "0",
+      "cumple": false
+    },
+    {
+      "id": "LB05",
+      "verificacion": "El pago se completa desde la interfaz",
+      "esperado": "pedido Pagado sin pasos fuera del navegador",
+      "observado": "estado mostrado: Pendiente de pago; el aviso del proveedor requiere correr un script aparte",
+      "cumple": false
+    },
+    {
+      "id": "LB06",
+      "verificacion": "Sesion expirada muestra mensaje y pide entrar de nuevo",
+      "esperado": "mensaje de sesion expirada",
+      "observado": "aviso: '' / estado: 'Tu sesión expiró, vuelve a entrar.'",
+      "cumple": true
+    }
+  ]
+}

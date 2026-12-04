@@ -1,0 +1,12 @@
+{
+  "H1_barra_al_mostrar_sesion": "Cliente",
+  "H2_telefono_escrito": "abc",
+  "H2_telefono_1_5s_despues": "abc",
+  "H1_barra_1_5s_despues": "Cliente",
+  "H3_mensaje_si_la_sesion_cae_al_cargar_perfil": "Cannot read properties of null (reading 'nombre')",
+  "H4_perfilEmail_tras_salir": "cliente.a@demo.cl",
+  "H4_perfilDireccion_tras_salir": "Av. Demo 100, Santiago",
+  "H4_seccion_mi_cuenta_oculta": true,
+  "H5_barra_mientras_carga_perfil": "cliente.a@demo.cl",
+  "H5_telefono_tras_cargar_perfil": ""
+}

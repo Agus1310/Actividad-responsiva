@@ -1,0 +1,59 @@
+{
+  "ejecucion": "RUN04-P15-ESC",
+  "prueba": "P15",
+  "flujo": "F07",
+  "criterio": "CA14",
+  "tipo": "Fallo y recuperación",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 22:03:55 -03 (UTC-0300)",
+  "fin": "2026-11-27 22:04:01 -03 (UTC-0300)",
+  "duracion_s": 5.5,
+  "esperado": "Con payments detenido, Mis pedidos muestra los pedidos y el aviso 'No pudimos leer el estado del pago' (no lo presenta como completo). Con payments de vuelta, se ve el estado del pago.",
+  "observado": [
+    "22:03:56 Fallo controlado: se detiene el proceso de payments",
+    "22:03:57 OK  GraphQL respondió con error DATO_PARCIAL",
+    "22:03:57 OK  Se muestran 4 pedidos y todos con el aviso de pago no disponible",
+    "22:03:59 OK  Pagar con payments detenido: 'El servicio payments no esta disponible (código 50ab90fa)'",
+    "22:04:00 Recuperación: payments vuelve a iniciarse",
+    "22:04:01 OK  Con payments de vuelta ya no hay avisos parciales y se ven los pagos aprobados"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "ee068b58-f0d6-4731-97ef-bc928729bd5d",
+    "50ab90fa-90f2-4fce-9c6f-a79fdf40b917",
+    "0ae6c617-dc46-4833-ab9b-f3a57b120943"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN04-P15-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN04/P15_escritorio/payments_caido.png",
+      "descripcion": "Mis pedidos con payments detenido"
+    },
+    {
+      "id": "E-RUN04-P15-ESC-02",
+      "tipo": "Captura",
+      "ruta": "RUN04/P15_escritorio/pagar_sin_payments.png",
+      "descripcion": "Intento de pago con payments detenido"
+    },
+    {
+      "id": "E-RUN04-P15-ESC-03",
+      "tipo": "Captura",
+      "ruta": "RUN04/P15_escritorio/payments_recuperado.png",
+      "descripcion": "Mis pedidos con payments de vuelta"
+    },
+    {
+      "id": "E-RUN04-P15-ESC-04",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN04/P15_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN04-P15-ESC-05",
+      "tipo": "Logs",
+      "ruta": "RUN04/P15_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

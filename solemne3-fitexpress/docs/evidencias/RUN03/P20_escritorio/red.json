@@ -1,0 +1,248 @@
+[
+  {
+    "metodo": "GET",
+    "url": "/api/v1/admin/products",
+    "status": 200,
+    "x_request_id": "febb11b0-1149-4424-81bd-68bce1b4b54b",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": [
+      {
+        "id": "batido-proteico",
+        "nombre": "Batido Proteico",
+        "tag": "Post-entreno",
+        "precio": 3200,
+        "descripcion": "Plátano, proteína en polvo, leche de almendras y avena.",
+        "calorias": 340,
+        "disponible": true,
+        "ingredientes": [
+          "Plátano",
+          "Proteína en polvo",
+          "Leche de almendras",
+          "Avena"
+        ],
+        "stock": 23,
+        "activo": true
+      },
+      {
+        "id": "bowl-vegano",
+        "nombre": "Bowl Vegano",
+        "tag": "Vegano",
+        "precio": 5500,
+        "descripcion": "Garbanzos especiados, tofu grillado y espinaca fresca.",
+        "calorias": 470,
+        "disponible": true,
+        "ingredientes": [
+          "Garbanzos",
+          "Tofu",
+          "Espinaca",
+          "Quinoa",
+          "Limón"
+        ],
+        "stock": 20,
+        "activo": true
+      },
+      {
+        "id": "bowl-vegetariano",
+        "nombre": "Bowl Vegetariano",
+        "tag": "Vegetariano",
+        "precio": 5300,
+        "descripcion": "Huevo pochado, batata asada, kale y semillas de zapallo.",
+        "calorias": 480,
+        "disponible": true,
+        "ingredientes": [
+          "Huevo",
+          "Batata",
+          "Kale",
+          "Semillas de zapallo"
+        ],
+        "stock": 20,
+        "activo": true
+      },
+      {
+        "id": "bowl-pollo",
+        "nombre": "Bowl de Pollo",
+        "tag": "Alto en proteína",
+        "precio": 5900,
+        "descripcion": "Pollo a la plancha, quinoa, palta y verduras salteadas.",
+        "calorias": 520,
+        "disponible": true,
+        "ingredientes": [
+          "Pechuga de pollo",
+          "Quinoa",
+          "Palta",
+          "Zanahoria",
+          "Brócoli"
+        ],
+        "stock": 18,
+        "activo": true
+      },
+      {
+        "id": "ensalada-fit",
+        "nombre": "Ensalada César Fit",
+        "tag": "Bajo en calorías",
+        "precio": 4800,
+        "descripcion": "Versión liviana de la clásica, con aderezo yogur y pollo grillado.",
+        "calorias": 380,
+        "disponible": true,
+        "ingredientes": [
+          "Lechuga",
+          "Pollo grillado",
+          "Parmesano",
+          "Aderezo de yogur"
+        ],
+        "stock": 20,
+        "activo": true
+      },
+      {
+        "id": "snack-energetico",
+        "nombre": "Snack Energético",
+        "tag": "Para llevar",
+        "precio": 2500,
+        "descripcion": "Mix de frutos secos, avena y miel, ideal antes de entrenar.",
+        "calorias": 310,
+        "disponible": true,
+        "ingredientes": [
+          "Avena",
+          "Almendras",
+          "Pasas",
+          "Miel"
+        ],
+        "stock": 29,
+        "activo": true
+      },
+      {
+        "id": "wrap-atun",
+        "nombre": "Wrap de Atún",
+        "tag": "Alto en proteína",
+        "precio": 4700,
+        "descripcion": "Tortilla integral con atún, palta y tomate.",
+        "calorias": 410,
+        "disponible": false,
+        "ingredientes": [
+          "Tortilla integral",
+          "Atún",
+          "Palta",
+          "Tomate"
+        ],
+        "stock": 15,
+        "activo": false
+      }
+    ]
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/orders",
+    "status": 200,
+    "x_request_id": "93fc534f-9bf8-4afa-8f30-0ad333048d9a",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": [
+      {
+        "id": "PED-fd2de049",
+        "estado": "en_preparacion",
+        "total": 15000,
+        "direccion_entrega": "Av. Demo 100, Santiago",
+        "creado_en": "2026-11-28T02:30:00+00:00",
+        "items": [
+          {
+            "product_id": "bowl-pollo",
+            "nombre": "Bowl de Pollo",
+            "precio_unitario": 5900,
+            "cantidad": 2,
+            "subtotal": 11800
+          },
+          {
+            "product_id": "batido-proteico",
+            "nombre": "Batido Proteico",
+            "precio_unitario": 3200,
+            "cantidad": 1,
+            "subtotal": 3200
+          }
+        ]
+      },
+      {
+        "id": "PED-81e5a310",
+        "estado": "cancelado",
+        "total": 5000,
+        "direccion_entrega": "Av. Demo 100, Santiago",
+        "creado_en": "2026-11-28T01:02:13.764469+00:00",
+        "items": [
+          {
+            "product_id": "snack-energetico",
+            "nombre": "Snack Energético",
+            "precio_unitario": 2500,
+            "cantidad": 2,
+            "subtotal": 5000
+          }
+        ]
+      },
+      {
+        "id": "PED-851c51a4",
+        "estado": "pendiente_pago",
+        "total": 2500,
+        "direccion_entrega": "Av. Demo 200, Santiago",
+        "creado_en": "2026-11-28T01:01:53.955721+00:00",
+        "items": [
+          {
+            "product_id": "snack-energetico",
+            "nombre": "Snack Energético",
+            "precio_unitario": 2500,
+            "cantidad": 1,
+            "subtotal": 2500
+          }
+        ]
+      },
+      {
+        "id": "PED-a02b1a8d",
+        "estado": "pagado",
+        "total": 3200,
+        "direccion_entrega": "Av. Demo 100, Santiago",
+        "creado_en": "2026-11-27T02:30:00+00:00",
+        "items": [
+          {
+            "product_id": "batido-proteico",
+            "nombre": "Batido Proteico",
+            "precio_unitario": 3200,
+            "cantidad": 1,
+            "subtotal": 3200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/orders/reporte/diario",
+    "status": 200,
+    "x_request_id": "47753f63-4df6-45f7-9a27-7ffb8f56bd6e",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": [
+      {
+        "dia": "2026-11-27",
+        "product_id": "bowl-pollo",
+        "nombre": "Bowl de Pollo",
+        "unidades": 2,
+        "ventas": 11800
+      },
+      {
+        "dia": "2026-11-27",
+        "product_id": "batido-proteico",
+        "nombre": "Batido Proteico",
+        "unidades": 1,
+        "ventas": 3200
+      },
+      {
+        "dia": "2026-11-26",
+        "product_id": "batido-proteico",
+        "nombre": "Batido Proteico",
+        "unidades": 1,
+        "ventas": 3200
+      }
+    ]
+  }
+]

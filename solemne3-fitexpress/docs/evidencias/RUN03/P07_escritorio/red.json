@@ -1,0 +1,83 @@
+[
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/logout",
+    "status": 200,
+    "x_request_id": "983c29a2-3568-4c62-afb6-97a4dd2e314c",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "message": "Sesion cerrada"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "status": 200,
+    "x_request_id": "ef5680f8-e28b-4b33-902d-ff796738bd96",
+    "idempotency_key": null,
+    "authorization": null,
+    "cuerpo_enviado": {
+      "email": "cliente.b@demo.cl",
+      "password": "***"
+    },
+    "cuerpo_respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800,
+      "rol": "cliente"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/clients/me",
+    "status": 200,
+    "x_request_id": "5d4f5eca-d3d6-4726-ba65-ea439215ab87",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "id": "USR-5d11ecbd",
+      "nombre": "Cliente Demo B",
+      "email": "cliente.b@demo.cl",
+      "direccion": "Av. Demo 200, Santiago",
+      "telefono": null
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "e6ad0e4c-09f9-46e5-8b0a-056039da579f",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": []
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/orders",
+    "status": 409,
+    "x_request_id": "97309d3c-7ef8-4804-bb34-8f9f48838406",
+    "idempotency_key": "ae9b3d78-b5d8-4f7b-9d8d-937de194e0a0",
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "items": [
+        {
+          "product_id": "ensalada-fit",
+          "cantidad": 3
+        }
+      ]
+    },
+    "cuerpo_respuesta": {
+      "detail": "No queda stock suficiente de ensalada-fit"
+    }
+  }
+]

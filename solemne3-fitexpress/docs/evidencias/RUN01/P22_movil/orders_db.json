@@ -1,0 +1,16 @@
+{
+  "base": "orders/data/orders.db",
+  "consulta": "SELECT id, user_id, estado, total FROM pedidos WHERE id = ?",
+  "parametros": [
+    "PED-20e06cb3"
+  ],
+  "resultado": [
+    {
+      "id": "PED-20e06cb3",
+      "user_id": "USR-fa82e8af",
+      "estado": "pagado",
+      "total": 8400
+    }
+  ],
+  "momento": "2026-11-27 21:42:45 -03 (UTC-0300)"
+}

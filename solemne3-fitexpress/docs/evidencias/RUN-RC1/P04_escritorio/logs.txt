@@ -1,0 +1,7 @@
+[backend.log] 2026-11-28 00:36:45,119 INFO gateway request_id=feaf6462-9697-46fb-b736-ecffc37ea1a9 ip=127.0.0.1 GET /api/v1/products status=200 user=- 58ms
+[backend.log] 2026-11-28 00:36:45,627 INFO auth request_id=27c68c51-7531-4842-911a-38673f6648b8 POST /internal/usuarios status=201 37ms
+[backend.log] 2026-11-28 00:36:45,633 INFO clients request_id=27c68c51-7531-4842-911a-38673f6648b8 POST /clients/registro status=201 57ms
+[backend.log] 2026-11-28 00:36:45,635 INFO gateway request_id=27c68c51-7531-4842-911a-38673f6648b8 ip=127.0.0.1 POST /api/v1/auth/registro status=201 user=- 73ms
+[backend.log] 2026-11-28 00:36:45,696 INFO auth request_id=e0d64639-1939-4cff-9952-37557f7e32c1 POST /login status=200 37ms
+[backend.log] 2026-11-28 00:36:45,699 INFO gateway request_id=e0d64639-1939-4cff-9952-37557f7e32c1 ip=127.0.0.1 POST /api/v1/auth/login status=200 user=- 53ms
+[inventory.log] 2026-11-28 00:36:45,117 INFO inventory request_id=feaf6462-9697-46fb-b736-ecffc37ea1a9 GET /products status=200 3ms

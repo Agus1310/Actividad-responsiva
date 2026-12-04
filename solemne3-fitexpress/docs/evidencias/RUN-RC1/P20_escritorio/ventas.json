@@ -1,0 +1,28 @@
+{
+  "pantalla": [
+    [
+      "Bowl de Pollo",
+      "2",
+      "$11.800"
+    ],
+    [
+      "Batido Proteico",
+      "2",
+      "$6.400"
+    ]
+  ],
+  "orders_db": [
+    {
+      "dia": "2026-11-28",
+      "nombre": "Bowl de Pollo",
+      "unidades": 2,
+      "ventas": 11800
+    },
+    {
+      "dia": "2026-11-28",
+      "nombre": "Batido Proteico",
+      "unidades": 2,
+      "ventas": 6400
+    }
+  ]
+}

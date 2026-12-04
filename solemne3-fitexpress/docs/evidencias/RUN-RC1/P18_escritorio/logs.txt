@@ -1,0 +1,6 @@
+[backend.log] 2026-11-28 00:37:43,929 INFO auth request_id=58b66afa-4fab-40dd-903f-c2de5e2ce23d POST /logout status=200 6ms
+[backend.log] 2026-11-28 00:37:44,142 INFO auth request_id=c020c103-0e48-4372-aec4-62b1acdb3c9b POST /login status=200 46ms
+[backend.log] 2026-11-28 00:37:44,144 INFO gateway request_id=c020c103-0e48-4372-aec4-62b1acdb3c9b ip=127.0.0.1 POST /api/v1/auth/login status=200 user=- 67ms
+[backend.log] 2026-11-28 00:37:44,181 INFO auth request_id=16d40547-ff16-4dce-873a-59f60d8d3654 POST /introspect status=200 3ms
+[backend.log] 2026-11-28 00:37:44,207 INFO clients request_id=16d40547-ff16-4dce-873a-59f60d8d3654 GET /clients/me status=200 2ms
+[backend.log] 2026-11-28 00:37:44,211 INFO gateway request_id=16d40547-ff16-4dce-873a-59f60d8d3654 ip=127.0.0.1 GET /api/v1/clients/me status=200 user=USR-065a35c3 56ms

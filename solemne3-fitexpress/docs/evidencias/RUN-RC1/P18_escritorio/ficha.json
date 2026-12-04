@@ -1,0 +1,37 @@
+{
+  "ejecucion": "RUN-RC1-P18-ESC",
+  "prueba": "P18",
+  "flujo": "F08",
+  "criterio": "CA17",
+  "tipo": "Éxito y rechazo",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:37:43 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:37:44 -03 (UTC-0300)",
+  "duracion_s": 0.4,
+  "esperado": "Los cambios guardados en Mi cuenta se ven al entrar en una sesión nueva y en clients.db. Un teléfono inválido muestra error y no se guarda.",
+  "observado": [
+    "21:37:44 OK  Mi cuenta muestra el email de A",
+    "21:37:44 NO  Teléfono inválido: error en el campo y no se envió PUT"
+  ],
+  "estado": "Fallida",
+  "motivo": "Teléfono inválido: error en el campo y no se envió PUT",
+  "correlacion": [
+    "58b66afa-4fab-40dd-903f-c2de5e2ce23d",
+    "c020c103-0e48-4372-aec4-62b1acdb3c9b",
+    "16d40547-ff16-4dce-873a-59f60d8d3654"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN-RC1-P18-ESC-01",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN-RC1/P18_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN-RC1-P18-ESC-02",
+      "tipo": "Logs",
+      "ruta": "RUN-RC1/P18_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

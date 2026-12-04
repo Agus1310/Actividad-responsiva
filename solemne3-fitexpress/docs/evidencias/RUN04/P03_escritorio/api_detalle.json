@@ -1,0 +1,16 @@
+{
+  "id": "bowl-pollo",
+  "nombre": "Bowl de Pollo",
+  "tag": "Alto en proteína",
+  "precio": 5900,
+  "descripcion": "Pollo a la plancha, quinoa, palta y verduras salteadas.",
+  "calorias": 520,
+  "disponible": true,
+  "ingredientes": [
+    "Pechuga de pollo",
+    "Quinoa",
+    "Palta",
+    "Zanahoria",
+    "Brócoli"
+  ]
+}

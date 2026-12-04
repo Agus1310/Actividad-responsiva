@@ -1,0 +1,49 @@
+{
+  "ejecucion": "RUN-RC1-P01-ESC",
+  "prueba": "P01",
+  "flujo": "F01",
+  "criterio": "CA01",
+  "tipo": "Éxito",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:36:43 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:36:44 -03 (UTC-0300)",
+  "duracion_s": 0.5,
+  "esperado": "El Menú muestra los mismos productos y precios que devuelve GET /api/v1/products, sin el stock exacto. Si inventory demora más que el tiempo máximo del gateway, se muestra un mensaje con botón Reintentar, y al reintentar con el servicio normal vuelve el menú.",
+  "observado": [
+    "21:36:44 OK  Ids en pantalla (6) iguales a la API (6)",
+    "21:36:44 OK  Precios en pantalla iguales a la API",
+    "21:36:44 OK  La API pública no expone el stock exacto",
+    "21:36:44 OK  La pantalla hizo GET /api/v1/products al gateway"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "384b3175-a4c1-40f1-a4b4-dc7eefb7159b"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN-RC1-P01-ESC-01",
+      "tipo": "Respuesta API",
+      "ruta": "RUN-RC1/P01_escritorio/api_products.json",
+      "descripcion": "Consulta independiente a GET /api/v1/products (sin navegador)"
+    },
+    {
+      "id": "E-RUN-RC1-P01-ESC-02",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P01_escritorio/menu.png",
+      "descripcion": "Pantalla Menú cargada desde la API"
+    },
+    {
+      "id": "E-RUN-RC1-P01-ESC-03",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN-RC1/P01_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN-RC1-P01-ESC-04",
+      "tipo": "Logs",
+      "ruta": "RUN-RC1/P01_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

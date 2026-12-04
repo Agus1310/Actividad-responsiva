@@ -1,0 +1,29 @@
+[backend.log] 2026-11-28 00:37:22,078 INFO auth request_id=4bd849ec-5750-4bd4-98b9-049e559554bb POST /logout status=200 5ms
+[backend.log] 2026-11-28 00:37:22,278 INFO auth request_id=a1e65922-49cf-4a04-bffb-ec3d3c4953d1 POST /login status=200 37ms
+[backend.log] 2026-11-28 00:37:22,280 INFO gateway request_id=a1e65922-49cf-4a04-bffb-ec3d3c4953d1 ip=127.0.0.1 POST /api/v1/auth/login status=200 user=- 55ms
+[backend.log] 2026-11-28 00:37:22,309 INFO auth request_id=0ad3b900-c36a-49c3-8ae1-d0ebf28e02fe POST /introspect status=200 3ms
+[backend.log] 2026-11-28 00:37:22,325 INFO clients request_id=0ad3b900-c36a-49c3-8ae1-d0ebf28e02fe GET /clients/me status=200 1ms
+[backend.log] 2026-11-28 00:37:22,327 INFO gateway request_id=0ad3b900-c36a-49c3-8ae1-d0ebf28e02fe ip=127.0.0.1 GET /api/v1/clients/me status=200 user=USR-65cc8a8d 35ms
+[backend.log] 2026-11-28 00:37:22,358 INFO auth request_id=224d499e-a837-4cfa-8a8d-92d30caa5746 POST /introspect status=200 1ms
+[backend.log] 2026-11-28 00:37:22,389 INFO orders request_id=224d499e-a837-4cfa-8a8d-92d30caa5746 GET /internal/orders status=200 1ms
+[backend.log] 2026-11-28 00:37:22,409 INFO graphql request_id=224d499e-a837-4cfa-8a8d-92d30caa5746 POST /graphql status=200 37ms
+[backend.log] 2026-11-28 00:37:22,412 INFO gateway request_id=224d499e-a837-4cfa-8a8d-92d30caa5746 ip=127.0.0.1 POST /api/v1/graphql status=200 user=USR-65cc8a8d 75ms
+[backend.log] 2026-11-28 00:37:22,476 INFO auth request_id=0dd021e8-4e1b-401a-aa3a-261712ec0e91 POST /introspect status=200 2ms
+[backend.log] 2026-11-28 00:37:22,509 INFO clients request_id=0dd021e8-4e1b-401a-aa3a-261712ec0e91 GET /internal/clients/USR-65cc8a8d status=200 1ms
+[backend.log] 2026-11-28 00:37:22,556 INFO orders request_id=0dd021e8-4e1b-401a-aa3a-261712ec0e91 POST /orders status=201 64ms
+[backend.log] 2026-11-28 00:37:22,559 INFO gateway request_id=0dd021e8-4e1b-401a-aa3a-261712ec0e91 ip=127.0.0.1 POST /api/v1/orders status=201 user=USR-65cc8a8d 103ms
+[backend.log] 2026-11-28 00:37:22,791 INFO auth request_id=7ee43bd7-7913-45ca-b099-a69125100563 POST /introspect status=200 2ms
+[backend.log] 2026-11-28 00:37:22,807 INFO orders request_id=7ee43bd7-7913-45ca-b099-a69125100563 POST /orders status=201 1ms
+[backend.log] 2026-11-28 00:37:22,808 INFO gateway request_id=7ee43bd7-7913-45ca-b099-a69125100563 ip=127.0.0.1 POST /api/v1/orders status=201 user=USR-65cc8a8d 34ms
+[backend.log] 2026-11-28 00:37:22,852 INFO auth request_id=8ead6ba0-0526-47f7-b233-3c6f7760f550 POST /introspect status=200 3ms
+[backend.log] 2026-11-28 00:37:22,875 INFO gateway request_id=36c3d8c9-2ef7-4faf-a6ff-b54faad224ee ip=127.0.0.1 GET /api/v1/products status=200 user=- 55ms
+[backend.log] 2026-11-28 00:37:22,904 INFO orders request_id=8ead6ba0-0526-47f7-b233-3c6f7760f550 GET /internal/orders status=200 6ms
+[backend.log] 2026-11-28 00:37:22,939 INFO httpx HTTP Request: GET http://127.0.0.1:9004/internal/payments?order_ids=PED-d52ab927 "HTTP/1.1 200 OK"
+[backend.log] 2026-11-28 00:37:22,941 INFO graphql request_id=8ead6ba0-0526-47f7-b233-3c6f7760f550 POST /graphql status=200 61ms
+[backend.log] 2026-11-28 00:37:22,944 INFO gateway request_id=8ead6ba0-0526-47f7-b233-3c6f7760f550 ip=127.0.0.1 POST /api/v1/graphql status=200 user=USR-65cc8a8d 109ms
+[inventory.log] 2026-11-28 00:37:22,523 INFO inventory request_id=0dd021e8-4e1b-401a-aa3a-261712ec0e91 GET /internal/products status=200 1ms
+[inventory.log] 2026-11-28 00:37:22,550 INFO inventory request_id=0dd021e8-4e1b-401a-aa3a-261712ec0e91 POST /internal/reservas status=200 6ms
+[inventory.log] 2026-11-28 00:37:22,852 INFO inventory request_id=36c3d8c9-2ef7-4faf-a6ff-b54faad224ee GET /products status=200 3ms
+[inventory.log] 2026-11-28 00:37:22,919 INFO inventory request_id=8ead6ba0-0526-47f7-b233-3c6f7760f550 GET /internal/products status=200 1ms
+[payments.log] 2026-11-28 00:37:22,407 INFO payments request_id=224d499e-a837-4cfa-8a8d-92d30caa5746 GET /internal/payments status=200 1ms
+[payments.log] 2026-11-28 00:37:22,938 INFO payments request_id=8ead6ba0-0526-47f7-b233-3c6f7760f550 GET /internal/payments status=200 2ms

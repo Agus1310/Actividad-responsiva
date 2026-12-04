@@ -1,0 +1,106 @@
+{
+  "llamadas_del_frontend": [
+    {
+      "metodo": "GET",
+      "ruta": "/api/v1/admin/products",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/login",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/logout",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/v1/auth/registro",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/v1/clients/me",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "PUT",
+      "ruta": "/api/v1/clients/me",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/v1/graphql",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/v1/orders",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/v1/orders",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/v1/orders/reporte/diario",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "PATCH",
+      "ruta": "/api/v1/orders/{id}/cancelar",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "PATCH",
+      "ruta": "/api/v1/orders/{id}/estado",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/v1/payments",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/v1/products",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/v1/products",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/v1/products/{id}",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "PUT",
+      "ruta": "/api/v1/products/{id}",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "DELETE",
+      "ruta": "/api/v1/products/{id}",
+      "publicada_en_gateway": true
+    },
+    {
+      "metodo": "PATCH",
+      "ruta": "/api/v1/products/{id}/stock",
+      "publicada_en_gateway": true
+    }
+  ],
+  "rutas_del_gateway_que_el_frontend_no_usa": [
+    "GET /api/v1/clients",
+    "GET /api/v1/orders/{id}",
+    "GET /api/v1/payments/{id}",
+    "POST /api/v1/payments/webhook"
+  ],
+  "todas_las_llamadas_existen": true
+}

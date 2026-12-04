@@ -1,0 +1,67 @@
+[
+  {
+    "solicitud": "GET /api/v1/orders/PED-722f6668 como B",
+    "status": 404,
+    "x_request_id": "3b890362-681a-44c1-834b-4b12f6b52faf",
+    "cuerpo": {
+      "detail": "Pedido no encontrado"
+    }
+  },
+  {
+    "solicitud": "GraphQL resumenPedido del pedido de A como B",
+    "status": 200,
+    "x_request_id": "1e5c4cd0-d999-4536-9cda-7faea68abd1f",
+    "cuerpo": {
+      "data": {
+        "resumenPedido": null
+      },
+      "errors": [
+        {
+          "message": "Pedido no encontrado",
+          "locations": [
+            {
+              "line": 1,
+              "column": 20
+            }
+          ],
+          "path": [
+            "resumenPedido"
+          ],
+          "extensions": {
+            "code": "NO_ENCONTRADO"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "solicitud": "GraphQL clienteId de un pedido propio como B",
+    "status": 200,
+    "cuerpo": {
+      "data": {
+        "resumenPedido": {
+          "id": "PED-4516ed0d",
+          "clienteId": null
+        }
+      },
+      "errors": [
+        {
+          "message": "No tienes permiso para ver este campo",
+          "locations": [
+            {
+              "line": 1,
+              "column": 48
+            }
+          ],
+          "path": [
+            "resumenPedido",
+            "clienteId"
+          ],
+          "extensions": {
+            "code": "PROHIBIDO"
+          }
+        }
+      ]
+    }
+  }
+]

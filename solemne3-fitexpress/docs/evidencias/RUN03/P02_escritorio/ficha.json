@@ -1,0 +1,50 @@
+{
+  "ejecucion": "RUN03-P02-ESC",
+  "prueba": "P02",
+  "flujo": "F01",
+  "criterio": "CA01",
+  "tipo": "Fallo y recuperación",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 22:02:31 -03 (UTC-0300)",
+  "fin": "2026-11-27 22:02:43 -03 (UTC-0300)",
+  "duracion_s": 11.8,
+  "esperado": "El Menú muestra los mismos productos y precios que devuelve GET /api/v1/products, sin el stock exacto. Si inventory demora más que el tiempo máximo del gateway, se muestra un mensaje con botón Reintentar, y al reintentar con el servicio normal vuelve el menú.",
+  "observado": [
+    "22:02:32 Fallo controlado: inventory responde el menú con 9 s de demora; el gateway espera máximo 8 s",
+    "22:02:40 OK  Respuesta 504 en 8.5 s; pantalla: 'No pudimos cargar el menú. El servicio inventory no respondio a tiempo (código 24dd8381) Reintentar'",
+    "22:02:42 Recuperación: inventory vuelve sin demora",
+    "22:02:42 OK  Reintentar cargó el menú"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "24dd8381-0917-45b2-8499-dbd8a11ea6b6",
+    "ed021bfe-1240-4b1b-a207-cbafe74f5c92"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN03-P02-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN03/P02_escritorio/menu_demorado.png",
+      "descripcion": "Menú con inventory demorado"
+    },
+    {
+      "id": "E-RUN03-P02-ESC-02",
+      "tipo": "Captura",
+      "ruta": "RUN03/P02_escritorio/menu_recuperado.png",
+      "descripcion": "Menú después de reintentar"
+    },
+    {
+      "id": "E-RUN03-P02-ESC-03",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN03/P02_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN03-P02-ESC-04",
+      "tipo": "Logs",
+      "ruta": "RUN03/P02_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

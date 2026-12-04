@@ -1,0 +1,7 @@
+Repetición manual de los pasos de P18 sobre 3.0.0-rc1 (salida copiada de la consola, 27-11-2026 ~21:39 -03)
+Sesión nueva, sin datos previos en la página:
+email campo: cliente.a@demo.cl
+error inmediato: 'Revisa el formato del teléfono.'
+error 0.5s: 'Revisa el formato del teléfono.' valor: abc
+Resultado: en una página sin datos de otra sesión el fallo de P18 NO se reproduce.
+Conclusión parcial: el fallo de RUN-RC1-P18 depende de que la página tenga datos del perfil de la sesión anterior (ver H4) y de que el perfil se cargue después de mostrar la sesión (ver H5).

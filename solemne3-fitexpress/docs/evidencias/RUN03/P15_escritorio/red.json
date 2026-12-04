@@ -1,0 +1,258 @@
+[
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "52d73c19-29b2-4d6d-9d1d-cb17d015f99a",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-fd2de049",
+            "estado": "en_preparacion",
+            "total": 15000,
+            "creadoEn": "2026-11-28T02:30:00+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 2,
+                "subtotal": 11800,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          },
+          {
+            "id": "PED-f1dfe362",
+            "estado": "pendiente_pago",
+            "total": 5500,
+            "creadoEn": "2026-11-28T01:02:25.643368+00:00",
+            "items": [
+              {
+                "nombre": "Bowl Vegano",
+                "cantidad": 1,
+                "subtotal": 5500,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          },
+          {
+            "id": "PED-81e5a310",
+            "estado": "cancelado",
+            "total": 5000,
+            "creadoEn": "2026-11-28T01:02:13.764469+00:00",
+            "items": [
+              {
+                "nombre": "Snack Energético",
+                "cantidad": 2,
+                "subtotal": 5000,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          },
+          {
+            "id": "PED-a02b1a8d",
+            "estado": "pagado",
+            "total": 3200,
+            "creadoEn": "2026-11-27T02:30:00+00:00",
+            "items": [
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          }
+        ]
+      },
+      "errors": [
+        {
+          "message": "payments no disponible, no se pudo leer el estado del pago",
+          "locations": [
+            {
+              "line": 5,
+              "column": 5
+            }
+          ],
+          "path": [
+            "misPedidos",
+            0,
+            "pago"
+          ],
+          "extensions": {
+            "code": "DATO_PARCIAL"
+          }
+        },
+        {
+          "message": "payments no disponible, no se pudo leer el estado del pago",
+          "locations": [
+            {
+              "line": 5,
+              "column": 5
+            }
+          ],
+          "path": [
+            "misPedidos",
+            1,
+            "pago"
+          ],
+          "extensions": {
+            "code": "DATO_PARCIAL"
+          }
+        },
+        {
+          "message": "payments no disponible, no se pudo leer el estado del pago",
+          "locations": [
+            {
+              "line": 5,
+              "column": 5
+            }
+          ],
+          "path": [
+            "misPedidos",
+            2,
+            "pago"
+          ],
+          "extensions": {
+            "code": "DATO_PARCIAL"
+          }
+        },
+        {
+          "message": "payments no disponible, no se pudo leer el estado del pago",
+          "locations": [
+            {
+              "line": 5,
+              "column": 5
+            }
+          ],
+          "path": [
+            "misPedidos",
+            3,
+            "pago"
+          ],
+          "extensions": {
+            "code": "DATO_PARCIAL"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/payments",
+    "status": 503,
+    "x_request_id": "1c1dd5bf-2a21-4185-8c3e-c93415e02480",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "order_id": "PED-f1dfe362"
+    },
+    "cuerpo_respuesta": {
+      "detail": "El servicio payments no esta disponible"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "87e55fb6-dfae-4c38-9528-7beeb88caabc",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-fd2de049",
+            "estado": "en_preparacion",
+            "total": 15000,
+            "creadoEn": "2026-11-28T02:30:00+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 2,
+                "subtotal": 11800,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "aprobado",
+              "monto": 15000
+            }
+          },
+          {
+            "id": "PED-f1dfe362",
+            "estado": "pendiente_pago",
+            "total": 5500,
+            "creadoEn": "2026-11-28T01:02:25.643368+00:00",
+            "items": [
+              {
+                "nombre": "Bowl Vegano",
+                "cantidad": 1,
+                "subtotal": 5500,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          },
+          {
+            "id": "PED-81e5a310",
+            "estado": "cancelado",
+            "total": 5000,
+            "creadoEn": "2026-11-28T01:02:13.764469+00:00",
+            "items": [
+              {
+                "nombre": "Snack Energético",
+                "cantidad": 2,
+                "subtotal": 5000,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          },
+          {
+            "id": "PED-a02b1a8d",
+            "estado": "pagado",
+            "total": 3200,
+            "creadoEn": "2026-11-27T02:30:00+00:00",
+            "items": [
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "aprobado",
+              "monto": 3200
+            }
+          }
+        ]
+      }
+    }
+  }
+]

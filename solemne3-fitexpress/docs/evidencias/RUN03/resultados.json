@@ -1,0 +1,1407 @@
+[
+  {
+    "ejecucion": "RUN03-P01-ESC",
+    "prueba": "P01",
+    "flujo": "F01",
+    "criterio": "CA01",
+    "tipo": "Éxito",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:01:44 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:01:45 -03 (UTC-0300)",
+    "duracion_s": 0.5,
+    "esperado": "El Menú muestra los mismos productos y precios que devuelve GET /api/v1/products, sin el stock exacto. Si inventory demora más que el tiempo máximo del gateway, se muestra un mensaje con botón Reintentar, y al reintentar con el servicio normal vuelve el menú.",
+    "observado": [
+      "22:01:45 OK  Ids en pantalla (6) iguales a la API (6)",
+      "22:01:45 OK  Precios en pantalla iguales a la API",
+      "22:01:45 OK  La API pública no expone el stock exacto",
+      "22:01:45 OK  La pantalla hizo GET /api/v1/products al gateway"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "de938c3b-a8de-4d6e-bb90-25106d26686b"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P01-ESC-01",
+        "tipo": "Respuesta API",
+        "ruta": "RUN03/P01_escritorio/api_products.json",
+        "descripcion": "Consulta independiente a GET /api/v1/products (sin navegador)"
+      },
+      {
+        "id": "E-RUN03-P01-ESC-02",
+        "tipo": "Captura",
+        "ruta": "RUN03/P01_escritorio/menu.png",
+        "descripcion": "Pantalla Menú cargada desde la API"
+      },
+      {
+        "id": "E-RUN03-P01-ESC-03",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P01_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P01-ESC-04",
+        "tipo": "Logs",
+        "ruta": "RUN03/P01_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P03-ESC",
+    "prueba": "P03",
+    "flujo": "F02",
+    "criterio": "CA02",
+    "tipo": "Éxito",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:01:45 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:01:45 -03 (UTC-0300)",
+    "duracion_s": 0.5,
+    "esperado": "Ver detalle muestra los ingredientes y calorías que devuelve GET /api/v1/products/{id}.",
+    "observado": [
+      "22:01:45 OK  Ingredientes en pantalla iguales a la API (5)",
+      "22:01:45 OK  Calorías mostradas iguales a la API"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "0f4b8202-e447-44e6-94bd-491eb694c81d"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P03-ESC-01",
+        "tipo": "Respuesta API",
+        "ruta": "RUN03/P03_escritorio/api_detalle.json",
+        "descripcion": "GET /api/v1/products/bowl-pollo"
+      },
+      {
+        "id": "E-RUN03-P03-ESC-02",
+        "tipo": "Captura",
+        "ruta": "RUN03/P03_escritorio/detalle.png",
+        "descripcion": "Pantalla Detalle de Bowl de Pollo"
+      },
+      {
+        "id": "E-RUN03-P03-ESC-03",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P03_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P03-ESC-04",
+        "tipo": "Logs",
+        "ruta": "RUN03/P03_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P04-ESC",
+    "prueba": "P04",
+    "flujo": "F03",
+    "criterio": "CA03",
+    "tipo": "Éxito y rechazo",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:01:45 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:01:46 -03 (UTC-0300)",
+    "duracion_s": 0.8,
+    "esperado": "Un registro válido responde 201, deja la sesión iniciada y crea la fila en clients.db. Datos inválidos muestran el error en cada campo y no se envía la solicitud ni se crea la cuenta.",
+    "observado": [
+      "22:01:46 OK  Errores por campo mostrados: ['Ingresa tu nombre completo.', 'Ingresa un email válido.', 'Ingresa una dirección de entrega.', 'La contraseña debe tener al menos 8 caracteres.']",
+      "22:01:46 OK  Con datos inválidos no se envió POST /auth/registro",
+      "22:01:46 OK  POST /auth/registro respondió 201",
+      "22:01:46 OK  Existe el perfil en clients.db",
+      "22:01:46 OK  La contraseña quedó como hash (64 caracteres) en auth.db",
+      "22:01:46 OK  La barra muestra el nombre del perfil"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "087aceba-e4a2-4913-90a6-2998ace9eaf9",
+      "02eac49d-8e7f-492c-b014-f4d021a9ad8f",
+      "a89e64e9-30d4-488a-83d4-767db91570fb",
+      "ebfd998b-8321-4dd2-ac9e-5abc18a9255e"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P04-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P04_escritorio/registro_invalido.png",
+        "descripcion": "Registro con datos inválidos: errores por campo"
+      },
+      {
+        "id": "E-RUN03-P04-ESC-02",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P04_escritorio/clients_db.json",
+        "descripcion": "Perfil creado en clients.db"
+      },
+      {
+        "id": "E-RUN03-P04-ESC-03",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P04_escritorio/auth_db.json",
+        "descripcion": "Credencial guardada como hash con sal en auth.db"
+      },
+      {
+        "id": "E-RUN03-P04-ESC-04",
+        "tipo": "Captura",
+        "ruta": "RUN03/P04_escritorio/registro_ok.png",
+        "descripcion": "Cuenta creada y sesión iniciada"
+      },
+      {
+        "id": "E-RUN03-P04-ESC-05",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P04_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P04-ESC-06",
+        "tipo": "Logs",
+        "ruta": "RUN03/P04_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P05-ESC",
+    "prueba": "P05",
+    "flujo": "F04",
+    "criterio": "CA04",
+    "tipo": "Rechazo y límite",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:01:46 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:01:48 -03 (UTC-0300)",
+    "duracion_s": 1.5,
+    "esperado": "Con clave incorrecta se ve 'Credenciales incorrectas' y no hay sesión. Al salir, el token queda revocado (su siguiente uso da 401) y no quedan datos personales del usuario en la página. Con la sesión vencida, la pantalla vuelve al formulario de entrada; si la sesión deja de ser válida mientras se entra, se ve un mensaje entendible (no un error técnico).",
+    "observado": [
+      "22:01:46 OK  Mensaje mostrado: 'Credenciales incorrectas (código e68ec66b)'",
+      "22:01:46 OK  No quedó sesión iniciada",
+      "22:01:47 OK  Después de salir no quedan datos del perfil en la página (control de INC-03)",
+      "22:01:47 OK  Token usado después de salir responde 401",
+      "22:01:47 Fallo simulado en el navegador: GET /clients/me responde 401 justo después de entrar",
+      "22:01:47 OK  Mensaje entendible y sin sesión a medias: 'Tu sesión expiró, vuelve a entrar.' (control de INC-01)",
+      "22:01:47 Precondición controlada: se vencieron en auth.db las sesiones activas de la cuenta A",
+      "22:01:48 OK  Volvió al formulario de entrada",
+      "22:01:48 OK  El gateway respondió 401 a la acción con sesión vencida"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "026b0496-9994-4515-b412-ce51b565ff2e",
+      "745d9561-3f3a-4ff5-a79c-3186c1271975",
+      "e68ec66b-b1c7-4543-bf9a-4b50f6643dad",
+      "9c53122c-58fe-46a4-9af7-d7f817a4ae13",
+      "3c81a9cd-1b59-416c-9aec-aa2aa2a44aa8",
+      "c9d3a903-c6c9-4603-86e3-86aecb7b7560",
+      "b9427f7c-b192-4a52-8a15-8d4f07c53e0a",
+      "5a2673c5-e61c-41f0-bdcf-6cbf6823d85c",
+      "eae5c211-c685-436e-8551-701c02970d0a",
+      "df990176-8dd4-47af-bac5-2f553851f680",
+      "7d37eacb-e2f5-46c7-8a3b-10c44429189b",
+      "020bc169-a889-46bb-9300-cea8a5343812",
+      "0480679b-5bbe-433d-b166-e95f99a99549"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P05-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P05_escritorio/clave_incorrecta.png",
+        "descripcion": "Entrada con clave incorrecta"
+      },
+      {
+        "id": "E-RUN03-P05-ESC-02",
+        "tipo": "Inspección de página",
+        "ruta": "RUN03/P05_escritorio/datos_tras_salir.json",
+        "descripcion": "Valores del formulario Mi cuenta en la página después de salir"
+      },
+      {
+        "id": "E-RUN03-P05-ESC-03",
+        "tipo": "Respuesta API",
+        "ruta": "RUN03/P05_escritorio/token_revocado.json",
+        "descripcion": "Uso del token después de cerrar sesión"
+      },
+      {
+        "id": "E-RUN03-P05-ESC-04",
+        "tipo": "Captura",
+        "ruta": "RUN03/P05_escritorio/sesion_cae_al_entrar.png",
+        "descripcion": "La sesión deja de ser válida mientras se entra"
+      },
+      {
+        "id": "E-RUN03-P05-ESC-05",
+        "tipo": "Captura",
+        "ruta": "RUN03/P05_escritorio/sesion_vencida.png",
+        "descripcion": "Acción con sesión vencida: vuelve a pedir entrar"
+      },
+      {
+        "id": "E-RUN03-P05-ESC-06",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P05_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P05-ESC-07",
+        "tipo": "Logs",
+        "ruta": "RUN03/P05_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P06-ESC",
+    "prueba": "P06",
+    "flujo": "F05",
+    "criterio": "CA05",
+    "tipo": "Éxito",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:01:48 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:01:49 -03 (UTC-0300)",
+    "duracion_s": 1.5,
+    "esperado": "Al confirmar, la pantalla muestra el id y el total que calculó el servidor. En orders.db existe ese pedido con ese total y estado pendiente_pago, el stock en inventory.db baja en lo pedido, y al entrar en una sesión nueva el pedido aparece en Mis pedidos.",
+    "observado": [
+      "22:01:48 OK  POST /orders 201 con id PED-fd2de049 igual al mostrado",
+      "22:01:48 OK  Total en pantalla 15000 = respuesta 15000 = precios oficiales 15000",
+      "22:01:49 OK  orders.db: pedido existe, total correcto, pendiente_pago y dueño = cuenta A",
+      "22:01:49 OK  Stock descontado: {'bowl-pollo': 20, 'batido-proteico': 25} -> {'bowl-pollo': 18, 'batido-proteico': 24}",
+      "22:01:49 OK  En una sesión nueva el pedido aparece en Mis pedidos como Pendiente de pago"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "6df44f71-3c9a-45c7-b524-e5d7b76e12ad",
+      "46e698de-5d09-4e78-96fc-ba0c3c1b465f",
+      "c1f30dca-e5e4-4d6d-843b-39eaec2103d2",
+      "8ff1cf8f-bd26-478e-bf93-9e8dff8ba723",
+      "0654682d-6671-4074-84de-a807025a322e",
+      "PED-fd2de049",
+      "207c2451-38eb-4075-aa65-7829125e09b8",
+      "679b6a40-7779-454c-a6a9-55443c99857e",
+      "e1ca7ab3-3af8-4aa1-9a11-4d89f3780cee",
+      "90ee23d6-e76c-47a6-9efc-043a11f60b85",
+      "32aac9ba-ee8c-48a9-9798-8e967d521e41"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P06-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P06_escritorio/carrito.png",
+        "descripcion": "Carrito: 2 Bowl de Pollo + 1 Batido Proteico"
+      },
+      {
+        "id": "E-RUN03-P06-ESC-02",
+        "tipo": "Captura",
+        "ruta": "RUN03/P06_escritorio/pedido_confirmado.png",
+        "descripcion": "Pedido PED-fd2de049 confirmado"
+      },
+      {
+        "id": "E-RUN03-P06-ESC-03",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P06_escritorio/orders_db.json",
+        "descripcion": "Pedido PED-fd2de049 en orders.db"
+      },
+      {
+        "id": "E-RUN03-P06-ESC-04",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P06_escritorio/inventory_db.json",
+        "descripcion": "Stock antes y después en inventory.db y reserva del pedido"
+      },
+      {
+        "id": "E-RUN03-P06-ESC-05",
+        "tipo": "Captura",
+        "ruta": "RUN03/P06_escritorio/nueva_sesion.png",
+        "descripcion": "Mis pedidos en una sesión nueva"
+      },
+      {
+        "id": "E-RUN03-P06-ESC-06",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P06_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P06-ESC-07",
+        "tipo": "Logs",
+        "ruta": "RUN03/P06_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P07-ESC",
+    "prueba": "P07",
+    "flujo": "F05",
+    "criterio": "CA06",
+    "tipo": "Rechazo",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:01:49 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:01:53 -03 (UTC-0300)",
+    "duracion_s": 3.7,
+    "esperado": "Sin sesión no se envía POST /orders. Con stock insuficiente se ve un mensaje de stock y no se crea pedido ni cambia el stock.",
+    "observado": [
+      "22:01:50 OK  Sin sesión se muestra: 'Entra a tu cuenta para confirmar el pedido.'",
+      "22:01:50 OK  Sin sesión no se envió POST /orders",
+      "22:01:50 Precondición: el operador deja ensalada-fit con stock 2 (PATCH por API)",
+      "22:01:53 OK  Mensaje mostrado: 'No se pudo confirmar el pedido. No queda stock suficiente de ensalada-fit (código 97309d3c)'",
+      "22:01:53 OK  POST /orders respondió 409",
+      "22:01:53 OK  No se creó pedido y el stock sigue en 2",
+      "22:01:53 Restauración: ensalada-fit vuelve a stock 20"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "983c29a2-3568-4c62-afb6-97a4dd2e314c",
+      "ef5680f8-e28b-4b33-902d-ff796738bd96",
+      "5d4f5eca-d3d6-4726-ba65-ea439215ab87",
+      "e6ad0e4c-09f9-46e5-8b0a-056039da579f",
+      "97309d3c-7ef8-4804-bb34-8f9f48838406"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P07-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P07_escritorio/sin_sesion.png",
+        "descripcion": "Confirmar sin sesión"
+      },
+      {
+        "id": "E-RUN03-P07-ESC-02",
+        "tipo": "Captura",
+        "ruta": "RUN03/P07_escritorio/sin_stock.png",
+        "descripcion": "Pedido con más unidades que el stock"
+      },
+      {
+        "id": "E-RUN03-P07-ESC-03",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P07_escritorio/persistencia.json",
+        "descripcion": "Pedidos de B y stock de ensalada-fit después del rechazo"
+      },
+      {
+        "id": "E-RUN03-P07-ESC-04",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P07_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P07-ESC-05",
+        "tipo": "Logs",
+        "ruta": "RUN03/P07_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P08-ESC",
+    "prueba": "P08",
+    "flujo": "F05",
+    "criterio": "CA07",
+    "tipo": "Límite (reintento)",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:01:53 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:01:54 -03 (UTC-0300)",
+    "duracion_s": 1.0,
+    "esperado": "Si se pierde la respuesta de confirmar y el cliente reintenta, se envía la misma Idempotency-Key, la pantalla muestra un solo pedido y en orders.db hay un único pedido para esa clave.",
+    "observado": [
+      "22:01:54 OK  La pantalla ofrece reintentar: 'No se pudo confirmar el pedido. No hay conexión con el servidor. Intenta de nuevo en un momento. Puedes volver a intentar: no se duplicará tu pedido.'",
+      "22:01:54 OK  El reintento usó la misma Idempotency-Key",
+      "22:01:54 OK  El reintento devolvió el mismo pedido PED-851c51a4",
+      "22:01:54 OK  orders.db tiene 1 pedido para esa clave"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "98cd60ba-3378-4afc-88bc-ef4af25ea25c",
+      "0b201daa-e54a-4243-a3d7-423bf087aa35",
+      "af8c2fe7-dc57-4d4a-bba6-1c9ea957dcdb",
+      "fcb08aac-0c31-4ebd-b698-fe1e887e1cd2",
+      "6abf41a9-d759-4c4f-b871-24d1f9c59604",
+      "PED-851c51a4",
+      "8e3da804-e02c-49d4-8a16-9d5006bb143b",
+      "8a006d92-27bc-4289-973c-dcaa68085029"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P08-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P08_escritorio/respuesta_perdida.png",
+        "descripcion": "Confirmar con la respuesta perdida"
+      },
+      {
+        "id": "E-RUN03-P08-ESC-02",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P08_escritorio/orders_db.json",
+        "descripcion": "Pedidos de B con esa Idempotency-Key"
+      },
+      {
+        "id": "E-RUN03-P08-ESC-03",
+        "tipo": "Captura",
+        "ruta": "RUN03/P08_escritorio/reintento_ok.png",
+        "descripcion": "Reintento confirmado: PED-851c51a4"
+      },
+      {
+        "id": "E-RUN03-P08-ESC-04",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P08_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P08-ESC-05",
+        "tipo": "Logs",
+        "ruta": "RUN03/P08_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P10-ESC",
+    "prueba": "P10",
+    "flujo": "F06",
+    "criterio": "CA09",
+    "tipo": "Éxito",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:01:54 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:01:59 -03 (UTC-0300)",
+    "duracion_s": 5.1,
+    "esperado": "Pagar abre la pasarela; al aprobar, Mis pedidos muestra 'Pagado' y 'Pago aprobado', payments.db tiene el pago aprobado y orders.db el pedido en estado pagado.",
+    "observado": [
+      "22:01:56 OK  La pasarela muestra 'Pago aprobado'",
+      "22:01:59 OK  Mis pedidos pasó a 'Pagado' sin recargar (consulta periódica)",
+      "22:01:59 OK  La tarjeta muestra 'Pago aprobado'",
+      "22:01:59 OK  payments.db: pago aprobado y un evento del proveedor",
+      "22:01:59 OK  orders.db: estado pagado, cambio hecho por payments"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "bfc1d105-78a5-4fb9-8824-50c0a44b2644",
+      "3c2ebc1d-648a-40f1-b430-b2c275a06714",
+      "24631985-6f4e-45b5-a855-072425fe854b",
+      "1be6af2e-1d9a-4521-b103-780ac83477f7",
+      "3927a2d7-2167-4eb8-8717-57ef8fc2846e",
+      "5867f187-8d02-4efa-8e35-83bcdee336f8",
+      "2207da4f-4e71-410c-bb2c-2e8a5a34b94a",
+      "31182cf8-d08b-402f-a211-9cc375548c9a",
+      "92be4906-6576-40a4-99a1-532abc386059",
+      "PED-fd2de049",
+      "PAG-a6c02209",
+      "PRV-4ec5c2c4c33c"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P10-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P10_escritorio/pago_pasarela.png",
+        "descripcion": "Pasarela de pago simulada (doble de prueba) con el monto del pedido"
+      },
+      {
+        "id": "E-RUN03-P10-ESC-02",
+        "tipo": "Captura",
+        "ruta": "RUN03/P10_escritorio/pago_resultado.png",
+        "descripcion": "Resultado mostrado por la pasarela: Pago aprobado"
+      },
+      {
+        "id": "E-RUN03-P10-ESC-03",
+        "tipo": "Captura",
+        "ruta": "RUN03/P10_escritorio/pedido_pagado.png",
+        "descripcion": "Pedido PED-fd2de049 pagado en Mis pedidos"
+      },
+      {
+        "id": "E-RUN03-P10-ESC-04",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P10_escritorio/payments_db.json",
+        "descripcion": "Pagos del pedido en payments.db"
+      },
+      {
+        "id": "E-RUN03-P10-ESC-05",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P10_escritorio/orders_db.json",
+        "descripcion": "Pedido e historial en orders.db"
+      },
+      {
+        "id": "E-RUN03-P10-ESC-06",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P10_escritorio/eventos_proveedor.json",
+        "descripcion": "Aviso del proveedor registrado una vez"
+      },
+      {
+        "id": "E-RUN03-P10-ESC-07",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P10_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P10-ESC-08",
+        "tipo": "Logs",
+        "ruta": "RUN03/P10_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P11-ESC",
+    "prueba": "P11",
+    "flujo": "F06",
+    "criterio": "CA10",
+    "tipo": "Rechazo y recuperación",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:01:59 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:02:08 -03 (UTC-0300)",
+    "duracion_s": 8.9,
+    "esperado": "Si la pasarela rechaza, el pedido sigue 'Pendiente de pago', el pago queda rechazado en payments.db y el cliente puede pagar de nuevo y aprobar.",
+    "observado": [
+      "22:02:01 OK  La pasarela muestra 'Pago rechazado'",
+      "22:02:04 OK  El pedido sigue Pendiente de pago",
+      "22:02:04 OK  payments.db: un pago rechazado",
+      "22:02:04 OK  orders.db: pendiente_pago",
+      "22:02:08 OK  Segundo intento aprobado: pedido Pagado",
+      "22:02:08 OK  payments.db: rechazado y luego aprobado"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "27ab5b19-36a4-485e-95ae-b60eff9346b0",
+      "d6684df5-e44f-467c-ba08-62c09d97b6b8",
+      "3174502d-36f4-4cb2-9738-2cd60a0ef9c7",
+      "9dca3cb5-9b65-4015-80a5-405eeb42047b",
+      "55d427db-7abb-4327-9a55-0379af4a5e8b",
+      "09c04f7d-f6c9-4243-ae89-ecc619bbcc3d",
+      "PED-a02b1a8d",
+      "cc1d86c4-180a-460b-a0fc-4066cc0566f1",
+      "0c092128-e80c-4d49-9e16-4709921b59bd",
+      "4f628df2-656e-4c29-83c8-36958835d641",
+      "a8f41dc7-7283-44f2-bb52-f2a583807c4c",
+      "8d542696-1888-4426-a490-cf2cbdad754a",
+      "b91fa20b-cb0d-4e43-8ac2-05f1bfd29c99",
+      "f88984ac-cd95-49ec-8b7a-f681350ac8ce",
+      "9f9e78e9-51e7-4baa-b7f3-137b8d3ce7b1"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P11-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P11_escritorio/pago1_pasarela.png",
+        "descripcion": "Pasarela de pago simulada (doble de prueba) con el monto del pedido"
+      },
+      {
+        "id": "E-RUN03-P11-ESC-02",
+        "tipo": "Captura",
+        "ruta": "RUN03/P11_escritorio/pago1_resultado.png",
+        "descripcion": "Resultado mostrado por la pasarela: Pago rechazado"
+      },
+      {
+        "id": "E-RUN03-P11-ESC-03",
+        "tipo": "Captura",
+        "ruta": "RUN03/P11_escritorio/pago_rechazado.png",
+        "descripcion": "Tarjeta después del rechazo"
+      },
+      {
+        "id": "E-RUN03-P11-ESC-04",
+        "tipo": "Captura",
+        "ruta": "RUN03/P11_escritorio/pago2_pasarela.png",
+        "descripcion": "Pasarela de pago simulada (doble de prueba) con el monto del pedido"
+      },
+      {
+        "id": "E-RUN03-P11-ESC-05",
+        "tipo": "Captura",
+        "ruta": "RUN03/P11_escritorio/pago2_resultado.png",
+        "descripcion": "Resultado mostrado por la pasarela: Pago aprobado"
+      },
+      {
+        "id": "E-RUN03-P11-ESC-06",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P11_escritorio/payments_db.json",
+        "descripcion": "Dos pagos: rechazado y aprobado"
+      },
+      {
+        "id": "E-RUN03-P11-ESC-07",
+        "tipo": "Captura",
+        "ruta": "RUN03/P11_escritorio/reintento_pagado.png",
+        "descripcion": "Pedido pagado en el segundo intento"
+      },
+      {
+        "id": "E-RUN03-P11-ESC-08",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P11_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P11-ESC-09",
+        "tipo": "Logs",
+        "ruta": "RUN03/P11_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P13-ESC",
+    "prueba": "P13",
+    "flujo": "F07",
+    "criterio": "CA12",
+    "tipo": "Éxito",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:02:08 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:02:10 -03 (UTC-0300)",
+    "duracion_s": 1.9,
+    "esperado": "Mis pedidos muestra el mismo estado, ítems, total y estado de pago que las consultas autorizadas a orders y payments; la consulta GraphQL combina orders, inventory y payments.",
+    "observado": [
+      "22:02:10 OK  La pantalla muestra los 2 pedidos de la respuesta GraphQL",
+      "22:02:10 OK  PED-a02b1a8d: estado y total GraphQL = REST orders",
+      "22:02:10 OK  PED-a02b1a8d: pago GraphQL = payments.db",
+      "22:02:10 OK  PED-a02b1a8d: total visible en la tarjeta",
+      "22:02:10 OK  PED-fd2de049: estado y total GraphQL = REST orders",
+      "22:02:10 OK  PED-fd2de049: pago GraphQL = payments.db",
+      "22:02:10 OK  PED-fd2de049: total visible en la tarjeta",
+      "22:02:10 OK  La misma solicitud pasó por ['graphql', 'inventory', 'orders', 'payments']"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "8d43740c-eb38-44dc-b58b-df7ea5cda027",
+      "db0d8b0e-dac1-4418-af31-08294d2cccdc",
+      "4591b177-f995-46d7-bd25-89d160481f2e",
+      "76631cfb-47e9-4920-aa8e-869b005a9be3",
+      "6f2e0c95-d12d-46cb-be98-406b876dc47a"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P13-ESC-01",
+        "tipo": "Respuesta API",
+        "ruta": "RUN03/P13_escritorio/comparacion.json",
+        "descripcion": "GraphQL misPedidos y GET /orders del mismo usuario"
+      },
+      {
+        "id": "E-RUN03-P13-ESC-02",
+        "tipo": "Captura",
+        "ruta": "RUN03/P13_escritorio/mis_pedidos.png",
+        "descripcion": "Mis pedidos de la cuenta A"
+      },
+      {
+        "id": "E-RUN03-P13-ESC-03",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P13_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P13-ESC-04",
+        "tipo": "Logs",
+        "ruta": "RUN03/P13_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P14-ESC",
+    "prueba": "P14",
+    "flujo": "F07",
+    "criterio": "CA13",
+    "tipo": "Rechazo (permisos)",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:02:10 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:02:12 -03 (UTC-0300)",
+    "duracion_s": 2.1,
+    "esperado": "Otra cuenta no ve el pedido: no aparece en su lista, GET /orders/{id} da 404 sin datos y GraphQL responde 'Pedido no encontrado'. El campo clienteId se niega a un cliente.",
+    "observado": [
+      "22:02:11 OK  El pedido PED-fd2de049 de A no aparece en Mis pedidos de B (1 pedidos propios)",
+      "22:02:12 OK  GET /orders/{id} ajeno: 404 sin datos del pedido",
+      "22:02:12 OK  GraphQL: 'Pedido no encontrado' y data null",
+      "22:02:12 OK  GraphQL: clienteId negado a un cliente"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "fcbf8588-2c77-4b76-ba44-39718ad4f1eb",
+      "195359ec-c0e0-45dd-8e92-27861f176f72",
+      "6334fc72-8d75-402b-98ba-6b4a838d6ff8",
+      "680ed7d8-25d3-4d9d-93c7-f34127cef1ab",
+      "d356c2de-6ede-49c5-8953-3aca7d02ccd1",
+      "d437f97d-429c-4234-b2dc-04b860db36e7",
+      "4c7c6f15-fc93-4eb9-bcf8-7b774fdec7d1"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P14-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P14_escritorio/mis_pedidos_B.png",
+        "descripcion": "Mis pedidos de la cuenta B"
+      },
+      {
+        "id": "E-RUN03-P14-ESC-02",
+        "tipo": "Respuesta API",
+        "ruta": "RUN03/P14_escritorio/intentos_B.json",
+        "descripcion": "Intentos de la cuenta B sobre el pedido de A"
+      },
+      {
+        "id": "E-RUN03-P14-ESC-03",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P14_escritorio/pedido_A_sin_cambios.json",
+        "descripcion": "Estado del pedido de A después de los intentos de B"
+      },
+      {
+        "id": "E-RUN03-P14-ESC-04",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P14_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P14-ESC-05",
+        "tipo": "Logs",
+        "ruta": "RUN03/P14_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P17-ESC",
+    "prueba": "P17",
+    "flujo": "F07",
+    "criterio": "CA16",
+    "tipo": "Éxito",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:02:12 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:02:15 -03 (UTC-0300)",
+    "duracion_s": 3.3,
+    "esperado": "Anular un pedido pendiente lo deja 'Anulado' (sigue existiendo en orders.db) y devuelve el stock reservado.",
+    "observado": [
+      "22:02:13 OK  Al confirmar se reservaron 2 unidades",
+      "22:02:15 OK  La tarjeta muestra 'Anulado'",
+      "22:02:15 OK  orders.db cancelado (no borrado), stock devuelto y reserva liberada"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "34798294-2613-4bf7-af9c-478c97044be2",
+      "46bcc992-5e4d-4a23-9953-76a8450b6271",
+      "61e7ceea-6d7a-4fc3-8656-128360b74c0b",
+      "d38e24a6-2734-4799-8477-9445362c1630",
+      "3c6ed4e6-9608-4c16-a4e1-e6190cd4b5aa",
+      "3bf232e5-765e-4438-952c-535a2f7e5978",
+      "PED-81e5a310",
+      "c682e202-92eb-4271-8e0a-50767fd6116d",
+      "89c7ad84-2377-47d7-9bca-9527f8ed8c2c",
+      "2cfbe9de-65ca-4eb9-b932-58ebc164311c",
+      "febcef84-1e39-4faf-9e61-ec377ca04102",
+      "efc5d1b4-bb70-457a-9eb9-aef3a5addf79"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P17-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P17_escritorio/anulado.png",
+        "descripcion": "Pedido PED-81e5a310 anulado"
+      },
+      {
+        "id": "E-RUN03-P17-ESC-02",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P17_escritorio/orders_db.json",
+        "descripcion": "El pedido anulado sigue en orders.db"
+      },
+      {
+        "id": "E-RUN03-P17-ESC-03",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P17_escritorio/inventory_db.json",
+        "descripcion": "Stock y reserva después de anular"
+      },
+      {
+        "id": "E-RUN03-P17-ESC-04",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P17_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P17-ESC-05",
+        "tipo": "Logs",
+        "ruta": "RUN03/P17_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P18-ESC",
+    "prueba": "P18",
+    "flujo": "F08",
+    "criterio": "CA17",
+    "tipo": "Éxito y rechazo",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:02:15 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:02:17 -03 (UTC-0300)",
+    "duracion_s": 2.1,
+    "esperado": "Los cambios guardados en Mi cuenta se ven al entrar en una sesión nueva y en clients.db. Un teléfono inválido muestra error y no se guarda.",
+    "observado": [
+      "22:02:16 OK  Mi cuenta muestra el email de A",
+      "22:02:16 OK  Teléfono inválido: error en el campo y no se envió PUT",
+      "22:02:17 OK  PUT /clients/me respondió 200",
+      "22:02:17 OK  clients.db guardó los cambios",
+      "22:02:17 OK  En sesión nueva Mi cuenta muestra la dirección nueva"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "0fb27964-bd67-465b-86de-f556178866db",
+      "0cb51588-5b1a-405f-b35c-aab211554d7f",
+      "dd39a052-f80c-4ec6-980f-98c9fa4917f8",
+      "eeb95b5c-27ec-4f10-89a8-7ef063ee67f1",
+      "8089ccc4-f67c-4672-b925-6db934ba0952",
+      "100d9a19-0f9e-4124-962a-f757cae2be33",
+      "a2cf1804-fbee-4d35-98d0-e5ef57515c1e",
+      "fa82f9c6-8be7-4da4-a4df-383041993d5e",
+      "49e84f31-a7fb-4d53-b45f-6d47e19216d4",
+      "00f6b7c1-3414-4ccf-8ce1-d20169846f32"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P18-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P18_escritorio/perfil_invalido.png",
+        "descripcion": "Teléfono inválido"
+      },
+      {
+        "id": "E-RUN03-P18-ESC-02",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P18_escritorio/clients_db.json",
+        "descripcion": "Perfil de A en clients.db"
+      },
+      {
+        "id": "E-RUN03-P18-ESC-03",
+        "tipo": "Captura",
+        "ruta": "RUN03/P18_escritorio/perfil_guardado.png",
+        "descripcion": "Mi cuenta en una sesión nueva"
+      },
+      {
+        "id": "E-RUN03-P18-ESC-04",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P18_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P18-ESC-05",
+        "tipo": "Logs",
+        "ruta": "RUN03/P18_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P19-ESC",
+    "prueba": "P19",
+    "flujo": "F09",
+    "criterio": "CA18",
+    "tipo": "Éxito y rechazo",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:02:17 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:02:22 -03 (UTC-0300)",
+    "duracion_s": 4.5,
+    "esperado": "El operador crea, edita y retira un producto desde el panel y el menú público lo refleja. Avanza el estado de un pedido pagado y el cliente lo ve. Un cliente recibe 403 al intentar administrar.",
+    "observado": [
+      "22:02:18 OK  El producto nuevo aparece en el menú público",
+      "22:02:19 OK  Precio editado: menú y API muestran 4700",
+      "22:02:19 OK  Retirado: 404 en la API pública y activo = 0 en inventory.db",
+      "22:02:21 OK  El cliente A ve su pedido PED-fd2de049 en estado en_preparacion",
+      "22:02:22 OK  Cliente recibe 403 y el producto sigue en el menú"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "f973913b-9559-4bc8-acc1-ece55fbdc9e3",
+      "52830a98-05bc-40d6-9063-06b4cee8fea7",
+      "1bed99fb-c450-48ec-ba25-04117d818248",
+      "b9efde48-5417-4f80-aa33-a67cd7fc5406",
+      "ba8bb3be-a9db-43dc-a262-07be0da6540b",
+      "4cdece9e-beea-44ba-911f-6d28e4872155",
+      "ecdfb8cc-1e88-4d85-831d-4fcd2bf75602",
+      "43739d3a-ed6d-4027-9f97-40ff4a3dd7d3",
+      "b49278bd-86d4-4043-9824-78ab95f5ca6d",
+      "7dbae6b3-6c3f-4f3e-bc22-abaaaaf9803d",
+      "bebf1b61-72fd-4d75-923a-81c57d931ec5",
+      "4525204d-0625-4d9c-a0e2-c8f1d8f2ea95",
+      "a7a6c477-bce8-4955-9bff-9c2edc734698",
+      "5a47e1ac-00f2-4dbf-a30b-fb0f6fdf185b",
+      "1858f4f2-23a6-4ca3-abdd-6769e6e37a45",
+      "b59ccb91-d805-4d39-81f8-9360ba87c4da",
+      "83732c80-4f8f-4b7e-9861-99d89ff7dd66",
+      "41f5eead-8ed6-487c-8b51-892bd458ebe0",
+      "cddae325-5f55-4a72-b7c9-e3695e9bcdf3",
+      "8dfcadd7-353b-4ac2-aaa4-7298f86d358a",
+      "e1f842b1-569d-4252-ae92-06a840167a3e",
+      "60c3e6fa-63da-4a62-b8d7-17ba82c607da",
+      "1f49ea1c-0bfa-4500-99c0-554728831bcb",
+      "b8c687e7-ceff-4c84-942b-63ab52a68920",
+      "cb6cafd4-1a4a-47cd-abca-0ab778645aba",
+      "bc07ffbe-e3d6-4ccd-9147-04497abc422b",
+      "d82ea44f-00f7-496f-bb82-287a110bb6c6",
+      "PED-fd2de049",
+      "f175b132-f6c4-4bbc-b9a8-9498fbd7afef"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P19-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P19_escritorio/producto_creado.png",
+        "descripcion": "Panel con Wrap de Atún creado"
+      },
+      {
+        "id": "E-RUN03-P19-ESC-02",
+        "tipo": "Captura",
+        "ruta": "RUN03/P19_escritorio/producto_editado.png",
+        "descripcion": "Tarjeta con precio editado"
+      },
+      {
+        "id": "E-RUN03-P19-ESC-03",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P19_escritorio/inventory_db.json",
+        "descripcion": "Producto retirado: sigue en la base con activo = 0"
+      },
+      {
+        "id": "E-RUN03-P19-ESC-04",
+        "tipo": "Captura",
+        "ruta": "RUN03/P19_escritorio/estado_avanzado.png",
+        "descripcion": "Pedido PED-fd2de049 marcado en preparación"
+      },
+      {
+        "id": "E-RUN03-P19-ESC-05",
+        "tipo": "Respuesta API",
+        "ruta": "RUN03/P19_escritorio/cliente_sin_permiso.json",
+        "descripcion": "Cliente intenta administrar el menú"
+      },
+      {
+        "id": "E-RUN03-P19-ESC-06",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P19_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P19-ESC-07",
+        "tipo": "Logs",
+        "ruta": "RUN03/P19_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P20-ESC",
+    "prueba": "P20",
+    "flujo": "F10",
+    "criterio": "CA19",
+    "tipo": "Éxito",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:02:22 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:02:23 -03 (UTC-0300)",
+    "duracion_s": 1.3,
+    "esperado": "Ventas del día en el panel muestra solo los pedidos pagados de hoy según la hora de Chile (America/Santiago) y coincide con las unidades y montos calculados desde orders.db. Un pedido de hoy a las 23:30 cuenta en el día y uno de ayer a las 23:30 no.",
+    "observado": [
+      "22:02:22 OK  Hay 2 pedidos pagados para la prueba",
+      "22:02:22 Precondición controlada: PED-fd2de049 queda creado hoy a las 23:30 de Chile (2026-11-28T02:30:00+00:00 en UTC) y PED-a02b1a8d ayer a las 23:30 de Chile",
+      "22:02:23 OK  Las 2 filas de la pantalla coinciden con el cálculo desde orders.db para el 2026-11-27 (hora de Chile)",
+      "22:02:23 OK  El pedido de las 23:30 de hoy cuenta en el día y el de ayer a las 23:30 no"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "PED-fd2de049",
+      "PED-a02b1a8d",
+      "febb11b0-1149-4424-81bd-68bce1b4b54b",
+      "93fc534f-9bf8-4afa-8f30-0ad333048d9a",
+      "47753f63-4df6-45f7-9a27-7ffb8f56bd6e"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P20-ESC-01",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P20_escritorio/ventas.json",
+        "descripcion": "Ventas del día en pantalla y cálculo independiente desde orders.db con la fecha de Chile"
+      },
+      {
+        "id": "E-RUN03-P20-ESC-02",
+        "tipo": "Captura",
+        "ruta": "RUN03/P20_escritorio/ventas.png",
+        "descripcion": "Ventas del día en el panel"
+      },
+      {
+        "id": "E-RUN03-P20-ESC-03",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P20_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P20-ESC-04",
+        "tipo": "Logs",
+        "ruta": "RUN03/P20_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P09-ESC",
+    "prueba": "P09",
+    "flujo": "F05",
+    "criterio": "CA08",
+    "tipo": "Fallo y recuperación",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:02:23 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:02:25 -03 (UTC-0300)",
+    "duracion_s": 2.2,
+    "esperado": "Con inventory detenido, confirmar muestra un mensaje entendible con código de soporte y no se crea pedido. Con inventory de vuelta, el mismo carrito se confirma.",
+    "observado": [
+      "22:02:24 Fallo controlado: se detiene el proceso de inventory",
+      "22:02:24 OK  Respuesta 503; pantalla: 'No se pudo confirmar el pedido. Un servicio interno no esta disponible (código 421e0492) Puedes volver a intentar: no se duplicará tu pedido.'",
+      "22:02:24 OK  No se creó pedido mientras inventory estaba detenido",
+      "22:02:25 Recuperación: inventory vuelve a iniciarse",
+      "22:02:25 OK  Con inventory de vuelta el mismo carrito se confirmó (un pedido nuevo)"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "f4bc9aed-a9d9-4428-8881-1f7c7935da50",
+      "e3b699ba-f116-404e-95ee-e5af891bd787",
+      "12b247a9-335f-46d1-8cac-55cc1de1b68d",
+      "e3e23167-1dd7-4149-8f3e-311215b29b02",
+      "421e0492-532b-4d27-a858-dde0ae95c895",
+      "c222be83-d9dd-42be-a074-fd31fc50f21f",
+      "PED-f1dfe362",
+      "4fd75fe9-a1e3-43b2-9daf-6422e1e45ff2",
+      "a09547e5-0240-4754-971e-275d12ddce72"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P09-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P09_escritorio/inventory_caido.png",
+        "descripcion": "Confirmar con inventory detenido"
+      },
+      {
+        "id": "E-RUN03-P09-ESC-02",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P09_escritorio/persistencia.json",
+        "descripcion": "Conteo de pedidos de A en orders.db"
+      },
+      {
+        "id": "E-RUN03-P09-ESC-03",
+        "tipo": "Captura",
+        "ruta": "RUN03/P09_escritorio/recuperado.png",
+        "descripcion": "Pedido PED-f1dfe362 confirmado después de la recuperación"
+      },
+      {
+        "id": "E-RUN03-P09-ESC-04",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P09_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P09-ESC-05",
+        "tipo": "Logs",
+        "ruta": "RUN03/P09_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P15-ESC",
+    "prueba": "P15",
+    "flujo": "F07",
+    "criterio": "CA14",
+    "tipo": "Fallo y recuperación",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:02:25 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:02:31 -03 (UTC-0300)",
+    "duracion_s": 5.4,
+    "esperado": "Con payments detenido, Mis pedidos muestra los pedidos y el aviso 'No pudimos leer el estado del pago' (no lo presenta como completo). Con payments de vuelta, se ve el estado del pago.",
+    "observado": [
+      "22:02:26 Fallo controlado: se detiene el proceso de payments",
+      "22:02:27 OK  GraphQL respondió con error DATO_PARCIAL",
+      "22:02:27 OK  Se muestran 4 pedidos y todos con el aviso de pago no disponible",
+      "22:02:29 OK  Pagar con payments detenido: 'El servicio payments no esta disponible (código 1c1dd5bf)'",
+      "22:02:29 Recuperación: payments vuelve a iniciarse",
+      "22:02:31 OK  Con payments de vuelta ya no hay avisos parciales y se ven los pagos aprobados"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "52d73c19-29b2-4d6d-9d1d-cb17d015f99a",
+      "1c1dd5bf-2a21-4185-8c3e-c93415e02480",
+      "87e55fb6-dfae-4c38-9528-7beeb88caabc"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P15-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P15_escritorio/payments_caido.png",
+        "descripcion": "Mis pedidos con payments detenido"
+      },
+      {
+        "id": "E-RUN03-P15-ESC-02",
+        "tipo": "Captura",
+        "ruta": "RUN03/P15_escritorio/pagar_sin_payments.png",
+        "descripcion": "Intento de pago con payments detenido"
+      },
+      {
+        "id": "E-RUN03-P15-ESC-03",
+        "tipo": "Captura",
+        "ruta": "RUN03/P15_escritorio/payments_recuperado.png",
+        "descripcion": "Mis pedidos con payments de vuelta"
+      },
+      {
+        "id": "E-RUN03-P15-ESC-04",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P15_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P15-ESC-05",
+        "tipo": "Logs",
+        "ruta": "RUN03/P15_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P02-ESC",
+    "prueba": "P02",
+    "flujo": "F01",
+    "criterio": "CA01",
+    "tipo": "Fallo y recuperación",
+    "viewport": "escritorio 1366x768",
+    "inicio": "2026-11-27 22:02:31 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:02:43 -03 (UTC-0300)",
+    "duracion_s": 11.8,
+    "esperado": "El Menú muestra los mismos productos y precios que devuelve GET /api/v1/products, sin el stock exacto. Si inventory demora más que el tiempo máximo del gateway, se muestra un mensaje con botón Reintentar, y al reintentar con el servicio normal vuelve el menú.",
+    "observado": [
+      "22:02:32 Fallo controlado: inventory responde el menú con 9 s de demora; el gateway espera máximo 8 s",
+      "22:02:40 OK  Respuesta 504 en 8.5 s; pantalla: 'No pudimos cargar el menú. El servicio inventory no respondio a tiempo (código 24dd8381) Reintentar'",
+      "22:02:42 Recuperación: inventory vuelve sin demora",
+      "22:02:42 OK  Reintentar cargó el menú"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "24dd8381-0917-45b2-8499-dbd8a11ea6b6",
+      "ed021bfe-1240-4b1b-a207-cbafe74f5c92"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P02-ESC-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P02_escritorio/menu_demorado.png",
+        "descripcion": "Menú con inventory demorado"
+      },
+      {
+        "id": "E-RUN03-P02-ESC-02",
+        "tipo": "Captura",
+        "ruta": "RUN03/P02_escritorio/menu_recuperado.png",
+        "descripcion": "Menú después de reintentar"
+      },
+      {
+        "id": "E-RUN03-P02-ESC-03",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P02_escritorio/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P02-ESC-04",
+        "tipo": "Logs",
+        "ruta": "RUN03/P02_escritorio/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P22-MOV",
+    "prueba": "P22",
+    "flujo": "F01, F03, F05, F06, F07",
+    "criterio": "CA21",
+    "tipo": "Responsivo",
+    "viewport": "movil 390x844",
+    "inicio": "2026-11-27 22:02:43 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:02:50 -03 (UTC-0300)",
+    "duracion_s": 6.9,
+    "esperado": "En un viewport móvil de 390x844 se completan menú, registro, confirmar pedido, pago y Mis pedidos contra el mismo backend.",
+    "observado": [
+      "22:02:43 OK  Menú cargado en móvil",
+      "22:02:44 OK  Errores por campo mostrados: ['Ingresa tu nombre completo.', 'Ingresa un email válido.', 'Ingresa una dirección de entrega.', 'La contraseña debe tener al menos 8 caracteres.']",
+      "22:02:44 OK  Con datos inválidos no se envió POST /auth/registro",
+      "22:02:44 OK  POST /auth/registro respondió 201",
+      "22:02:44 OK  Existe el perfil en clients.db",
+      "22:02:44 OK  La contraseña quedó como hash (64 caracteres) en auth.db",
+      "22:02:44 OK  La barra muestra el nombre del perfil",
+      "22:02:49 OK  Pago aprobado desde móvil",
+      "22:02:50 OK  orders.db: pedido pagado y del usuario creado en móvil"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [
+      "68f3e5da-9cc9-44e5-a5e3-aae1100451ee",
+      "97e1d382-b247-482f-a209-5137c5207cf0",
+      "dae8e531-73b6-41bd-a53d-17eef507ccd8",
+      "85d81100-c7d4-47b9-b2c5-acab6c84e3cb",
+      "0e257a17-c206-42f6-a974-15485a050c66",
+      "c3eb2ef6-7dc3-4e62-a3ae-1de7f6d06c3f",
+      "fb5d785b-62a8-4992-86a1-16eb9a519ce3",
+      "998db7e2-f99f-41e4-be08-4d1d62983f36",
+      "PED-8548b22e",
+      "92d2a409-6499-46ff-96f3-9c8842441458",
+      "13e5480a-36d9-44d3-a266-587f8c8da037",
+      "a62f5390-b6ab-49b3-8f9c-902c60ef625c",
+      "8e3dac66-9b55-403b-acac-757f15268173",
+      "364cbb66-0489-48b7-84b3-b6944d64d398"
+    ],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P22-MOV-01",
+        "tipo": "Captura",
+        "ruta": "RUN03/P22_movil/movil_menu.png",
+        "descripcion": "Menú en 390x844"
+      },
+      {
+        "id": "E-RUN03-P22-MOV-02",
+        "tipo": "Captura",
+        "ruta": "RUN03/P22_movil/movil_nav.png",
+        "descripcion": "Menú hamburguesa abierto"
+      },
+      {
+        "id": "E-RUN03-P22-MOV-03",
+        "tipo": "Captura",
+        "ruta": "RUN03/P22_movil/registro_invalido.png",
+        "descripcion": "Registro con datos inválidos: errores por campo"
+      },
+      {
+        "id": "E-RUN03-P22-MOV-04",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P22_movil/clients_db.json",
+        "descripcion": "Perfil creado en clients.db"
+      },
+      {
+        "id": "E-RUN03-P22-MOV-05",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P22_movil/auth_db.json",
+        "descripcion": "Credencial guardada como hash con sal en auth.db"
+      },
+      {
+        "id": "E-RUN03-P22-MOV-06",
+        "tipo": "Captura",
+        "ruta": "RUN03/P22_movil/registro_ok.png",
+        "descripcion": "Cuenta creada y sesión iniciada"
+      },
+      {
+        "id": "E-RUN03-P22-MOV-07",
+        "tipo": "Captura",
+        "ruta": "RUN03/P22_movil/movil_confirmado.png",
+        "descripcion": "Pedido PED-8548b22e confirmado en móvil"
+      },
+      {
+        "id": "E-RUN03-P22-MOV-08",
+        "tipo": "Captura",
+        "ruta": "RUN03/P22_movil/movil_pago_pasarela.png",
+        "descripcion": "Pasarela de pago simulada (doble de prueba) con el monto del pedido"
+      },
+      {
+        "id": "E-RUN03-P22-MOV-09",
+        "tipo": "Captura",
+        "ruta": "RUN03/P22_movil/movil_pago_resultado.png",
+        "descripcion": "Resultado mostrado por la pasarela: Pago aprobado"
+      },
+      {
+        "id": "E-RUN03-P22-MOV-10",
+        "tipo": "Captura",
+        "ruta": "RUN03/P22_movil/movil_pagado.png",
+        "descripcion": "Mis pedidos en móvil con el pedido pagado"
+      },
+      {
+        "id": "E-RUN03-P22-MOV-11",
+        "tipo": "Persistencia",
+        "ruta": "RUN03/P22_movil/orders_db.json",
+        "descripcion": "Pedido hecho desde móvil en orders.db"
+      },
+      {
+        "id": "E-RUN03-P22-MOV-12",
+        "tipo": "Solicitudes y respuestas",
+        "ruta": "RUN03/P22_movil/red.json",
+        "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+      },
+      {
+        "id": "E-RUN03-P22-MOV-13",
+        "tipo": "Logs",
+        "ruta": "RUN03/P22_movil/logs.txt",
+        "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P12-API",
+    "prueba": "P12",
+    "flujo": "F06",
+    "criterio": "CA11",
+    "tipo": "Seguridad / límite",
+    "viewport": "no aplica (API)",
+    "inicio": "2026-11-27 22:03:04 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:03:04 -03 (UTC-0300)",
+    "duracion_s": null,
+    "esperado": "Un aviso del proveedor con firma falsa (401) o con monto distinto (409) no cambia el pedido; un aviso repetido se responde como duplicado y no se procesa dos veces.",
+    "observado": [
+      "test_aviso_con_firma_falsa_se_rechaza: aprobada",
+      "test_aviso_con_monto_alterado_se_rechaza: aprobada",
+      "test_aviso_valido_marca_pagado_y_duplicado_no_reprocesa: aprobada",
+      "test_cliente_no_puede_confirmar_su_propio_pago: aprobada"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P12-API-01",
+        "tipo": "Reporte automático",
+        "ruta": "pytest_junit.xml",
+        "descripcion": "Reporte JUnit de la suite pytest"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P16-API",
+    "prueba": "P16",
+    "flujo": "F07",
+    "criterio": "CA15",
+    "tipo": "Límite",
+    "viewport": "no aplica (API)",
+    "inicio": "2026-11-27 22:03:04 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:03:04 -03 (UTC-0300)",
+    "duracion_s": null,
+    "esperado": "Una consulta GraphQL con más de 4 niveles o más de 5 alias se rechaza con 400 sin datos.",
+    "observado": [
+      "test_limite_de_profundidad: aprobada",
+      "test_limite_de_alias: aprobada",
+      "test_limite_de_resultados: aprobada",
+      "test_introspeccion_desactivada: aprobada"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P16-API-01",
+        "tipo": "Reporte automático",
+        "ruta": "pytest_junit.xml",
+        "descripcion": "Reporte JUnit de la suite pytest"
+      }
+    ]
+  },
+  {
+    "ejecucion": "RUN03-P21-API",
+    "prueba": "P21",
+    "flujo": "Transversal",
+    "criterio": "CA20",
+    "tipo": "Seguridad",
+    "viewport": "no aplica (API)",
+    "inicio": "2026-11-27 22:03:04 -03 (UTC-0300)",
+    "fin": "2026-11-27 22:03:04 -03 (UTC-0300)",
+    "duracion_s": null,
+    "esperado": "Llamadas directas a servicios privados sin llave interna, o con cabeceras de identidad falsas, se rechazan con 403.",
+    "observado": [
+      "test_acceso_directo_al_backend_sin_llave_da_403: aprobada",
+      "test_acceso_directo_con_llave_falsa_da_403: aprobada",
+      "test_cabeceras_de_identidad_falsas_se_ignoran: aprobada"
+    ],
+    "estado": "Aprobada",
+    "motivo": "",
+    "correlacion": [],
+    "evidencias": [
+      {
+        "id": "E-RUN03-P21-API-01",
+        "tipo": "Reporte automático",
+        "ruta": "pytest_junit.xml",
+        "descripcion": "Reporte JUnit de la suite pytest"
+      }
+    ]
+  }
+]

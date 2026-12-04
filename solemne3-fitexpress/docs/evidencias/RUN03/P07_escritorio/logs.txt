@@ -1,0 +1,17 @@
+[backend.log] 2026-11-28 01:01:49,694 INFO auth request_id=983c29a2-3568-4c62-afb6-97a4dd2e314c POST /logout status=200 6ms
+[backend.log] 2026-11-28 01:01:50,966 INFO auth request_id=ef5680f8-e28b-4b33-902d-ff796738bd96 POST /login status=200 47ms
+[backend.log] 2026-11-28 01:01:50,968 INFO gateway request_id=ef5680f8-e28b-4b33-902d-ff796738bd96 ip=127.0.0.1 POST /api/v1/auth/login status=200 user=- 67ms
+[backend.log] 2026-11-28 01:01:50,992 INFO auth request_id=5d4f5eca-d3d6-4726-ba65-ea439215ab87 POST /introspect status=200 2ms
+[backend.log] 2026-11-28 01:01:51,008 INFO clients request_id=5d4f5eca-d3d6-4726-ba65-ea439215ab87 GET /clients/me status=200 1ms
+[backend.log] 2026-11-28 01:01:51,010 INFO gateway request_id=5d4f5eca-d3d6-4726-ba65-ea439215ab87 ip=127.0.0.1 GET /api/v1/clients/me status=200 user=USR-5d11ecbd 31ms
+[backend.log] 2026-11-28 01:01:51,037 INFO auth request_id=e6ad0e4c-09f9-46e5-8b0a-056039da579f POST /introspect status=200 1ms
+[backend.log] 2026-11-28 01:01:51,073 INFO orders request_id=e6ad0e4c-09f9-46e5-8b0a-056039da579f GET /internal/orders status=200 1ms
+[backend.log] 2026-11-28 01:01:51,094 INFO graphql request_id=e6ad0e4c-09f9-46e5-8b0a-056039da579f POST /graphql status=200 43ms
+[backend.log] 2026-11-28 01:01:51,096 INFO gateway request_id=e6ad0e4c-09f9-46e5-8b0a-056039da579f ip=127.0.0.1 POST /api/v1/graphql status=200 user=USR-5d11ecbd 78ms
+[backend.log] 2026-11-28 01:01:52,986 INFO auth request_id=97309d3c-7ef8-4804-bb34-8f9f48838406 POST /introspect status=200 1ms
+[backend.log] 2026-11-28 01:01:53,026 INFO clients request_id=97309d3c-7ef8-4804-bb34-8f9f48838406 GET /internal/clients/USR-5d11ecbd status=200 4ms
+[backend.log] 2026-11-28 01:01:53,070 INFO orders request_id=97309d3c-7ef8-4804-bb34-8f9f48838406 POST /orders status=409 62ms
+[backend.log] 2026-11-28 01:01:53,072 INFO gateway request_id=97309d3c-7ef8-4804-bb34-8f9f48838406 ip=127.0.0.1 POST /api/v1/orders status=409 user=USR-5d11ecbd 104ms
+[inventory.log] 2026-11-28 01:01:53,047 INFO inventory request_id=97309d3c-7ef8-4804-bb34-8f9f48838406 GET /internal/products status=200 1ms
+[inventory.log] 2026-11-28 01:01:53,067 INFO inventory request_id=97309d3c-7ef8-4804-bb34-8f9f48838406 POST /internal/reservas status=409 1ms
+[payments.log] 2026-11-28 01:01:51,090 INFO payments request_id=e6ad0e4c-09f9-46e5-8b0a-056039da579f GET /internal/payments status=200 1ms

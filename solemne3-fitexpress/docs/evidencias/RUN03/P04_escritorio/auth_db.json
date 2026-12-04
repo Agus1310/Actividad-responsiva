@@ -1,0 +1,10 @@
+{
+  "consulta": "usuarios por email (sin mostrar hash)",
+  "resultado": [
+    {
+      "email": "nuevo.run03.escritorio.44cf@correo-prueba.cl",
+      "largo_hash": 64,
+      "largo_sal": 32
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "ejecucion": "RUN02-P14-ESC",
+  "prueba": "P14",
+  "flujo": "F07",
+  "criterio": "CA13",
+  "tipo": "Rechazo (permisos)",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:43:36 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:43:38 -03 (UTC-0300)",
+  "duracion_s": 2.2,
+  "esperado": "Otra cuenta no ve el pedido: no aparece en su lista, GET /orders/{id} da 404 sin datos y GraphQL responde 'Pedido no encontrado'. El campo clienteId se niega a un cliente.",
+  "observado": [
+    "21:43:38 OK  El pedido PED-c25fe363 de A no aparece en Mis pedidos de B (1 pedidos propios)",
+    "21:43:38 OK  GET /orders/{id} ajeno: 404 sin datos del pedido",
+    "21:43:38 OK  GraphQL: 'Pedido no encontrado' y data null",
+    "21:43:38 OK  GraphQL: clienteId negado a un cliente"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "4120a58f-6247-40ea-8575-efcdab230c96",
+    "9125c5fb-cbd5-4c34-83d1-909cfddaeb1c",
+    "67dee5b0-550d-4e09-a461-199de870c5d2",
+    "3f33a25c-2333-4dd9-846f-f2552f29e3da",
+    "a9ff293f-225a-42d5-a5a3-b336f26a6062",
+    "096c90db-ad9a-424f-8407-5f5a968aeeb3",
+    "c7392547-5301-4c6f-9ce1-5ff506bbaf79"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN02-P14-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN02/P14_escritorio/mis_pedidos_B.png",
+      "descripcion": "Mis pedidos de la cuenta B"
+    },
+    {
+      "id": "E-RUN02-P14-ESC-02",
+      "tipo": "Respuesta API",
+      "ruta": "RUN02/P14_escritorio/intentos_B.json",
+      "descripcion": "Intentos de la cuenta B sobre el pedido de A"
+    },
+    {
+      "id": "E-RUN02-P14-ESC-03",
+      "tipo": "Persistencia",
+      "ruta": "RUN02/P14_escritorio/pedido_A_sin_cambios.json",
+      "descripcion": "Estado del pedido de A después de los intentos de B"
+    },
+    {
+      "id": "E-RUN02-P14-ESC-04",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN02/P14_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN02-P14-ESC-05",
+      "tipo": "Logs",
+      "ruta": "RUN02/P14_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

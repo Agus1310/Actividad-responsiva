@@ -1,0 +1,14 @@
+{
+  "base": "orders/data/orders.db",
+  "consulta": "SELECT id, estado FROM pedidos WHERE id = ?",
+  "parametros": [
+    "PED-acb40dc3"
+  ],
+  "resultado": [
+    {
+      "id": "PED-acb40dc3",
+      "estado": "cancelado"
+    }
+  ],
+  "momento": "2026-11-27 22:03:45 -03 (UTC-0300)"
+}

@@ -1,0 +1,8 @@
+{
+  "solicitud": "DELETE /api/v1/products/bowl-pollo como cliente A",
+  "status": 403,
+  "x_request_id": "abeecda5-8f35-4673-86e1-8ba8c2e1ee44",
+  "cuerpo": {
+    "detail": "Tu rol no tiene permiso para esta operacion"
+  }
+}

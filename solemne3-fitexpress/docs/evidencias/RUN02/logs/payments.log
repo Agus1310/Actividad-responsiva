@@ -1,0 +1,106 @@
+2026-11-28 00:43:10,234 INFO payments request_id=- GET /health status=200 1ms
+2026-11-28 00:43:12,319 INFO httpx HTTP Request: GET http://127.0.0.1:8200/v1/secret/data/fitexpress/payments "HTTP/1.1 200 OK"
+2026-11-28 00:43:12,323 INFO payments request_id=7f7acb29-65e6-45db-8011-1f9979a847f4 GET /internal/payments status=200 33ms
+2026-11-28 00:43:13,037 INFO payments request_id=1def6de1-5798-4dfa-b15a-43ea5390a9e5 GET /internal/payments status=200 1ms
+2026-11-28 00:43:13,751 INFO payments request_id=87187b34-96a0-4816-b230-a8c7594bc314 GET /internal/payments status=200 2ms
+2026-11-28 00:43:14,159 INFO payments request_id=3e2342c0-ccd9-41f4-8d90-3b505bc8ab84 GET /internal/payments status=200 1ms
+2026-11-28 00:43:14,724 INFO payments request_id=da556966-95fb-4cb7-8504-f25b616fdff6 GET /internal/payments status=200 1ms
+2026-11-28 00:43:15,222 INFO payments request_id=3c13b64b-deed-47b4-a3d5-7eec858c9062 GET /internal/payments status=200 3ms
+2026-11-28 00:43:16,898 INFO payments request_id=2949375c-df62-48e2-b559-d50820f13cc8 GET /internal/payments status=200 3ms
+2026-11-28 00:43:19,548 INFO payments request_id=91fd7727-cc62-4315-a48f-b81e06ab07a3 GET /internal/payments status=200 2ms
+2026-11-28 00:43:20,161 INFO payments request_id=9f003f03-310e-48da-8d3c-d34263f5bf73 GET /internal/payments status=200 4ms
+2026-11-28 00:43:20,615 INFO payments request_id=bd165998-04f6-4cd7-bc51-d531a8ce90ee GET /internal/payments status=200 1ms
+2026-11-28 00:43:20,714 INFO payments request_id=f04cac4a-817b-431e-9899-1b0147f7e932 GET /internal/payments status=200 1ms
+2026-11-28 00:43:21,957 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-c25fe363 "HTTP/1.1 200 OK"
+2026-11-28 00:43:21,999 INFO httpx HTTP Request: POST http://127.0.0.1:9100/transacciones "HTTP/1.1 201 Created"
+2026-11-28 00:43:22,007 INFO payments request_id=51c5ef7b-8f3e-4a97-ac01-d4689d645101 POST /payments status=201 69ms
+2026-11-28 00:43:22,143 INFO payments request_id=970046b5-8177-4b2e-bd52-c814cc2514d0 GET /internal/payments status=200 1ms
+2026-11-28 00:43:22,261 INFO httpx HTTP Request: POST http://127.0.0.1:9002/internal/orders/PED-c25fe363/pagado "HTTP/1.1 200 OK"
+2026-11-28 00:43:22,267 INFO payments request_id=604f7eec-913f-4bd9-b4a8-dea055301e6f POST /payments/webhook status=200 27ms
+2026-11-28 00:43:25,095 INFO payments request_id=28b3f91f-e26d-4fa8-842f-62646b0ff318 GET /internal/payments status=200 1ms
+2026-11-28 00:43:25,658 INFO payments request_id=de95229c-e079-474c-b249-d96e296f7b89 GET /internal/payments status=200 1ms
+2026-11-28 00:43:25,967 INFO payments request_id=29d02676-5b51-44e4-8067-6652a717c76d GET /internal/payments status=200 1ms
+2026-11-28 00:43:26,079 INFO payments request_id=09f0dddc-80c3-4c31-8d5b-2acaf08234d3 GET /internal/payments status=200 1ms
+2026-11-28 00:43:27,275 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-7eafb6f9 "HTTP/1.1 200 OK"
+2026-11-28 00:43:27,295 INFO httpx HTTP Request: POST http://127.0.0.1:9100/transacciones "HTTP/1.1 201 Created"
+2026-11-28 00:43:27,303 INFO payments request_id=fd28f33f-5211-45b8-baeb-c3ea18966dbd POST /payments status=201 51ms
+2026-11-28 00:43:27,452 INFO payments request_id=1b7ec468-1b5a-4ffb-848f-a2473975ea73 GET /internal/payments status=200 2ms
+2026-11-28 00:43:27,544 INFO payments request_id=856efe42-7eb9-4160-a66e-4977f8d50f44 POST /payments/webhook status=200 5ms
+2026-11-28 00:43:30,406 INFO payments request_id=9b1cc27b-ede7-4d6e-9d7e-4c817e11c1d9 GET /internal/payments status=200 1ms
+2026-11-28 00:43:30,740 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-7eafb6f9 "HTTP/1.1 200 OK"
+2026-11-28 00:43:30,757 INFO httpx HTTP Request: POST http://127.0.0.1:9100/transacciones "HTTP/1.1 201 Created"
+2026-11-28 00:43:30,763 INFO payments request_id=bc2b419c-97b1-4eaa-aee1-5204cc4186a1 POST /payments status=201 45ms
+2026-11-28 00:43:30,908 INFO payments request_id=d0a929f6-5de9-4c28-8d15-20301f9d8d2b GET /internal/payments status=200 5ms
+2026-11-28 00:43:30,982 INFO httpx HTTP Request: POST http://127.0.0.1:9002/internal/orders/PED-7eafb6f9/pagado "HTTP/1.1 200 OK"
+2026-11-28 00:43:30,987 INFO payments request_id=0fa515bb-87d7-43c3-aa23-1b8c592dbb8c POST /payments/webhook status=200 25ms
+2026-11-28 00:43:33,892 INFO payments request_id=557f98e3-9f3c-4fc2-b5ca-ac2756cb8c99 GET /internal/payments status=200 2ms
+2026-11-28 00:43:34,891 INFO payments request_id=7b5a3604-8875-4fd1-a48a-049cf12e221f GET /internal/payments status=200 4ms
+2026-11-28 00:43:34,999 INFO payments request_id=5743a2e9-b7d3-4405-a739-356dd4b52bbf GET /internal/payments status=200 1ms
+2026-11-28 00:43:36,896 INFO payments request_id=3f33a25c-2333-4dd9-846f-f2552f29e3da GET /internal/payments status=200 0ms
+2026-11-28 00:43:37,023 INFO payments request_id=a9ff293f-225a-42d5-a5a3-b336f26a6062 GET /internal/payments status=200 1ms
+2026-11-28 00:43:38,524 INFO payments request_id=f353bccc-c9c2-47ea-b9ce-79bf67e18b66 GET /internal/payments status=200 1ms
+2026-11-28 00:43:38,950 INFO payments request_id=61d26622-181b-4498-a066-58ca8038c513 GET /internal/payments status=200 2ms
+2026-11-28 00:43:40,242 INFO payments request_id=e9110f2b-a5a6-4713-9fbf-e863cbc19b3c GET /internal/payments status=200 1ms
+2026-11-28 00:43:40,362 INFO payments request_id=8be4cd0f-368e-49a7-a092-e17e3f766fb7 GET /internal/payments status=200 1ms
+2026-11-28 00:43:41,738 INFO payments request_id=2c66325e-1565-48e4-8508-1cfe1dd8328f GET /internal/payments status=200 1ms
+2026-11-28 00:43:42,377 INFO payments request_id=10a76ad7-0f45-4e9c-bb3d-78d22e188739 GET /internal/payments status=200 1ms
+2026-11-28 00:43:44,043 INFO payments request_id=47e477b4-17a3-460c-8fc0-e03515b1f025 GET /internal/payments status=200 2ms
+2026-11-28 00:43:50,428 INFO payments request_id=52262237-b568-42c0-a034-1130aca0c8f0 GET /internal/payments status=200 2ms
+2026-11-28 00:43:52,338 INFO payments request_id=be6c44d3-f597-4ccd-a240-fb0aca5be184 GET /internal/payments status=200 1ms
+2026-11-28 00:43:56,516 INFO payments request_id=- GET /health status=200 1ms
+2026-11-28 00:43:56,666 INFO httpx HTTP Request: GET http://127.0.0.1:8200/v1/secret/data/fitexpress/payments "HTTP/1.1 200 OK"
+2026-11-28 00:43:56,669 INFO payments request_id=172ee442-2ca5-4ab7-89e2-16be5d141248 GET /internal/payments status=200 34ms
+2026-11-28 00:44:11,161 INFO payments request_id=b4d24cdb-2aca-4eb4-9c33-29c34f55758e GET /internal/payments status=200 1ms
+2026-11-28 00:44:11,793 INFO payments request_id=d3106104-aa86-460a-9d82-a6d59255d56d GET /internal/payments status=200 2ms
+2026-11-28 00:44:11,888 INFO payments request_id=e5d80539-3ea0-4e66-b612-fcbf8b50654e GET /internal/payments status=200 1ms
+2026-11-28 00:44:13,188 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-b30e8450 "HTTP/1.1 200 OK"
+2026-11-28 00:44:13,210 INFO httpx HTTP Request: POST http://127.0.0.1:9100/transacciones "HTTP/1.1 201 Created"
+2026-11-28 00:44:13,216 INFO payments request_id=8a6ecfd7-4f02-4a20-bb89-959500551d77 POST /payments status=201 97ms
+2026-11-28 00:44:13,362 INFO payments request_id=a3fc53b8-3677-4be2-adcd-38abff3fbd68 GET /internal/payments status=200 3ms
+2026-11-28 00:44:13,472 INFO httpx HTTP Request: POST http://127.0.0.1:9002/internal/orders/PED-b30e8450/pagado "HTTP/1.1 200 OK"
+2026-11-28 00:44:13,477 INFO payments request_id=b8da9e14-53f5-412c-85a6-f63c2e518ae7 POST /payments/webhook status=200 26ms
+2026-11-28 00:44:16,322 INFO payments request_id=72606299-b1dc-4f3b-867f-ebd953edd490 GET /internal/payments status=200 1ms
+2026-11-28 00:44:22,621 INFO payments request_id=- GET /internal/payments status=403 0ms
+2026-11-28 00:44:25,691 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-9a17df5c "HTTP/1.1 200 OK"
+2026-11-28 00:44:25,736 INFO httpx HTTP Request: POST http://127.0.0.1:9100/transacciones "HTTP/1.1 201 Created"
+2026-11-28 00:44:25,748 INFO payments request_id=f2dc28cf-3a23-4673-80dd-b16e9882c457 POST /payments status=201 73ms
+2026-11-28 00:44:25,907 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-57740423 "HTTP/1.1 200 OK"
+2026-11-28 00:44:25,921 INFO httpx HTTP Request: POST http://127.0.0.1:9100/transacciones "HTTP/1.1 201 Created"
+2026-11-28 00:44:25,928 INFO payments request_id=c81cdff6-21dc-4f24-bf63-5a1f52a398ac POST /payments status=201 36ms
+2026-11-28 00:44:25,992 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-57740423 "HTTP/1.1 200 OK"
+2026-11-28 00:44:25,993 INFO payments request_id=3757205d-390f-4ca9-848c-08113589ac25 POST /payments status=404 17ms
+2026-11-28 00:44:26,184 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-e3235376 "HTTP/1.1 200 OK"
+2026-11-28 00:44:26,199 INFO httpx HTTP Request: POST http://127.0.0.1:9100/transacciones "HTTP/1.1 201 Created"
+2026-11-28 00:44:26,205 INFO payments request_id=1582244c-8c98-4322-b38b-c0c8dd556cb3 POST /payments status=201 37ms
+2026-11-28 00:44:26,234 INFO payments request_id=baf1151e-beab-4825-9cde-f3525c9c4049 POST /payments/webhook status=401 1ms
+2026-11-28 00:44:26,439 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-b46b0991 "HTTP/1.1 200 OK"
+2026-11-28 00:44:26,453 INFO httpx HTTP Request: POST http://127.0.0.1:9100/transacciones "HTTP/1.1 201 Created"
+2026-11-28 00:44:26,461 INFO payments request_id=374b23ce-eed8-4415-b1b1-92513e23fc87 POST /payments status=201 37ms
+2026-11-28 00:44:26,533 INFO payments request_id=a26427a5-765d-4281-a03e-44c66ac7e821 POST /payments/webhook status=409 2ms
+2026-11-28 00:44:26,780 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-2530ffa7 "HTTP/1.1 200 OK"
+2026-11-28 00:44:26,796 INFO httpx HTTP Request: POST http://127.0.0.1:9100/transacciones "HTTP/1.1 201 Created"
+2026-11-28 00:44:26,801 INFO payments request_id=eabdc5c9-7fcc-4c7e-af45-4fb7360a4851 POST /payments status=201 35ms
+2026-11-28 00:44:26,868 INFO httpx HTTP Request: POST http://127.0.0.1:9002/internal/orders/PED-2530ffa7/pagado "HTTP/1.1 200 OK"
+2026-11-28 00:44:26,873 INFO payments request_id=5adf2519-e5b5-4251-aa95-2622f4bcdd76 POST /payments/webhook status=200 24ms
+2026-11-28 00:44:26,965 INFO payments request_id=a65f2d15-9d09-4110-bfb1-7aea840108ae POST /payments/webhook status=200 2ms
+2026-11-28 00:44:27,036 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-2530ffa7 "HTTP/1.1 200 OK"
+2026-11-28 00:44:27,038 INFO payments request_id=98c8e9a0-a414-4174-8711-780792987e01 POST /payments status=409 29ms
+2026-11-28 00:44:27,254 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-fe163987 "HTTP/1.1 200 OK"
+2026-11-28 00:44:27,268 INFO httpx HTTP Request: POST http://127.0.0.1:9100/transacciones "HTTP/1.1 201 Created"
+2026-11-28 00:44:27,273 INFO payments request_id=2f84dcf4-6a96-4568-9383-bf59d15f1eed POST /payments status=201 34ms
+2026-11-28 00:44:27,489 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-7d43bd37 "HTTP/1.1 200 OK"
+2026-11-28 00:44:27,503 INFO httpx HTTP Request: POST http://127.0.0.1:9100/transacciones "HTTP/1.1 201 Created"
+2026-11-28 00:44:27,508 INFO payments request_id=3fe45c83-4e2e-4bfd-8a55-690ccaf5e2af POST /payments status=201 32ms
+2026-11-28 00:44:27,571 INFO httpx HTTP Request: POST http://127.0.0.1:9002/internal/orders/PED-7d43bd37/pagado "HTTP/1.1 200 OK"
+2026-11-28 00:44:27,574 INFO payments request_id=8755147a-487c-463c-9e62-d3ad252f1dbc POST /payments/webhook status=200 21ms
+2026-11-28 00:44:28,031 INFO httpx HTTP Request: GET http://127.0.0.1:9002/internal/orders/PED-b1fe0cb0 "HTTP/1.1 200 OK"
+2026-11-28 00:44:28,047 INFO httpx HTTP Request: POST http://127.0.0.1:9100/transacciones "HTTP/1.1 201 Created"
+2026-11-28 00:44:28,052 INFO payments request_id=1dcbebeb-a957-4fb6-a6c1-9222f8e54110 POST /payments status=201 35ms
+2026-11-28 00:44:28,160 INFO payments request_id=f2102508-f1de-48eb-8a0a-0bbaa91a0571 GET /internal/payments status=200 1ms
+2026-11-28 00:44:28,374 INFO payments request_id=a56d271f-7a46-4085-93a3-3e2b2ffe986d GET /internal/payments status=200 1ms
+2026-11-28 00:44:28,477 INFO payments request_id=b7bb9da1-15be-46db-a873-53ebcaba9471 GET /internal/payments status=200 1ms
+2026-11-28 00:44:28,845 INFO payments request_id=de9adfe3-8f1b-4c31-872a-4d1713c2bd3d GET /internal/payments status=200 1ms
+2026-11-28 00:44:28,946 INFO payments request_id=fa258992-8831-4095-90ad-483434994dff GET /internal/payments status=200 1ms
+2026-11-28 00:44:29,036 INFO payments request_id=4d596a7b-658b-44cb-ab0f-db4ff5d7b7d4 GET /internal/payments status=200 1ms
+2026-11-28 00:44:29,123 INFO payments request_id=2168c274-b038-4132-96ae-f7887bab698c GET /internal/payments status=200 1ms
+2026-11-28 00:44:29,339 INFO payments request_id=b6767892-0958-4dc0-83f3-74dd21c172ff GET /internal/payments status=200 1ms

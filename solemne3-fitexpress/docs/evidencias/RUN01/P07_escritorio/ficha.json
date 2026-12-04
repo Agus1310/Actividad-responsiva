@@ -1,0 +1,62 @@
+{
+  "ejecucion": "RUN01-P07-ESC",
+  "prueba": "P07",
+  "flujo": "F05",
+  "criterio": "CA06",
+  "tipo": "Rechazo",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:41:44 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:41:48 -03 (UTC-0300)",
+  "duracion_s": 3.7,
+  "esperado": "Sin sesión no se envía POST /orders. Con stock insuficiente se ve un mensaje de stock y no se crea pedido ni cambia el stock.",
+  "observado": [
+    "21:41:45 OK  Sin sesión se muestra: 'Entra a tu cuenta para confirmar el pedido.'",
+    "21:41:45 OK  Sin sesión no se envió POST /orders",
+    "21:41:45 Precondición: el operador deja ensalada-fit con stock 2 (PATCH por API)",
+    "21:41:48 OK  Mensaje mostrado: 'No se pudo confirmar el pedido. No queda stock suficiente de ensalada-fit (código 1906214e)'",
+    "21:41:48 OK  POST /orders respondió 409",
+    "21:41:48 OK  No se creó pedido y el stock sigue en 2",
+    "21:41:48 Restauración: ensalada-fit vuelve a stock 20"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "3e146313-eab7-4bc8-9d49-ca2c6ec023b0",
+    "d694b308-7800-40aa-bbe9-c7a0ae25ec1e",
+    "1c384ecd-cd87-4d58-8490-a2d5e52d0614",
+    "26e9ae29-afaf-4bae-a437-b9de8496b8ee",
+    "1906214e-7314-44b6-853a-a97eaa35e8a4"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN01-P07-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN01/P07_escritorio/sin_sesion.png",
+      "descripcion": "Confirmar sin sesión"
+    },
+    {
+      "id": "E-RUN01-P07-ESC-02",
+      "tipo": "Captura",
+      "ruta": "RUN01/P07_escritorio/sin_stock.png",
+      "descripcion": "Pedido con más unidades que el stock"
+    },
+    {
+      "id": "E-RUN01-P07-ESC-03",
+      "tipo": "Persistencia",
+      "ruta": "RUN01/P07_escritorio/persistencia.json",
+      "descripcion": "Pedidos de B y stock de ensalada-fit después del rechazo"
+    },
+    {
+      "id": "E-RUN01-P07-ESC-04",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN01/P07_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN01-P07-ESC-05",
+      "tipo": "Logs",
+      "ruta": "RUN01/P07_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

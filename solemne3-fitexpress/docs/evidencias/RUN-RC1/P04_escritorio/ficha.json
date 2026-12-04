@@ -1,0 +1,59 @@
+{
+  "ejecucion": "RUN-RC1-P04-ESC",
+  "prueba": "P04",
+  "flujo": "F03",
+  "criterio": "CA03",
+  "tipo": "Éxito y rechazo",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:36:45 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:36:45 -03 (UTC-0300)",
+  "duracion_s": 0.8,
+  "esperado": "Un registro válido responde 201, deja la sesión iniciada y crea la fila en clients.db. Datos inválidos muestran el error en cada campo y no se envía la solicitud ni se crea la cuenta.",
+  "observado": [
+    "21:36:45 OK  Errores por campo mostrados: ['Ingresa tu nombre completo.', 'Ingresa un email válido.', 'Ingresa una dirección de entrega.', 'La contraseña debe tener al menos 8 caracteres.']",
+    "21:36:45 OK  Con datos inválidos no se envió POST /auth/registro",
+    "21:36:45 OK  POST /auth/registro respondió 201",
+    "21:36:45 OK  Existe el perfil en clients.db",
+    "21:36:45 OK  La contraseña quedó como hash (64 caracteres) en auth.db",
+    "21:36:45 NO  La barra muestra el nombre del perfil"
+  ],
+  "estado": "Fallida",
+  "motivo": "La barra muestra el nombre del perfil",
+  "correlacion": [
+    "feaf6462-9697-46fb-b736-ecffc37ea1a9",
+    "27c68c51-7531-4842-911a-38673f6648b8",
+    "e0d64639-1939-4cff-9952-37557f7e32c1"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN-RC1-P04-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P04_escritorio/registro_invalido.png",
+      "descripcion": "Registro con datos inválidos: errores por campo"
+    },
+    {
+      "id": "E-RUN-RC1-P04-ESC-02",
+      "tipo": "Persistencia",
+      "ruta": "RUN-RC1/P04_escritorio/clients_db.json",
+      "descripcion": "Perfil creado en clients.db"
+    },
+    {
+      "id": "E-RUN-RC1-P04-ESC-03",
+      "tipo": "Persistencia",
+      "ruta": "RUN-RC1/P04_escritorio/auth_db.json",
+      "descripcion": "Credencial guardada como hash con sal en auth.db"
+    },
+    {
+      "id": "E-RUN-RC1-P04-ESC-04",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN-RC1/P04_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN-RC1-P04-ESC-05",
+      "tipo": "Logs",
+      "ruta": "RUN-RC1/P04_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

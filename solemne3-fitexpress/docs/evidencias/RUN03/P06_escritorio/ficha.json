@@ -1,0 +1,78 @@
+{
+  "ejecucion": "RUN03-P06-ESC",
+  "prueba": "P06",
+  "flujo": "F05",
+  "criterio": "CA05",
+  "tipo": "Éxito",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 22:01:48 -03 (UTC-0300)",
+  "fin": "2026-11-27 22:01:49 -03 (UTC-0300)",
+  "duracion_s": 1.5,
+  "esperado": "Al confirmar, la pantalla muestra el id y el total que calculó el servidor. En orders.db existe ese pedido con ese total y estado pendiente_pago, el stock en inventory.db baja en lo pedido, y al entrar en una sesión nueva el pedido aparece en Mis pedidos.",
+  "observado": [
+    "22:01:48 OK  POST /orders 201 con id PED-fd2de049 igual al mostrado",
+    "22:01:48 OK  Total en pantalla 15000 = respuesta 15000 = precios oficiales 15000",
+    "22:01:49 OK  orders.db: pedido existe, total correcto, pendiente_pago y dueño = cuenta A",
+    "22:01:49 OK  Stock descontado: {'bowl-pollo': 20, 'batido-proteico': 25} -> {'bowl-pollo': 18, 'batido-proteico': 24}",
+    "22:01:49 OK  En una sesión nueva el pedido aparece en Mis pedidos como Pendiente de pago"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "6df44f71-3c9a-45c7-b524-e5d7b76e12ad",
+    "46e698de-5d09-4e78-96fc-ba0c3c1b465f",
+    "c1f30dca-e5e4-4d6d-843b-39eaec2103d2",
+    "8ff1cf8f-bd26-478e-bf93-9e8dff8ba723",
+    "0654682d-6671-4074-84de-a807025a322e",
+    "PED-fd2de049",
+    "207c2451-38eb-4075-aa65-7829125e09b8",
+    "679b6a40-7779-454c-a6a9-55443c99857e",
+    "e1ca7ab3-3af8-4aa1-9a11-4d89f3780cee",
+    "90ee23d6-e76c-47a6-9efc-043a11f60b85",
+    "32aac9ba-ee8c-48a9-9798-8e967d521e41"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN03-P06-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN03/P06_escritorio/carrito.png",
+      "descripcion": "Carrito: 2 Bowl de Pollo + 1 Batido Proteico"
+    },
+    {
+      "id": "E-RUN03-P06-ESC-02",
+      "tipo": "Captura",
+      "ruta": "RUN03/P06_escritorio/pedido_confirmado.png",
+      "descripcion": "Pedido PED-fd2de049 confirmado"
+    },
+    {
+      "id": "E-RUN03-P06-ESC-03",
+      "tipo": "Persistencia",
+      "ruta": "RUN03/P06_escritorio/orders_db.json",
+      "descripcion": "Pedido PED-fd2de049 en orders.db"
+    },
+    {
+      "id": "E-RUN03-P06-ESC-04",
+      "tipo": "Persistencia",
+      "ruta": "RUN03/P06_escritorio/inventory_db.json",
+      "descripcion": "Stock antes y después en inventory.db y reserva del pedido"
+    },
+    {
+      "id": "E-RUN03-P06-ESC-05",
+      "tipo": "Captura",
+      "ruta": "RUN03/P06_escritorio/nueva_sesion.png",
+      "descripcion": "Mis pedidos en una sesión nueva"
+    },
+    {
+      "id": "E-RUN03-P06-ESC-06",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN03/P06_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN03-P06-ESC-07",
+      "tipo": "Logs",
+      "ruta": "RUN03/P06_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

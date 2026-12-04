@@ -1,0 +1,63 @@
+{
+  "ejecucion": "RUN02-P09-ESC",
+  "prueba": "P09",
+  "flujo": "F05",
+  "criterio": "CA08",
+  "tipo": "Fallo y recuperación",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:43:50 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:43:52 -03 (UTC-0300)",
+  "duracion_s": 2.4,
+  "esperado": "Con inventory detenido, confirmar muestra un mensaje entendible con código de soporte y no se crea pedido. Con inventory de vuelta, el mismo carrito se confirma.",
+  "observado": [
+    "21:43:51 Fallo controlado: se detiene el proceso de inventory",
+    "21:43:51 OK  Respuesta 503; pantalla: 'No se pudo confirmar el pedido. Un servicio interno no esta disponible (código 58e14d87) Puedes volver a intentar: no se duplicará tu pedido.'",
+    "21:43:51 OK  No se creó pedido mientras inventory estaba detenido",
+    "21:43:52 Recuperación: inventory vuelve a iniciarse",
+    "21:43:52 OK  Con inventory de vuelta el mismo carrito se confirmó (un pedido nuevo)"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "4f32ec61-7f55-4d73-a8be-9b97270ec1e0",
+    "9bcf1a26-7e8b-47f5-9a6c-e12c6e249354",
+    "ccb34b8a-417a-4bc3-9a94-f0ac29c948ce",
+    "52262237-b568-42c0-a034-1130aca0c8f0",
+    "58e14d87-a4f3-49f4-b77a-d0fb47145d84",
+    "d25b3d5c-879d-406b-a684-50116e3819dc",
+    "05ca02dc-934e-4e77-be5a-4a388af4c473",
+    "PED-42c03e8b"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN02-P09-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN02/P09_escritorio/inventory_caido.png",
+      "descripcion": "Confirmar con inventory detenido"
+    },
+    {
+      "id": "E-RUN02-P09-ESC-02",
+      "tipo": "Persistencia",
+      "ruta": "RUN02/P09_escritorio/persistencia.json",
+      "descripcion": "Conteo de pedidos de A en orders.db"
+    },
+    {
+      "id": "E-RUN02-P09-ESC-03",
+      "tipo": "Captura",
+      "ruta": "RUN02/P09_escritorio/recuperado.png",
+      "descripcion": "Pedido PED-42c03e8b confirmado después de la recuperación"
+    },
+    {
+      "id": "E-RUN02-P09-ESC-04",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN02/P09_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN02-P09-ESC-05",
+      "tipo": "Logs",
+      "ruta": "RUN02/P09_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

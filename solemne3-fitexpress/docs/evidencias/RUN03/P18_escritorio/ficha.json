@@ -1,0 +1,65 @@
+{
+  "ejecucion": "RUN03-P18-ESC",
+  "prueba": "P18",
+  "flujo": "F08",
+  "criterio": "CA17",
+  "tipo": "Éxito y rechazo",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 22:02:15 -03 (UTC-0300)",
+  "fin": "2026-11-27 22:02:17 -03 (UTC-0300)",
+  "duracion_s": 2.1,
+  "esperado": "Los cambios guardados en Mi cuenta se ven al entrar en una sesión nueva y en clients.db. Un teléfono inválido muestra error y no se guarda.",
+  "observado": [
+    "22:02:16 OK  Mi cuenta muestra el email de A",
+    "22:02:16 OK  Teléfono inválido: error en el campo y no se envió PUT",
+    "22:02:17 OK  PUT /clients/me respondió 200",
+    "22:02:17 OK  clients.db guardó los cambios",
+    "22:02:17 OK  En sesión nueva Mi cuenta muestra la dirección nueva"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "0fb27964-bd67-465b-86de-f556178866db",
+    "0cb51588-5b1a-405f-b35c-aab211554d7f",
+    "dd39a052-f80c-4ec6-980f-98c9fa4917f8",
+    "eeb95b5c-27ec-4f10-89a8-7ef063ee67f1",
+    "8089ccc4-f67c-4672-b925-6db934ba0952",
+    "100d9a19-0f9e-4124-962a-f757cae2be33",
+    "a2cf1804-fbee-4d35-98d0-e5ef57515c1e",
+    "fa82f9c6-8be7-4da4-a4df-383041993d5e",
+    "49e84f31-a7fb-4d53-b45f-6d47e19216d4",
+    "00f6b7c1-3414-4ccf-8ce1-d20169846f32"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN03-P18-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN03/P18_escritorio/perfil_invalido.png",
+      "descripcion": "Teléfono inválido"
+    },
+    {
+      "id": "E-RUN03-P18-ESC-02",
+      "tipo": "Persistencia",
+      "ruta": "RUN03/P18_escritorio/clients_db.json",
+      "descripcion": "Perfil de A en clients.db"
+    },
+    {
+      "id": "E-RUN03-P18-ESC-03",
+      "tipo": "Captura",
+      "ruta": "RUN03/P18_escritorio/perfil_guardado.png",
+      "descripcion": "Mi cuenta en una sesión nueva"
+    },
+    {
+      "id": "E-RUN03-P18-ESC-04",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN03/P18_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN03-P18-ESC-05",
+      "tipo": "Logs",
+      "ruta": "RUN03/P18_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "graphql": {
+    "data": {
+      "misPedidos": [
+        {
+          "id": "PED-09d941fd",
+          "estado": "pagado",
+          "total": 3200,
+          "creadoEn": "2026-11-28T00:37:28.551211+00:00",
+          "items": [
+            {
+              "nombre": "Batido Proteico",
+              "cantidad": 1,
+              "subtotal": 3200,
+              "disponibleHoy": true
+            }
+          ],
+          "pago": {
+            "estado": "aprobado",
+            "monto": 3200
+          }
+        },
+        {
+          "id": "PED-1dd8573e",
+          "estado": "pagado",
+          "total": 15000,
+          "creadoEn": "2026-11-28T00:37:17.484882+00:00",
+          "items": [
+            {
+              "nombre": "Bowl de Pollo",
+              "cantidad": 2,
+              "subtotal": 11800,
+              "disponibleHoy": true
+            },
+            {
+              "nombre": "Batido Proteico",
+              "cantidad": 1,
+              "subtotal": 3200,
+              "disponibleHoy": true
+            }
+          ],
+          "pago": {
+            "estado": "aprobado",
+            "monto": 15000
+          }
+        }
+      ]
+    }
+  },
+  "rest_orders": [
+    {
+      "id": "PED-09d941fd",
+      "estado": "pagado",
+      "total": 3200,
+      "direccion_entrega": "Av. Demo 100, Santiago",
+      "creado_en": "2026-11-28T00:37:28.551211+00:00",
+      "items": [
+        {
+          "product_id": "batido-proteico",
+          "nombre": "Batido Proteico",
+          "precio_unitario": 3200,
+          "cantidad": 1,
+          "subtotal": 3200
+        }
+      ]
+    },
+    {
+      "id": "PED-1dd8573e",
+      "estado": "pagado",
+      "total": 15000,
+      "direccion_entrega": "Av. Demo 100, Santiago",
+      "creado_en": "2026-11-28T00:37:17.484882+00:00",
+      "items": [
+        {
+          "product_id": "bowl-pollo",
+          "nombre": "Bowl de Pollo",
+          "precio_unitario": 5900,
+          "cantidad": 2,
+          "subtotal": 11800
+        },
+        {
+          "product_id": "batido-proteico",
+          "nombre": "Batido Proteico",
+          "precio_unitario": 3200,
+          "cantidad": 1,
+          "subtotal": 3200
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "ejecucion": "RUN-RC1-P05-ESC",
+  "prueba": "P05",
+  "flujo": "F04",
+  "criterio": "CA04",
+  "tipo": "Rechazo y límite",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:36:45 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:37:16 -03 (UTC-0300)",
+  "duracion_s": 31.0,
+  "esperado": "Con clave incorrecta se ve 'Credenciales incorrectas' y no hay sesión. Al salir, el token queda revocado (su siguiente uso da 401). Con la sesión vencida, la pantalla avisa 'Tu sesión expiró' y vuelve al formulario de entrada.",
+  "observado": [
+    "21:36:46 OK  Mensaje mostrado: 'Credenciales incorrectas (código 2ed7816a)'",
+    "21:36:46 OK  No quedó sesión iniciada",
+    "21:36:46 OK  Token usado después de salir responde 401",
+    "21:36:46 Precondición controlada: se vencieron en auth.db las sesiones activas de la cuenta A",
+    "21:37:16 ERROR "
+  ],
+  "estado": "Fallida",
+  "motivo": "TimeoutError: Page.click: Timeout 30000ms exceeded.",
+  "correlacion": [
+    "ca5eaf07-45f8-456f-9741-89b9a72b029d",
+    "bc664bd9-bda3-4288-a4f4-61dcc007a500",
+    "2ed7816a-bbfa-4df8-9513-cbf576ff85e5",
+    "99f9a4f8-0b5d-4efd-af0a-dd9604a0fa4a",
+    "a76d7702-434f-46c0-a0e7-3860ff37cc99",
+    "edd242a0-942c-4ae9-aa20-a3227dd124ca",
+    "ad2a4334-8102-4697-809f-17ec3dc53316",
+    "3789e610-9cb1-4404-8057-7fcdff627995",
+    "ae8c986a-05f3-4e32-a1a4-c04987aaa8d4",
+    "99e651e2-d1b1-4479-a0b0-472a2bed19cd"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN-RC1-P05-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P05_escritorio/clave_incorrecta.png",
+      "descripcion": "Entrada con clave incorrecta"
+    },
+    {
+      "id": "E-RUN-RC1-P05-ESC-02",
+      "tipo": "Respuesta API",
+      "ruta": "RUN-RC1/P05_escritorio/token_revocado.json",
+      "descripcion": "Uso del token después de cerrar sesión"
+    },
+    {
+      "id": "E-RUN-RC1-P05-ESC-03",
+      "tipo": "Captura",
+      "ruta": "RUN-RC1/P05_escritorio/error.png",
+      "descripcion": "Pantalla al momento del error"
+    },
+    {
+      "id": "E-RUN-RC1-P05-ESC-04",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN-RC1/P05_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN-RC1-P05-ESC-05",
+      "tipo": "Logs",
+      "ruta": "RUN-RC1/P05_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}
