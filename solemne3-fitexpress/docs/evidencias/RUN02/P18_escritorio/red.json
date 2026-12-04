@@ -1,0 +1,278 @@
+[
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/logout",
+    "status": 200,
+    "x_request_id": "8832072c-87e5-4357-8ae4-2a0870c58687",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "message": "Sesion cerrada"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "status": 200,
+    "x_request_id": "843bde3f-9d95-4491-88f3-7f6887bce935",
+    "idempotency_key": null,
+    "authorization": null,
+    "cuerpo_enviado": {
+      "email": "cliente.a@demo.cl",
+      "password": "***"
+    },
+    "cuerpo_respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800,
+      "rol": "cliente"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/clients/me",
+    "status": 200,
+    "x_request_id": "fe88fbd1-60c4-411a-a6c1-8e234e824098",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "id": "USR-db31605e",
+      "nombre": "Cliente Demo A",
+      "email": "cliente.a@demo.cl",
+      "direccion": "Av. Demo 100, Santiago",
+      "telefono": null
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "10a76ad7-0f45-4e9c-bb3d-78d22e188739",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-b6e6574f",
+            "estado": "cancelado",
+            "total": 5000,
+            "creadoEn": "2026-11-28T00:43:40.052272+00:00",
+            "items": [
+              {
+                "nombre": "Snack Energético",
+                "cantidad": 2,
+                "subtotal": 5000,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          },
+          {
+            "id": "PED-7eafb6f9",
+            "estado": "pagado",
+            "total": 3200,
+            "creadoEn": "2026-11-28T00:43:25.810768+00:00",
+            "items": [
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "aprobado",
+              "monto": 3200
+            }
+          },
+          {
+            "id": "PED-c25fe363",
+            "estado": "pagado",
+            "total": 15000,
+            "creadoEn": "2026-11-28T00:43:14.588574+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 2,
+                "subtotal": 11800,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "aprobado",
+              "monto": 15000
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "metodo": "PUT",
+    "url": "/api/v1/clients/me",
+    "status": 200,
+    "x_request_id": "ccc478e8-9c16-4b0c-9004-fb9b920a86d8",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "nombre": "Cliente Demo A",
+      "direccion": "Los Leones 456, Providencia",
+      "telefono": "+56 9 1111 2222"
+    },
+    "cuerpo_respuesta": {
+      "id": "USR-db31605e",
+      "nombre": "Cliente Demo A",
+      "email": "cliente.a@demo.cl",
+      "direccion": "Los Leones 456, Providencia",
+      "telefono": "+56 9 1111 2222"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/clients/me",
+    "status": 200,
+    "x_request_id": "968665d5-ec55-460b-afc9-7c7cd83a03b4",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "id": "USR-db31605e",
+      "nombre": "Cliente Demo A",
+      "email": "cliente.a@demo.cl",
+      "direccion": "Los Leones 456, Providencia",
+      "telefono": "+56 9 1111 2222"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/logout",
+    "status": 200,
+    "x_request_id": "1b454589-4ca4-4067-baa6-3525e65b091f",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "message": "Sesion cerrada"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "status": 200,
+    "x_request_id": "f68fd02e-4cb3-4879-9c65-5cc81f49e81b",
+    "idempotency_key": null,
+    "authorization": null,
+    "cuerpo_enviado": {
+      "email": "cliente.a@demo.cl",
+      "password": "***"
+    },
+    "cuerpo_respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800,
+      "rol": "cliente"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/clients/me",
+    "status": 200,
+    "x_request_id": "e80f8828-ff8f-4141-82ec-0000e1d94ab3",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "id": "USR-db31605e",
+      "nombre": "Cliente Demo A",
+      "email": "cliente.a@demo.cl",
+      "direccion": "Los Leones 456, Providencia",
+      "telefono": "+56 9 1111 2222"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "47e477b4-17a3-460c-8fc0-e03515b1f025",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-b6e6574f",
+            "estado": "cancelado",
+            "total": 5000,
+            "creadoEn": "2026-11-28T00:43:40.052272+00:00",
+            "items": [
+              {
+                "nombre": "Snack Energético",
+                "cantidad": 2,
+                "subtotal": 5000,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          },
+          {
+            "id": "PED-7eafb6f9",
+            "estado": "pagado",
+            "total": 3200,
+            "creadoEn": "2026-11-28T00:43:25.810768+00:00",
+            "items": [
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "aprobado",
+              "monto": 3200
+            }
+          },
+          {
+            "id": "PED-c25fe363",
+            "estado": "pagado",
+            "total": 15000,
+            "creadoEn": "2026-11-28T00:43:14.588574+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 2,
+                "subtotal": 11800,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Batido Proteico",
+                "cantidad": 1,
+                "subtotal": 3200,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "aprobado",
+              "monto": 15000
+            }
+          }
+        ]
+      }
+    }
+  }
+]

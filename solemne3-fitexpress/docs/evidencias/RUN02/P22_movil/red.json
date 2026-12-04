@@ -1,0 +1,431 @@
+[
+  {
+    "metodo": "GET",
+    "url": "/api/v1/products",
+    "status": 200,
+    "x_request_id": "18f537e9-09b6-40c4-8dec-50cf0e7e450b",
+    "idempotency_key": null,
+    "authorization": null,
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/products",
+    "status": 200,
+    "x_request_id": "10cb6de7-c8d6-4ad6-8b8d-e93fad0e509c",
+    "idempotency_key": null,
+    "authorization": null,
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": [
+      {
+        "id": "batido-proteico",
+        "nombre": "Batido Proteico",
+        "tag": "Post-entreno",
+        "precio": 3200,
+        "descripcion": "Plátano, proteína en polvo, leche de almendras y avena.",
+        "calorias": 340,
+        "disponible": true
+      },
+      {
+        "id": "bowl-vegano",
+        "nombre": "Bowl Vegano",
+        "tag": "Vegano",
+        "precio": 5500,
+        "descripcion": "Garbanzos especiados, tofu grillado y espinaca fresca.",
+        "calorias": 470,
+        "disponible": true
+      },
+      {
+        "id": "bowl-vegetariano",
+        "nombre": "Bowl Vegetariano",
+        "tag": "Vegetariano",
+        "precio": 5300,
+        "descripcion": "Huevo pochado, batata asada, kale y semillas de zapallo.",
+        "calorias": 480,
+        "disponible": true
+      },
+      {
+        "id": "bowl-pollo",
+        "nombre": "Bowl de Pollo",
+        "tag": "Alto en proteína",
+        "precio": 5900,
+        "descripcion": "Pollo a la plancha, quinoa, palta y verduras salteadas.",
+        "calorias": 520,
+        "disponible": true
+      },
+      {
+        "id": "ensalada-fit",
+        "nombre": "Ensalada César Fit",
+        "tag": "Bajo en calorías",
+        "precio": 4800,
+        "descripcion": "Versión liviana de la clásica, con aderezo yogur y pollo grillado.",
+        "calorias": 380,
+        "disponible": true
+      },
+      {
+        "id": "snack-energetico",
+        "nombre": "Snack Energético",
+        "tag": "Para llevar",
+        "precio": 2500,
+        "descripcion": "Mix de frutos secos, avena y miel, ideal antes de entrenar.",
+        "calorias": 310,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/registro",
+    "status": 201,
+    "x_request_id": "5e0c6151-bf71-44f1-99d3-5fe8d8f89362",
+    "idempotency_key": null,
+    "authorization": null,
+    "cuerpo_enviado": {
+      "nombre": "Valentina Soto",
+      "email": "nuevo.run02.movil.a496@correo-prueba.cl",
+      "direccion": "Av. Matta 845, Santiago",
+      "password": "***"
+    },
+    "cuerpo_respuesta": {
+      "id": "USR-01825258",
+      "nombre": "Valentina Soto",
+      "email": "nuevo.run02.movil.a496@correo-prueba.cl"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/auth/login",
+    "status": 200,
+    "x_request_id": "1677ec68-9f87-4687-a1c4-19897d79d94c",
+    "idempotency_key": null,
+    "authorization": null,
+    "cuerpo_enviado": {
+      "email": "nuevo.run02.movil.a496@correo-prueba.cl",
+      "password": "***"
+    },
+    "cuerpo_respuesta": {
+      "access_token": "***",
+      "token_type": "bearer",
+      "expires_in": 1800,
+      "rol": "cliente"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/clients/me",
+    "status": 200,
+    "x_request_id": "3f7bb62d-7193-4bcf-bdcf-949e2ae15ac4",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": {
+      "id": "USR-01825258",
+      "nombre": "Valentina Soto",
+      "email": "nuevo.run02.movil.a496@correo-prueba.cl",
+      "direccion": "Av. Matta 845, Santiago",
+      "telefono": null
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "b4d24cdb-2aca-4eb4-9c33-29c34f55758e",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": []
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/orders",
+    "status": 201,
+    "x_request_id": "3a39e50b-64d3-4222-87c2-9f73699693f0",
+    "idempotency_key": "ab4e04c3-0175-4cd1-90cb-7a3da0c956da",
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "items": [
+        {
+          "product_id": "bowl-pollo",
+          "cantidad": 1
+        },
+        {
+          "product_id": "snack-energetico",
+          "cantidad": 1
+        }
+      ]
+    },
+    "cuerpo_respuesta": {
+      "id": "PED-b30e8450",
+      "estado": "pendiente_pago",
+      "total": 8400,
+      "direccion_entrega": "Av. Matta 845, Santiago",
+      "creado_en": "2026-11-28T00:44:11.654011+00:00",
+      "items": [
+        {
+          "product_id": "bowl-pollo",
+          "nombre": "Bowl de Pollo",
+          "precio_unitario": 5900,
+          "cantidad": 1,
+          "subtotal": 5900
+        },
+        {
+          "product_id": "snack-energetico",
+          "nombre": "Snack Energético",
+          "precio_unitario": 2500,
+          "cantidad": 1,
+          "subtotal": 2500
+        }
+      ]
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "/api/v1/products",
+    "status": 200,
+    "x_request_id": "67deab77-222f-429c-a7ca-9918743410bb",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": null,
+    "cuerpo_respuesta": [
+      {
+        "id": "batido-proteico",
+        "nombre": "Batido Proteico",
+        "tag": "Post-entreno",
+        "precio": 3200,
+        "descripcion": "Plátano, proteína en polvo, leche de almendras y avena.",
+        "calorias": 340,
+        "disponible": true
+      },
+      {
+        "id": "bowl-vegano",
+        "nombre": "Bowl Vegano",
+        "tag": "Vegano",
+        "precio": 5500,
+        "descripcion": "Garbanzos especiados, tofu grillado y espinaca fresca.",
+        "calorias": 470,
+        "disponible": true
+      },
+      {
+        "id": "bowl-vegetariano",
+        "nombre": "Bowl Vegetariano",
+        "tag": "Vegetariano",
+        "precio": 5300,
+        "descripcion": "Huevo pochado, batata asada, kale y semillas de zapallo.",
+        "calorias": 480,
+        "disponible": true
+      },
+      {
+        "id": "bowl-pollo",
+        "nombre": "Bowl de Pollo",
+        "tag": "Alto en proteína",
+        "precio": 5900,
+        "descripcion": "Pollo a la plancha, quinoa, palta y verduras salteadas.",
+        "calorias": 520,
+        "disponible": true
+      },
+      {
+        "id": "ensalada-fit",
+        "nombre": "Ensalada César Fit",
+        "tag": "Bajo en calorías",
+        "precio": 4800,
+        "descripcion": "Versión liviana de la clásica, con aderezo yogur y pollo grillado.",
+        "calorias": 380,
+        "disponible": true
+      },
+      {
+        "id": "snack-energetico",
+        "nombre": "Snack Energético",
+        "tag": "Para llevar",
+        "precio": 2500,
+        "descripcion": "Mix de frutos secos, avena y miel, ideal antes de entrenar.",
+        "calorias": 310,
+        "disponible": true
+      }
+    ]
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "d3106104-aa86-460a-9d82-a6d59255d56d",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-b30e8450",
+            "estado": "pendiente_pago",
+            "total": 8400,
+            "creadoEn": "2026-11-28T00:44:11.654011+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 1,
+                "subtotal": 5900,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Snack Energético",
+                "cantidad": 1,
+                "subtotal": 2500,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "e5d80539-3ea0-4e66-b612-fcbf8b50654e",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-b30e8450",
+            "estado": "pendiente_pago",
+            "total": 8400,
+            "creadoEn": "2026-11-28T00:44:11.654011+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 1,
+                "subtotal": 5900,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Snack Energético",
+                "cantidad": 1,
+                "subtotal": 2500,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/payments",
+    "status": 201,
+    "x_request_id": "8a6ecfd7-4f02-4a20-bb89-959500551d77",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "order_id": "PED-b30e8450"
+    },
+    "cuerpo_respuesta": {
+      "id": "PAG-48be13bd",
+      "order_id": "PED-b30e8450",
+      "monto": 8400,
+      "estado": "iniciado",
+      "provider_ref": "PRV-fc274a32e29d",
+      "url_pago": "http://127.0.0.1:9100/pagar?ref=PRV-fc274a32e29d"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "a3fc53b8-3677-4be2-adcd-38abff3fbd68",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-b30e8450",
+            "estado": "pendiente_pago",
+            "total": 8400,
+            "creadoEn": "2026-11-28T00:44:11.654011+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 1,
+                "subtotal": 5900,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Snack Energético",
+                "cantidad": 1,
+                "subtotal": 2500,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "iniciado",
+              "monto": 8400
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "/api/v1/graphql",
+    "status": 200,
+    "x_request_id": "72606299-b1dc-4f3b-867f-ebd953edd490",
+    "idempotency_key": null,
+    "authorization": "[omitido]",
+    "cuerpo_enviado": {
+      "query": "{\n  misPedidos(limite: 10) {\n    id estado total creadoEn\n    items { nombre cantidad subtotal disponibleHoy }\n    pago { estado monto }\n  }\n}"
+    },
+    "cuerpo_respuesta": {
+      "data": {
+        "misPedidos": [
+          {
+            "id": "PED-b30e8450",
+            "estado": "pagado",
+            "total": 8400,
+            "creadoEn": "2026-11-28T00:44:11.654011+00:00",
+            "items": [
+              {
+                "nombre": "Bowl de Pollo",
+                "cantidad": 1,
+                "subtotal": 5900,
+                "disponibleHoy": true
+              },
+              {
+                "nombre": "Snack Energético",
+                "cantidad": 1,
+                "subtotal": 2500,
+                "disponibleHoy": true
+              }
+            ],
+            "pago": {
+              "estado": "aprobado",
+              "monto": 8400
+            }
+          }
+        ]
+      }
+    }
+  }
+]

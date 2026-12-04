@@ -1,0 +1,17 @@
+{
+  "stock_antes": {
+    "bowl-pollo": 20,
+    "batido-proteico": 25
+  },
+  "stock_despues": {
+    "bowl-pollo": 18,
+    "batido-proteico": 24
+  },
+  "reserva": [
+    {
+      "order_id": "PED-fd2de049",
+      "estado": "activa",
+      "items": "[{\"product_id\": \"bowl-pollo\", \"cantidad\": 2}, {\"product_id\": \"batido-proteico\", \"cantidad\": 1}]"
+    }
+  ]
+}

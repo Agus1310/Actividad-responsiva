@@ -1,0 +1,4 @@
+[backend.log] 2026-11-28 01:02:40,571 INFO gateway request_id=24dd8381-0917-45b2-8499-dbd8a11ea6b6 ip=127.0.0.1 GET /api/v1/products status=504 user=- 8022ms
+[backend.log] 2026-11-28 01:02:42,836 INFO gateway request_id=ed021bfe-1240-4b1b-a207-cbafe74f5c92 ip=127.0.0.1 GET /api/v1/products status=200 user=- 73ms
+[inventory.log] 2026-11-28 01:02:41,601 INFO inventory request_id=24dd8381-0917-45b2-8499-dbd8a11ea6b6 GET /products status=200 9035ms
+[inventory.log] 2026-11-28 01:02:42,834 INFO inventory request_id=ed021bfe-1240-4b1b-a207-cbafe74f5c92 GET /products status=200 36ms

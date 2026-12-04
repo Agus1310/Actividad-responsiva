@@ -1,0 +1,15 @@
+{
+  "base": "clients/data/clients.db",
+  "consulta": "SELECT email, direccion, telefono FROM perfiles WHERE email = ?",
+  "parametros": [
+    "cliente.a@demo.cl"
+  ],
+  "resultado": [
+    {
+      "email": "cliente.a@demo.cl",
+      "direccion": "Los Leones 456, Providencia",
+      "telefono": "+56 9 1111 2222"
+    }
+  ],
+  "momento": "2026-11-27 21:43:43 -03 (UTC-0300)"
+}

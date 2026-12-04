@@ -1,0 +1,96 @@
+{
+  "ejecucion": "RUN02-P19-ESC",
+  "prueba": "P19",
+  "flujo": "F09",
+  "criterio": "CA18",
+  "tipo": "Éxito y rechazo",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 21:43:44 -03 (UTC-0300)",
+  "fin": "2026-11-27 21:43:48 -03 (UTC-0300)",
+  "duracion_s": 4.5,
+  "esperado": "El operador crea, edita y retira un producto desde el panel y el menú público lo refleja. Avanza el estado de un pedido pagado y el cliente lo ve. Un cliente recibe 403 al intentar administrar.",
+  "observado": [
+    "21:43:44 OK  El producto nuevo aparece en el menú público",
+    "21:43:45 OK  Precio editado: menú y API muestran 4700",
+    "21:43:46 OK  Retirado: 404 en la API pública y activo = 0 en inventory.db",
+    "21:43:48 OK  El cliente A ve su pedido PED-c25fe363 en estado en_preparacion",
+    "21:43:48 OK  Cliente recibe 403 y el producto sigue en el menú"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "7c32d8d2-9d91-4392-8fbf-657da0f169e0",
+    "71ecf501-483b-49e1-bc00-5fbef20c2519",
+    "f7528590-5add-49be-8210-5b33a004c1f0",
+    "177ce3d1-727c-413b-a437-4428bb97fc5a",
+    "0ecaf009-7df5-4cc5-bd68-c6805416b96f",
+    "d0c8934a-dbba-441b-9327-e363d3027a92",
+    "cc6584e6-5460-4745-a9aa-f3801b1ac2d3",
+    "35e49cfe-e98f-42dd-8167-f53eb59d12e4",
+    "2612fc8b-125b-4450-ac05-0ee86f42d608",
+    "af1ca64f-d36f-426f-98db-eb0a13ff7281",
+    "7dfa5bef-5c79-47f1-8aea-85db3deddba0",
+    "7c1a0846-574c-44b3-b3a5-6fff0fc13517",
+    "9c5e7d8f-100b-4fc8-a6eb-a87c4b47e824",
+    "bfea8b7a-e8a4-44f6-a638-cca27c868179",
+    "d1bd6e4a-e022-47e0-9a55-89f97218ded9",
+    "688ce008-fcac-4d45-8416-cc278b119a94",
+    "41464ef2-8416-4f34-aea9-6322813a05a3",
+    "8a32e07f-3edb-47d6-a0dd-4c59dc7a0c22",
+    "a161eb22-084e-4f01-88a3-a93a7df12231",
+    "b891103a-5b98-47ca-93a3-a0d207ac0206",
+    "ce59043e-af01-4e85-8b6f-4129cad1df1d",
+    "9baee987-7c6a-44b0-a5e3-31df3ef6538f",
+    "198f74c0-fc73-4d6a-b090-0d024b0b8b51",
+    "799a292b-b779-401f-8f6b-d41ed38dd406",
+    "419adead-4a97-43f5-a176-2d4422c20df0",
+    "fd67ce73-68b5-4e7c-885b-5916190a4e33",
+    "ccb983f4-a43b-4644-8a1b-f86770f45001",
+    "PED-c25fe363",
+    "5ee8dd39-29ba-4aa2-9c50-27d28a03d042"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN02-P19-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN02/P19_escritorio/producto_creado.png",
+      "descripcion": "Panel con Wrap de Atún creado"
+    },
+    {
+      "id": "E-RUN02-P19-ESC-02",
+      "tipo": "Captura",
+      "ruta": "RUN02/P19_escritorio/producto_editado.png",
+      "descripcion": "Tarjeta con precio editado"
+    },
+    {
+      "id": "E-RUN02-P19-ESC-03",
+      "tipo": "Persistencia",
+      "ruta": "RUN02/P19_escritorio/inventory_db.json",
+      "descripcion": "Producto retirado: sigue en la base con activo = 0"
+    },
+    {
+      "id": "E-RUN02-P19-ESC-04",
+      "tipo": "Captura",
+      "ruta": "RUN02/P19_escritorio/estado_avanzado.png",
+      "descripcion": "Pedido PED-c25fe363 marcado en preparación"
+    },
+    {
+      "id": "E-RUN02-P19-ESC-05",
+      "tipo": "Respuesta API",
+      "ruta": "RUN02/P19_escritorio/cliente_sin_permiso.json",
+      "descripcion": "Cliente intenta administrar el menú"
+    },
+    {
+      "id": "E-RUN02-P19-ESC-06",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN02/P19_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN02-P19-ESC-07",
+      "tipo": "Logs",
+      "ruta": "RUN02/P19_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

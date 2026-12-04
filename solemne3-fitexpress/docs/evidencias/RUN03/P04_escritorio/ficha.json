@@ -1,0 +1,66 @@
+{
+  "ejecucion": "RUN03-P04-ESC",
+  "prueba": "P04",
+  "flujo": "F03",
+  "criterio": "CA03",
+  "tipo": "Éxito y rechazo",
+  "viewport": "escritorio 1366x768",
+  "inicio": "2026-11-27 22:01:45 -03 (UTC-0300)",
+  "fin": "2026-11-27 22:01:46 -03 (UTC-0300)",
+  "duracion_s": 0.8,
+  "esperado": "Un registro válido responde 201, deja la sesión iniciada y crea la fila en clients.db. Datos inválidos muestran el error en cada campo y no se envía la solicitud ni se crea la cuenta.",
+  "observado": [
+    "22:01:46 OK  Errores por campo mostrados: ['Ingresa tu nombre completo.', 'Ingresa un email válido.', 'Ingresa una dirección de entrega.', 'La contraseña debe tener al menos 8 caracteres.']",
+    "22:01:46 OK  Con datos inválidos no se envió POST /auth/registro",
+    "22:01:46 OK  POST /auth/registro respondió 201",
+    "22:01:46 OK  Existe el perfil en clients.db",
+    "22:01:46 OK  La contraseña quedó como hash (64 caracteres) en auth.db",
+    "22:01:46 OK  La barra muestra el nombre del perfil"
+  ],
+  "estado": "Aprobada",
+  "motivo": "",
+  "correlacion": [
+    "087aceba-e4a2-4913-90a6-2998ace9eaf9",
+    "02eac49d-8e7f-492c-b014-f4d021a9ad8f",
+    "a89e64e9-30d4-488a-83d4-767db91570fb",
+    "ebfd998b-8321-4dd2-ac9e-5abc18a9255e"
+  ],
+  "evidencias": [
+    {
+      "id": "E-RUN03-P04-ESC-01",
+      "tipo": "Captura",
+      "ruta": "RUN03/P04_escritorio/registro_invalido.png",
+      "descripcion": "Registro con datos inválidos: errores por campo"
+    },
+    {
+      "id": "E-RUN03-P04-ESC-02",
+      "tipo": "Persistencia",
+      "ruta": "RUN03/P04_escritorio/clients_db.json",
+      "descripcion": "Perfil creado en clients.db"
+    },
+    {
+      "id": "E-RUN03-P04-ESC-03",
+      "tipo": "Persistencia",
+      "ruta": "RUN03/P04_escritorio/auth_db.json",
+      "descripcion": "Credencial guardada como hash con sal en auth.db"
+    },
+    {
+      "id": "E-RUN03-P04-ESC-04",
+      "tipo": "Captura",
+      "ruta": "RUN03/P04_escritorio/registro_ok.png",
+      "descripcion": "Cuenta creada y sesión iniciada"
+    },
+    {
+      "id": "E-RUN03-P04-ESC-05",
+      "tipo": "Solicitudes y respuestas",
+      "ruta": "RUN03/P04_escritorio/red.json",
+      "descripcion": "Solicitudes del navegador a la API con sus respuestas (Authorization, contraseñas y tokens ocultos)"
+    },
+    {
+      "id": "E-RUN03-P04-ESC-06",
+      "tipo": "Logs",
+      "ruta": "RUN03/P04_escritorio/logs.txt",
+      "descripcion": "Líneas de logs del backend con los identificadores de esta ejecución"
+    }
+  ]
+}

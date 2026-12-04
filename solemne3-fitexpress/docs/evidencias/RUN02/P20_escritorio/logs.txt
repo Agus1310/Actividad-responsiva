@@ -1,0 +1,9 @@
+[backend.log] 2026-11-28 00:43:48,761 INFO auth request_id=f513a1e6-57d1-402b-bb62-0fcf5ab5df76 POST /introspect status=200 4ms
+[backend.log] 2026-11-28 00:43:48,763 INFO auth request_id=aef859e7-570d-40e7-90d8-b7e10b8a60cb POST /introspect status=200 4ms
+[backend.log] 2026-11-28 00:43:48,763 INFO auth request_id=72bc334d-d044-4fd1-887e-a55ce96b0c79 POST /introspect status=200 5ms
+[backend.log] 2026-11-28 00:43:48,804 INFO orders request_id=f513a1e6-57d1-402b-bb62-0fcf5ab5df76 GET /orders status=200 3ms
+[backend.log] 2026-11-28 00:43:48,806 INFO orders request_id=aef859e7-570d-40e7-90d8-b7e10b8a60cb GET /orders/reporte/diario status=200 4ms
+[backend.log] 2026-11-28 00:43:48,807 INFO gateway request_id=72bc334d-d044-4fd1-887e-a55ce96b0c79 ip=127.0.0.1 GET /api/v1/admin/products status=200 user=USR-87aa1224 102ms
+[backend.log] 2026-11-28 00:43:48,808 INFO gateway request_id=f513a1e6-57d1-402b-bb62-0fcf5ab5df76 ip=127.0.0.1 GET /api/v1/orders status=200 user=USR-87aa1224 116ms
+[backend.log] 2026-11-28 00:43:48,810 INFO gateway request_id=aef859e7-570d-40e7-90d8-b7e10b8a60cb ip=127.0.0.1 GET /api/v1/orders/reporte/diario status=200 user=USR-87aa1224 94ms
+[inventory.log] 2026-11-28 00:43:48,805 INFO inventory request_id=72bc334d-d044-4fd1-887e-a55ce96b0c79 GET /admin/products status=200 4ms
